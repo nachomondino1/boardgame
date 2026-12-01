@@ -46,7 +46,7 @@ function barChartHtml({ titulo, subtitulo, filas, nota, ayuda, leyenda, visibles
       ${subtitulo ? `<p class="analisis-card__sub">${escapeHtml(subtitulo)}</p>` : ""}
       ${leyenda ? `<p class="bar-legend"><span class="bar-legend__item"><i class="bar-legend__dot"></i>Se puede jugar</span><span class="bar-legend__item"><i class="bar-legend__dot bar-legend__dot--ideal"></i>Ideal</span></p>` : ""}
       <ul class="bar-list">${rows}</ul>
-      ${resto.length ? `<details class="bar-more"><summary><span class="bar-more__mas">Ver ${resto.length} más</span><span class="bar-more__menos">Ver menos</span></summary><ul class="bar-list">${rowHtml(resto, filas[visibles - 1].grupo)}</ul></details>` : ""}
+      ${resto.length ? `<details class="bar-more"><summary>Ver ${resto.length} más</summary><ul class="bar-list">${rowHtml(resto, filas[visibles - 1].grupo)}</ul></details>` : ""}
       ${nota ? `<p class="analisis-card__note">${nota}</p>` : ""}
       ${ayuda ? `<details class="analisis-card__help"><summary>ℹ️ ¿Qué es cada una?</summary><dl>${ayuda.map(([t, d]) => `<dt>${escapeHtml(t)}</dt><dd>${escapeHtml(d)}</dd>`).join("")}</dl></details>` : ""}
     </article>`;
@@ -176,7 +176,26 @@ function epocaCard(own) {
 
 // Resumen de huecos: qué no tenés, cruzando tus juegos con las categorías de las otras cards. Se calcula entero en el
 // navegador con la colección cargada y el catálogo del sitio; no hace falta ninguna API.
-function faltaCard(own) {
+// Juegos para vos: toma las 3 mecánicas que mejor puntuás (mismo criterio que "Qué mecánicas te gustan más") y busca,
+// entre los juegos del catálogo que no tenés, los que más de esas mecánicas combinan, con buen puntaje y reviews.
+function sugerenciaItem(games) {
+  const puntuados = games.filter((g) => (g.estado === "Own" || g.estado === "Prev. owned") && g.mi_puntaje != null && g.mecs && g.mecs.length);
+  if (puntuados.length < 6) return "";
+  const top = MECANICAS_VOCAB.map((label, i) => {
+    const j = puntuados.filter((g) => g.mecs.includes(i));
+    return { i, label, prom: j.length ? j.reduce((a, g) => a + g.mi_puntaje, 0) / j.length : null, n: j.length };
+  }).filter((m) => m.n >= 2).sort((a, b) => b.prom - a.prom || b.n - a.n).slice(0, 3);
+  if (top.length < 2) return "";
+  const candidatos = games.filter((g) => g.estado !== "Own" && g.estado !== "Prev. owned" && g.mecs && g.reviews_bgg >= 1000 && g.puntaje_bgg != null)
+    .map((g) => ({ g, coinciden: top.filter((m) => g.mecs.includes(m.i)) }))
+    .filter((c) => c.coinciden.length >= 2)
+    .sort((a, b) => b.coinciden.length - a.coinciden.length || b.g.puntaje_bgg - a.g.puntaje_bgg)
+    .slice(0, 3);
+  if (!candidatos.length) return "";
+  return `🎯 Como tus mecánicas favoritas son <strong>${top.map((m) => escapeHtml(m.label)).join(", ")}</strong>, te pueden ir: ${candidatos.map((c) => `<strong>${escapeHtml(c.g.nombre)}</strong> (${c.coinciden.map((m) => escapeHtml(m.label)).join(" + ")})`).join("; ")}.`;
+}
+
+function faltaCard(own, games) {
   if (own.length < 3) return "";
   const items = [];
   const sinIdeal = [];
@@ -197,6 +216,8 @@ function faltaCard(own) {
     const faltan = MECANICAS_VOCAB.filter((_, i) => !tenidas.has(i));
     if (faltan.length && !grupos.length) items.push(`🧩 Mecánicas que no tenés: <strong>${faltan.slice(0, 5).join(", ")}</strong>${faltan.length > 5 ? ` y ${faltan.length - 5} más` : ""}.`);
   }
+  const sugerencia = games ? sugerenciaItem(games) : "";
+  if (sugerencia) items.push(sugerencia);
   const modos = new Set(own.map((g) => g.modo).filter(Boolean));
   if (modos.size && ![...modos].some((m) => /^Cooperativo/.test(m))) items.push("🤝 Ningún juego cooperativo.");
   return `
@@ -271,13 +292,10 @@ function mecanicasCard(own) {
     const juegos = conMecanicas.filter((g) => g.mecs.includes(i)).map((g) => g.nombre);
     return { label, grupo: MECANICAS_GRUPOS[i], valor: juegos.length, hint: MECANICAS_HINT[label], juegos };
   }).sort((a, b) => orden.indexOf(a.grupo) - orden.indexOf(b.grupo) || b.valor - a.valor || a.label.localeCompare(b.label, "es"));
-  // La card se achica: arriba las primeras filas (por grupo, en cada uno las que tenés primero); el resto, también por grupo, en "Ver N más".
-  const faltan = filas.filter((f) => !f.valor).length;
-  const VISIBLES = 8;
+  // Todas las mecánicas, agrupadas por categoría; las que no tenés quedan en cero.
   return barChartHtml({
-    visibles: VISIBLES,
     titulo: "🧩 Mecánicas",
-    subtitulo: `Sobre ${pluralJuegos(conMecanicas.length)} con mecánicas cargadas en BGG${faltan ? " · las que están en cero son las que no tenés" : ""}`,
+    subtitulo: `Sobre ${pluralJuegos(conMecanicas.length)} con mecánicas cargadas en BGG`,
     filas,
     ayuda: filas.filter((f) => f.hint).map((f) => [f.label, f.hint]),
   });
@@ -316,7 +334,8 @@ function puntajeCard(games) {
     `<tr><td class="puntaje-tabla__juego">${escapeHtml(p.g.nombre)}</td><td>${p.g.mi_puntaje}</td><td>${p.g.puntaje_bgg.toFixed(1)}</td><td class="puntaje-tabla__dif puntaje-tabla__dif--${p.diff > 0 ? "up" : "down"}">${fmtDif(p.diff)}</td></tr>`).join("");
   const grupo = (titulo, items) => items.length ? `<tbody><tr class="puntaje-tabla__grupo"><th colspan="4">${titulo}</th></tr>${filas(items)}</tbody>` : "";
   const arriba = [...puntuados].filter((p) => p.diff > 0).sort((a, b) => b.diff - a.diff).slice(0, 3);
-  const abajo = [...puntuados].filter((p) => p.diff < 0).sort((a, b) => a.diff - b.diff).slice(0, 3);
+  // Los más bajos, del menos negativo (cerca de 0) al más extremo, que queda al final de la tabla.
+  const abajo = [...puntuados].filter((p) => p.diff < 0).sort((a, b) => a.diff - b.diff).slice(0, 3).reverse();
   const resumen = Math.abs(promedio) < 0.25
     ? "Puntuás parecido a BGG."
     : `Puntuás en promedio <strong>${Math.abs(promedio).toFixed(1)} puntos ${promedio > 0 ? "más alto" : "más bajo"}</strong> que BGG.`;
@@ -360,7 +379,7 @@ function renderAnalisis(container, games) {
       ${statTileHtml(puntuados, "con tu puntaje")}
       ${statTileHtml(ranks.length ? `#${Math.min(...ranks).toLocaleString("es-AR")}` : "–", "mejor ranking BGG")}
     </div>
-    ${seccionHtml("🔭 Qué te falta", [faltaCard(own)])}
+    ${seccionHtml("🔭 Resumen", [faltaCard(own, games)])}
     ${seccionHtml("👥 Cantidad de jugadores", [own.length ? jugadoresCard(own) : "", own.length ? calidadJugadoresCard(own) : ""])}
     ${seccionHtml("🧩 Mecánicas y tipo de juego", [own.length ? modoCard(own) : "", own.length ? mecanicasCard(own) : "", gustosCard(games)])}
     ${seccionHtml("⚙️ Complejidad y duración", [

@@ -80,15 +80,16 @@ MECANICAS_CLAVE = [
 MECANICA_ID = {bgg: i for i, (bgg, _) in enumerate(MECANICAS_CLAVE)}
 
 # Grupo de cada mecánica clave (por nombre corto): el sitio las agrupa así en el filtro de ¿Cuál comprar? y en el
-# análisis de Mi ludoteca, en vez de una lista plana de 35.
+# análisis de Mi ludoteca, en vez de una lista plana de 36. Criterio: cada grupo responde una pregunta (con qué juego, qué armo, cómo es el turno, cómo me afectan los demás...).
 GRUPOS_MECANICAS = [
-    ("Cartas", ["Deck Building", "Hand Management", "Drafting", "Trick-taking", "Card Driven"]),
-    ("Colocar y optimizar", ["Tile Placement", "Pattern Building", "Set Collection", "Route Building", "Worker Placement",
-                             "Action Points", "Action Queue", "Pick-up & Deliver", "Area Movement", "Player Powers"]),
-    ("Competir e interactuar", ["Area Control", "Take That", "Auction", "Trading", "Voting", "Race", "Stock Holding"]),
-    ("Azar y riesgo", ["Dice Rolling", "Push Your Luck", "Roll & Move"]),
+    ("Cartas y dados", ["Hand Management", "Deck Building", "Drafting", "Card Driven", "Trick-taking", "Dice Rolling",
+                        "Push Your Luck", "Paper & Pencil"]),
+    ("Tablero y piezas", ["Tile Placement", "Route Building", "Pattern Building", "Set Collection", "Pick-up & Deliver",
+                          "Area Movement"]),
+    ("Turnos y ritmo", ["Roll & Move", "Worker Placement", "Action Points", "Action Queue", "Simultaneous Actions", "Real-Time"]),
+    ("Interacción", ["Take That", "Trading", "Auction", "Area Control", "Voting", "Stock Holding", "Race"]),
     ("Deducción y engaño", ["Deduction", "Bluffing", "Memory", "Pattern Recognition"]),
-    ("Campaña y ritmo", ["Campaign", "Legacy", "Storytelling", "Role Playing", "Real-Time", "Simultaneous Actions", "Paper & Pencil"]),
+    ("Roles y campaña", ["Role Playing", "Player Powers", "Storytelling", "Campaign", "Legacy"]),
 ]
 _GRUPO_DE = {m: g for g, ms in GRUPOS_MECANICAS for m in ms}
 assert set(_GRUPO_DE) == {corto for _, corto in MECANICAS_CLAVE}, "toda mecánica clave necesita un grupo"

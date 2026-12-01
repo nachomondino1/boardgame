@@ -317,9 +317,9 @@ html {
 .bar-more > summary { cursor: pointer; font-size: 0.82rem; font-weight: 700; color: var(--accent); }
 .bar-more > summary::before,
 details.bar-more[open] summary::before { content: none; }
-.bar-more > .bar-list { margin-top: 8px; max-height: 320px; overflow-y: auto; padding-right: 4px; }
-.bar-more__menos, .bar-more[open] .bar-more__mas { display: none; }
-.bar-more[open] .bar-more__menos { display: inline; }
+.bar-more > .bar-list { margin-top: 8px; }
+/* Al abrir, el "Ver N más" desaparece y la lista sigue de corrido, sin caja con scroll. */
+.bar-more[open] > summary { display: none; }
 
 /* "Preguntale a una IA" (Mi ludoteca). */
 .ia-btn { border: 0; background: none; font: inherit; cursor: pointer; }
