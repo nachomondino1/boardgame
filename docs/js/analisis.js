@@ -46,11 +46,21 @@ function barChartHtml({ titulo, subtitulo, filas, nota, ayuda, leyenda, visibles
       ${subtitulo ? `<p class="analisis-card__sub">${escapeHtml(subtitulo)}</p>` : ""}
       ${leyenda ? `<p class="bar-legend"><span class="bar-legend__item"><i class="bar-legend__dot"></i>Se puede jugar</span><span class="bar-legend__item"><i class="bar-legend__dot bar-legend__dot--ideal"></i>Ideal</span></p>` : ""}
       <ul class="bar-list">${rows}</ul>
-      ${resto.length ? `<details class="bar-more"><summary>Ver ${resto.length} más</summary><ul class="bar-list">${rowHtml(resto, filas[visibles - 1].grupo)}</ul></details>` : ""}
+      ${resto.length ? `<details class="bar-more"><summary>Ver ${resto.length} más</summary><ul class="bar-list">${rowHtml(resto, filas[visibles - 1].grupo)}</ul><button type="button" class="bar-more__menos">Ver menos</button></details>` : ""}
       ${nota ? `<p class="analisis-card__note">${nota}</p>` : ""}
       ${ayuda ? `<details class="analisis-card__help"><summary>ℹ️ ¿Qué es cada una?</summary><dl>${ayuda.map(([t, d]) => `<dt>${escapeHtml(t)}</dt><dd>${escapeHtml(d)}</dd>`).join("")}</dl></details>` : ""}
     </article>`;
 }
+
+// "Ver menos" va al pie de la lista desplegada: cierra el bloque y deja la card a la vista.
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest && e.target.closest(".bar-more__menos");
+  if (!btn) return;
+  const det = btn.closest(".bar-more");
+  det.open = false;
+  const card = det.closest(".analisis-card");
+  if (card) card.scrollIntoView({ block: "nearest" });
+});
 
 function statTileHtml(num, label) {
   return `<div class="analisis-stat"><span class="analisis-stat__num">${num}</span><span class="analisis-stat__label">${escapeHtml(label)}</span></div>`;
@@ -294,6 +304,7 @@ function mecanicasCard(own) {
   }).sort((a, b) => orden.indexOf(a.grupo) - orden.indexOf(b.grupo) || b.valor - a.valor || a.label.localeCompare(b.label, "es"));
   // Todas las mecánicas, agrupadas por categoría; las que no tenés quedan en cero.
   return barChartHtml({
+    visibles: 12,
     titulo: "🧩 Mecánicas",
     subtitulo: `Sobre ${pluralJuegos(conMecanicas.length)} con mecánicas cargadas en BGG`,
     filas,

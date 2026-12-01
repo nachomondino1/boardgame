@@ -320,6 +320,7 @@ details.bar-more[open] summary::before { content: none; }
 .bar-more > .bar-list { margin-top: 8px; }
 /* Al abrir, el "Ver N más" desaparece y la lista sigue de corrido, sin caja con scroll. */
 .bar-more[open] > summary { display: none; }
+.bar-more__menos { display: block; margin-top: 8px; padding: 0; border: 0; background: none; font: inherit; font-size: 0.82rem; font-weight: 700; color: var(--accent); cursor: pointer; }
 
 /* "Preguntale a una IA" (Mi ludoteca). */
 .ia-btn { border: 0; background: none; font: inherit; cursor: pointer; }
