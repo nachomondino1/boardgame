@@ -52,6 +52,14 @@
   color: var(--muted);
 }
 
+.analisis-seccion { margin-top: 28px; }
+.falta-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; font-size: 0.88rem; }
+.analisis-seccion__title {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
 .analisis-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -181,17 +189,27 @@
   color: var(--text);
 }
 
-.puntaje-list li {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
+.puntaje-tabla {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
   font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
 }
-
-.puntaje-vals {
-  color: var(--muted);
-  white-space: nowrap;
-}
+.puntaje-tabla th,
+.puntaje-tabla td { padding: 6px 8px; text-align: right; white-space: nowrap; }
+.puntaje-tabla th:first-child,
+.puntaje-tabla td:first-child { padding-left: 0; text-align: left; white-space: normal; }
+.puntaje-tabla th:last-child,
+.puntaje-tabla td:last-child { padding-right: 0; }
+.puntaje-tabla thead th { font-size: 0.72rem; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--border-soft); }
+.puntaje-tabla tbody + tbody { border-top: 1px solid var(--border-soft); }
+.puntaje-tabla__grupo th { padding-top: 12px; font-size: 0.8rem; font-weight: 600; color: var(--muted); text-align: left; }
+.puntaje-tabla td { border-top: 1px solid var(--border-soft); }
+.puntaje-tabla__grupo + tr td { border-top: 0; }
+.puntaje-tabla__dif { font-weight: 700; }
+.puntaje-tabla__dif--up { color: #2f7d4f; }
+.puntaje-tabla__dif--down { color: #b4432b; }
 
 @media (max-width: 640px) {
   .analisis-grid {
@@ -299,7 +317,9 @@ html {
 .bar-more > summary { cursor: pointer; font-size: 0.82rem; font-weight: 700; color: var(--accent); }
 .bar-more > summary::before,
 details.bar-more[open] summary::before { content: none; }
-.bar-more > .bar-list { margin-top: 8px; }
+.bar-more > .bar-list { margin-top: 8px; max-height: 320px; overflow-y: auto; padding-right: 4px; }
+.bar-more__menos, .bar-more[open] .bar-more__mas { display: none; }
+.bar-more[open] .bar-more__menos { display: inline; }
 
 /* "Preguntale a una IA" (Mi ludoteca). */
 .ia-btn { border: 0; background: none; font: inherit; cursor: pointer; }
@@ -317,3 +337,5 @@ details.bar-more[open] summary::before { content: none; }
 /* Título de grupo dentro de un gráfico (p. ej. las mecánicas). */
 .bar-group { margin: 6px 0 -2px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted-soft); }
 .bar-group:first-child { margin-top: 0; }
+
+.bar-games__link { display: inline-block; margin: 4px 0 4px 0; font-size: 0.8rem; font-weight: 600; color: var(--accent); }

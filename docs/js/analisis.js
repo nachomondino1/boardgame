@@ -18,7 +18,7 @@ function pluralJuegos(n) {
 function barChartHtml({ titulo, subtitulo, filas, nota, ayuda, leyenda, visibles, escala }) {
   const max = escala || Math.max(1, ...filas.map((f) => f.valor));
   let grupoActual = null;
-  const rowHtml = (filas) => (grupoActual = null, filas)
+  const rowHtml = (filas, previo = null) => (grupoActual = previo, filas)
     .map((f) => {
       const cab = f.grupo && f.grupo !== grupoActual ? (grupoActual = f.grupo, `<li class="bar-group">${escapeHtml(f.grupo)}</li>`) : "";
       const title = escapeHtml(f.hint ? `${f.label}: ${f.hint}` : `${f.label}: ${pluralJuegos(f.valor)}`);
@@ -33,7 +33,7 @@ function barChartHtml({ titulo, subtitulo, filas, nota, ayuda, leyenda, visibles
         const ideales = new Set(f.idealJuegos || []);
         const lista = [...ordenar(f.juegos.filter((n) => ideales.has(n))).map((n) => `<li class="bar-game--ideal">${escapeHtml(n)}</li>`),
           ...ordenar(f.juegos.filter((n) => !ideales.has(n))).map((n) => `<li>${escapeHtml(n)}</li>`)].join("");
-        return `${cab}<li class="bar-item"><details class="bar-details"><summary class="bar-row${cero}" title="${title}">${fila}</summary><ul class="bar-games">${lista}</ul></details></li>`;
+        return `${cab}<li class="bar-item"><details class="bar-details"><summary class="bar-row${cero}" title="${title}">${fila}</summary><ul class="bar-games">${lista}</ul>${f.enlace ? `<a class="bar-games__link" href="${escapeHtml(f.enlace.href)}" target="_blank" rel="noopener">${escapeHtml(f.enlace.texto)}</a>` : ""}</details></li>`;
       }
       return `${cab}<li class="bar-item"><div class="bar-row${cero}" title="${title}">${fila}</div></li>`;
     })
@@ -46,7 +46,7 @@ function barChartHtml({ titulo, subtitulo, filas, nota, ayuda, leyenda, visibles
       ${subtitulo ? `<p class="analisis-card__sub">${escapeHtml(subtitulo)}</p>` : ""}
       ${leyenda ? `<p class="bar-legend"><span class="bar-legend__item"><i class="bar-legend__dot"></i>Se puede jugar</span><span class="bar-legend__item"><i class="bar-legend__dot bar-legend__dot--ideal"></i>Ideal</span></p>` : ""}
       <ul class="bar-list">${rows}</ul>
-      ${resto.length ? `<details class="bar-more"><summary>Ver ${resto.length} más</summary><ul class="bar-list">${rowHtml(resto)}</ul></details>` : ""}
+      ${resto.length ? `<details class="bar-more"><summary><span class="bar-more__mas">Ver ${resto.length} más</span><span class="bar-more__menos">Ver menos</span></summary><ul class="bar-list">${rowHtml(resto, filas[visibles - 1].grupo)}</ul></details>` : ""}
       ${nota ? `<p class="analisis-card__note">${nota}</p>` : ""}
       ${ayuda ? `<details class="analisis-card__help"><summary>ℹ️ ¿Qué es cada una?</summary><dl>${ayuda.map(([t, d]) => `<dt>${escapeHtml(t)}</dt><dd>${escapeHtml(d)}</dd>`).join("")}</dl></details>` : ""}
     </article>`;
@@ -152,6 +152,106 @@ function jugadoresCard(own) {
   });
 }
 
+// Juegos por época (lustros desde 2000; lo anterior va junto). Se muestran todos los lustros del rango, también los vacíos,
+// para que se vea de cuándo son tus juegos y qué épocas no tenés.
+function epocaCard(own) {
+  const conAnio = own.filter((g) => g.anio != null && g.anio > 0);
+  if (!conAnio.length) return "";
+  const LUSTRO_DESDE = 2000;
+  const clave = (a) => (a < LUSTRO_DESDE ? -1 : Math.floor((a - LUSTRO_DESDE) / 5));
+  const claves = conAnio.map((g) => clave(g.anio));
+  const filas = [];
+  for (let k = Math.min(...claves); k <= Math.max(...claves); k++) {
+    const juegos = conAnio.filter((g) => clave(g.anio) === k).map((g) => g.nombre);
+    const ini = LUSTRO_DESDE + k * 5;
+    filas.push({ label: k < 0 ? `Antes de ${LUSTRO_DESDE}` : `${ini}–${ini + 4}`, valor: juegos.length, juegos });
+  }
+  const anios = conAnio.map((g) => g.anio);
+  return barChartHtml({
+    titulo: "📅 Juegos por época",
+    subtitulo: `Año de publicación de tus juegos, de a cinco años. El más viejo es de ${Math.min(...anios)} y el más nuevo, de ${Math.max(...anios)}.`,
+    filas, nota: notaSinDato(own.length - conAnio.length),
+  });
+}
+
+// Resumen de huecos: qué no tenés, cruzando tus juegos con las categorías de las otras cards. Se calcula entero en el
+// navegador con la colección cargada y el catálogo del sitio; no hace falta ninguna API.
+function faltaCard(own) {
+  if (own.length < 3) return "";
+  const items = [];
+  const sinIdeal = [];
+  for (let n = 1; n <= 6; n++) {
+    if (!own.some((g) => { const r = jugBestRange(g); return r && n >= r[0] && n <= r[1]; })) sinIdeal.push(n);
+  }
+  if (sinIdeal.length && sinIdeal.length < 6) items.push(`👥 Ningún juego tiene como cantidad ideal <strong>${sinIdeal.join(", ")}</strong> jugadores.`);
+  const vacios = (buckets, getValue) => buckets.filter((b) => !own.some((g) => getValue(g) != null && b.match(getValue(g)))).map((b) => b.label.toLowerCase());
+  const sinComplejidad = vacios(BUCKETS_COMPLEJIDAD, (g) => g.complejidad);
+  if (sinComplejidad.length) items.push(`⚙️ Nada de complejidad: <strong>${sinComplejidad.join(", ")}</strong>.`);
+  const sinDuracion = vacios(BUCKETS_DURACION, (g) => g.duracion);
+  if (sinDuracion.length) items.push(`⏱ Nada de duración: <strong>${sinDuracion.join(", ")}</strong>.`);
+  const conMecanicas = own.filter((g) => g.mecs && g.mecs.length);
+  if (conMecanicas.length) {
+    const tenidas = new Set(conMecanicas.flatMap((g) => g.mecs));
+    const grupos = MECANICAS_GRUPOS_ORDEN.filter((gr) => MECANICAS_VOCAB.every((_, i) => MECANICAS_GRUPOS[i] !== gr || !tenidas.has(i)));
+    if (grupos.length) items.push(`🧩 Ninguna mecánica de: <strong>${grupos.join(", ")}</strong>.`);
+    const faltan = MECANICAS_VOCAB.filter((_, i) => !tenidas.has(i));
+    if (faltan.length && !grupos.length) items.push(`🧩 Mecánicas que no tenés: <strong>${faltan.slice(0, 5).join(", ")}</strong>${faltan.length > 5 ? ` y ${faltan.length - 5} más` : ""}.`);
+  }
+  const modos = new Set(own.map((g) => g.modo).filter(Boolean));
+  if (modos.size && ![...modos].some((m) => /^Cooperativo/.test(m))) items.push("🤝 Ningún juego cooperativo.");
+  return `
+    <article class="analisis-card">
+      <h3 class="analisis-card__title">🔭 Qué te falta</h3>
+      <p class="analisis-card__sub">Huecos de tu ludoteca según las demás cards. Sirve para decidir qué comprar.</p>
+      ${items.length ? `<ul class="falta-list">${items.map((t) => `<li>${t}</li>`).join("")}</ul>` : `<p class="analisis-card__note">No se te escapa nada: tenés juegos de todas las categorías.</p>`}
+    </article>`;
+}
+
+const ANALISIS_RANKING = [
+  { label: "Top 100", match: (r) => r <= 100 },
+  { label: "101 a 500", match: (r) => r > 100 && r <= 500 },
+  { label: "501 a 1.000", match: (r) => r > 500 && r <= 1000 },
+  { label: "1.001 a 5.000", match: (r) => r > 1000 && r <= 5000 },
+  { label: "Más de 5.000", match: (r) => r > 5000 },
+];
+
+function rankingCard(own) {
+  const c = bucketCounts(own, ANALISIS_RANKING, (g) => g.ranking_bgg);
+  if (c.filas.every((f) => !f.valor)) return "";
+  return barChartHtml({ titulo: "🏆 Ranking en BGG", subtitulo: "En qué puesto del ranking general de BGG están tus juegos: clásicos muy conocidos o más de nicho.", filas: c.filas, nota: notaSinDato(c.sinDato) });
+}
+
+function reviewsCard(own, todos) {
+  const c = bucketCounts(own, BUCKETS_REVIEWS, (g) => g.reviews_bgg);
+  if (c.filas.every((f) => !f.valor)) return "";
+  const mediana = todos ? medianaReviews(todos) : null;
+  const propia = medianaReviews(own);
+  const nota = [
+    mediana != null && propia != null ? `La mediana de tus juegos es de ${Math.round(propia).toLocaleString("es-AR")} reviews; la de todo el catálogo, ${Math.round(mediana).toLocaleString("es-AR")}.` : "",
+    notaSinDato(c.sinDato),
+  ].filter(Boolean).join(" ");
+  return barChartHtml({ titulo: "💬 Cantidad de reviews", subtitulo: "Cuánta gente puntuó cada uno de tus juegos en BGG. Más reviews, más conocido.", filas: c.filas, nota });
+}
+
+// Editoriales o diseñadores de tus juegos: todos, con los que se repiten primero. Al tocar uno se ven sus juegos.
+function personasCard(own, titulo, subtitulo, getNombres, enlace) {
+  const conDato = own.filter((g) => getNombres(g).length);
+  if (!conDato.length) return "";
+  const mapa = new Map();
+  conDato.forEach((g) => getNombres(g).forEach((n) => mapa.set(n, [...(mapa.get(n) || []), g.nombre])));
+  const filas = [...mapa].map(([label, juegos]) => ({ label, valor: juegos.length, juegos, enlace: enlace ? enlace(label) : null }))
+    .sort((a, b) => b.valor - a.valor || a.label.localeCompare(b.label, "es"));
+  return barChartHtml({
+    titulo, subtitulo, visibles: 8,
+    filas,
+    nota: [filas.some((f) => f.valor >= 2) ? "" : "Ninguno se repite.", notaSinDato(own.length - conDato.length)].filter(Boolean).join(" "),
+  });
+}
+
+const SIN_CREDITO = /uncredited|public domain|various|\(n\/a\)/i;
+const nombresDisenadores = (g) => (g.disenador ? g.disenador.split(",").map((n) => n.trim()).filter((n) => n && !SIN_CREDITO.test(n)) : []);
+const nombresEditorial = (g) => (g.publisher_principal ? [g.publisher_principal] : []);
+
 function modoCard(own) {
   const conteo = new Map();
   own.forEach((g) => { if (g.modo) conteo.set(g.modo, (conteo.get(g.modo) || 0) + 1); });
@@ -173,11 +273,11 @@ function mecanicasCard(own) {
   }).sort((a, b) => orden.indexOf(a.grupo) - orden.indexOf(b.grupo) || b.valor - a.valor || a.label.localeCompare(b.label, "es"));
   // La card se achica: arriba las primeras filas (por grupo, en cada uno las que tenés primero); el resto, también por grupo, en "Ver N más".
   const faltan = filas.filter((f) => !f.valor).length;
-  const VISIBLES = 12;
+  const VISIBLES = 8;
   return barChartHtml({
     visibles: VISIBLES,
     titulo: "🧩 Mecánicas",
-    subtitulo: `Sobre ${pluralJuegos(conMecanicas.length)} con mecánicas cargadas en BGG${faltan ? " · las que están en cero son las que no tenés" : ""} · "Ver más" despliega el resto de los grupos`,
+    subtitulo: `Sobre ${pluralJuegos(conMecanicas.length)} con mecánicas cargadas en BGG${faltan ? " · las que están en cero son las que no tenés" : ""}`,
     filas,
     ayuda: filas.filter((f) => f.hint).map((f) => [f.label, f.hint]),
   });
@@ -211,8 +311,10 @@ function puntajeCard(games) {
     .map((g) => ({ g, diff: g.mi_puntaje - g.puntaje_bgg }));
   if (puntuados.length < 3) return "";
   const promedio = puntuados.reduce((acc, p) => acc + p.diff, 0) / puntuados.length;
-  const lista = (items) => items.map((p) =>
-    `<li><span>${escapeHtml(p.g.nombre)}</span><span class="puntaje-vals">vos ${p.g.mi_puntaje} · BGG ${p.g.puntaje_bgg.toFixed(1)}</span></li>`).join("");
+  const fmtDif = (d) => `${d > 0 ? "+" : d < 0 ? "−" : ""}${Math.abs(d).toFixed(1)}`;
+  const filas = (items) => items.map((p) =>
+    `<tr><td class="puntaje-tabla__juego">${escapeHtml(p.g.nombre)}</td><td>${p.g.mi_puntaje}</td><td>${p.g.puntaje_bgg.toFixed(1)}</td><td class="puntaje-tabla__dif puntaje-tabla__dif--${p.diff > 0 ? "up" : "down"}">${fmtDif(p.diff)}</td></tr>`).join("");
+  const grupo = (titulo, items) => items.length ? `<tbody><tr class="puntaje-tabla__grupo"><th colspan="4">${titulo}</th></tr>${filas(items)}</tbody>` : "";
   const arriba = [...puntuados].filter((p) => p.diff > 0).sort((a, b) => b.diff - a.diff).slice(0, 3);
   const abajo = [...puntuados].filter((p) => p.diff < 0).sort((a, b) => a.diff - b.diff).slice(0, 3);
   const resumen = Math.abs(promedio) < 0.25
@@ -222,9 +324,18 @@ function puntajeCard(games) {
     <article class="analisis-card">
       <h3 class="analisis-card__title">⭐ Tu puntaje contra BGG</h3>
       <p class="analisis-card__sub">${resumen} (${pluralJuegos(puntuados.length)} puntuados)</p>
-      ${arriba.length ? `<h4 class="analisis-card__list-title">Los que ponés más alto</h4><ul class="puntaje-list">${lista(arriba)}</ul>` : ""}
-      ${abajo.length ? `<h4 class="analisis-card__list-title">Los que ponés más bajo</h4><ul class="puntaje-list">${lista(abajo)}</ul>` : ""}
+      <table class="puntaje-tabla">
+        <thead><tr><th>Juego</th><th>Vos</th><th>BGG</th><th>Dif.</th></tr></thead>
+        ${grupo("Los que ponés más alto", arriba)}${grupo("Los que ponés más bajo", abajo)}
+      </table>
     </article>`;
+}
+
+// Una subsección del análisis: título y su grilla de cards. Si ninguna card tiene contenido, no se dibuja.
+function seccionHtml(titulo, cards) {
+  const con = cards.filter(Boolean);
+  if (!con.length) return "";
+  return `<section class="analisis-seccion"><h3 class="analisis-seccion__title">${escapeHtml(titulo)}</h3><div class="analisis-grid">${con.join("")}</div></section>`;
 }
 
 function renderAnalisis(container, games) {
@@ -249,16 +360,23 @@ function renderAnalisis(container, games) {
       ${statTileHtml(puntuados, "con tu puntaje")}
       ${statTileHtml(ranks.length ? `#${Math.min(...ranks).toLocaleString("es-AR")}` : "–", "mejor ranking BGG")}
     </div>
-    <div class="analisis-grid">
-      ${own.length ? jugadoresCard(own) : ""}
-      ${own.length ? calidadJugadoresCard(own) : ""}
-      ${own.length ? barChartHtml({ titulo: "⚙️ Complejidad", subtitulo: "Peso del juego según BGG, de 1 a 5", filas: complejidad.filas, nota: notaSinDato(complejidad.sinDato) }) : ""}
-      ${own.length ? barChartHtml({ titulo: "⏱ Duración", filas: duracion.filas, nota: notaSinDato(duracion.sinDato) }) : ""}
-      ${own.length ? modoCard(own) : ""}
-      ${own.length ? mecanicasCard(own) : ""}
-      ${gustosCard(games)}
-      ${puntajeCard(games)}
-    </div>`;
+    ${seccionHtml("🔭 Qué te falta", [faltaCard(own)])}
+    ${seccionHtml("👥 Cantidad de jugadores", [own.length ? jugadoresCard(own) : "", own.length ? calidadJugadoresCard(own) : ""])}
+    ${seccionHtml("🧩 Mecánicas y tipo de juego", [own.length ? modoCard(own) : "", own.length ? mecanicasCard(own) : "", gustosCard(games)])}
+    ${seccionHtml("⚙️ Complejidad y duración", [
+      own.length ? barChartHtml({ titulo: "⚙️ Complejidad", subtitulo: "Peso del juego según BGG, de 1 a 5", filas: complejidad.filas, nota: notaSinDato(complejidad.sinDato) }) : "",
+      own.length ? barChartHtml({ titulo: "⏱ Duración", filas: duracion.filas, nota: notaSinDato(duracion.sinDato) }) : "",
+    ])}
+    ${seccionHtml("📈 Popularidad", [rankingCard(own), reviewsCard(own, games)])}
+    ${seccionHtml("✍️ Editoriales y diseñadores", [
+      personasCard(own, "🏢 Editoriales", "Quién publica tus juegos, con las que se repiten primero. Tocá una para ver cuáles son.", nombresEditorial,
+        (n) => ({ href: `https://boardgamegeek.com/geeksearch.php?action=search&objecttype=boardgamepublisher&q=${encodeURIComponent(n)}`, texto: `Más juegos de ${n} en BGG ↗` })),
+      personasCard(own, "🎨 Diseñadores", "Quién ideó tus juegos (no el arte), con los que se repiten primero. Tocá uno para ver cuáles son.", nombresDisenadores,
+        (n) => ({ href: `https://boardgamegeek.com/geeksearch.php?action=search&objecttype=boardgamedesigner&q=${encodeURIComponent(n)}`, texto: `Más juegos de ${n} en BGG ↗` })),
+    ])}
+    ${seccionHtml("📅 Época", [own.length ? epocaCard(own) : ""])}
+    ${seccionHtml("⭐ Tus puntajes", [puntajeCard(games)])}
+  `;
 
   // Las mecánicas salen de la ficha: se piden una vez y se vuelve a dibujar.
   hydrate(games.filter((g) => g.estado === "Own" || g.estado === "Prev. owned")).then((n) => { if (n) renderAnalisis(container, games); });
