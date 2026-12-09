@@ -282,18 +282,62 @@ function perfilGustos(games) {
   // Las mecánicas del juego que puntuás alto (para decir cuáles son, en vez de un "te va a gustar" genérico).
   f.mecFavoritas = (g) => (g.mecs || []).map((i) => { const m = mecs.get(i); return { i, a: m ? suavizado(m.num, m.den) : 0 }; })
     .filter((m) => m.a > 0.3).sort((a, b) => b.a - a.a).slice(0, 2).map((m) => MECANICAS_VOCAB[m.i]);
+  // Mecánicas que te gustan menos que el resto: al menos 2 juegos con esa mecánica y, en promedio, 1 punto o más por
+  // debajo de tu puntaje medio. Los juegos que las tienen no se recomiendan.
+  f.evitadas = new Set([...mecs].filter(([, m]) => m.den >= 2 && m.num / m.den <= -1).map(([i]) => i));
   return f;
+}
+
+// Calidad según BGG: el promedio de la comunidad corregido por cantidad de votos (como el "geek rating" de BGG: suma
+// 100 votos de 5,5), para que un 8,0 con 1.200 votos no valga lo mismo que un 8,0 con 60.000.
+const calidadBgg = (g) => (g.reviews_bgg * g.puntaje_bgg + 100 * 5.5) / (g.reviews_bgg + 100);
+
+// Rating que se espera que le pongas a un juego: parte del puntaje de BGG (lo único que hay si no puntuaste nada) y lo
+// corrige con tus puntajes. Cada juego que puntuaste "vota" según cuánto se parece (mecánicas, complejidad, duración)
+// y cuánto te gustó respecto de lo que BGG esperaría; el voto pesa más cuanto más parecido es y cuantos más
+// parecidos hay (con pocos datos el ajuste es chico). Devuelve { p, adj, vecino }: rating esperado, ajuste personal
+// y el juego tuyo más parecido que puntuaste bien.
+function prediccionRating(games) {
+  const sin = (g) => ({ p: calidadBgg(g), adj: 0, vecino: null });
+  const puntuados = games.filter((g) => esMio(g) && g.mi_puntaje != null && g.puntaje_bgg != null);
+  if (puntuados.length < 3) return sin;
+  const difs = puntuados.map((g) => g.mi_puntaje - g.puntaje_bgg);
+  const mediaDif = difs.reduce((a, d) => a + d, 0) / difs.length; // si puntuás todo más alto que BGG, eso no es "gusto"
+  const res = new Map(puntuados.map((g, i) => [g.bgg_id, difs[i] - mediaDif]));
+  const k = (d, ancho) => Math.exp(-((d / ancho) ** 2));
+  const similitud = (a, b) => {
+    let v = 0, w = 0;
+    if (a.mecs && a.mecs.length && b.mecs && b.mecs.length) {
+      const comunes = a.mecs.filter((i) => b.mecs.includes(i)).length;
+      v += 0.5 * comunes / new Set([...a.mecs, ...b.mecs]).size; w += 0.5;
+    }
+    if (a.complejidad != null && b.complejidad != null) { v += 0.3 * k(a.complejidad - b.complejidad, 0.7); w += 0.3; }
+    if (a.duracion > 0 && b.duracion > 0) { v += 0.2 * k(Math.log(a.duracion / b.duracion), 0.6); w += 0.2; }
+    return w ? v / w : 0;
+  };
+  return (g) => {
+    const vecinos = puntuados.filter((h) => h.bgg_id !== g.bgg_id).map((h) => ({ h, s: similitud(g, h) }))
+      .filter((x) => x.s >= 0.2).sort((a, b) => b.s - a.s).slice(0, 6);
+    const S = vecinos.reduce((a, x) => a + x.s, 0);
+    const adj = vecinos.reduce((a, x) => a + x.s * res.get(x.h.bgg_id), 0) / (S + 1.2);
+    const mejor = vecinos.filter((x) => x.s >= 0.35 && res.get(x.h.bgg_id) >= 0.5).sort((a, b) => b.s * res.get(b.h.bgg_id) - a.s * res.get(a.h.bgg_id))[0];
+    return { p: calidadBgg(g) + adj, adj, vecino: mejor ? { nombre: mejor.h.nombre, rating: mejor.h.mi_puntaje } : null };
+  };
 }
 
 // Cada tema separa lo que ya tenés (más de lo que te gusta o te queda cómodo) de lo que te falta. Un juego se
 // recomienda una sola vez en todo el análisis: los temas más específicos eligen primero.
 function recomendacionesCards(own, games) {
   if (own.length < 3) return [];
-  const cand = games.filter((g) => !esMio(g) && !ES_EXPANSION.test(g.nombre) && g.reviews_bgg >= 1000 && g.puntaje_bgg != null);
-  // Orden de las recomendaciones: tus puntajes mandan (afinidad del juego con lo que puntuás alto) y el puntaje de BGG
-  // desempata; sin puntajes tuyos, solo cuenta BGG.
   const afinidad = perfilGustos(games);
-  const rank = (g) => g.puntaje_bgg + (afinidad ? 1.5 * afinidad(g) : 0);
+  let cand = games.filter((g) => !esMio(g) && !ES_EXPANSION.test(g.nombre) && g.reviews_bgg >= 1000 && g.puntaje_bgg != null
+    && !(afinidad && (g.mecs || []).some((i) => afinidad.evitadas.has(i))));
+  // Orden de las recomendaciones: por el rating esperado (BGG ajustado con tus puntajes).
+  // Rating esperado de cada juego (BGG corregido por tus puntajes; solo BGG si puntuaste menos de 3).
+  const prediccion = prediccionRating(games);
+  const cache = new Map();
+  const P = (g) => { if (!cache.has(g.bgg_id)) cache.set(g.bgg_id, prediccion(g)); return cache.get(g.bgg_id); };
+  const rank = (g) => P(g).p;
   const porPuntaje = (arr) => arr.sort((a, b) => rank(b.g) - rank(a.g));
   const usados = new Set();
   const conMec = own.filter((g) => g.mecs && g.mecs.length);
@@ -320,27 +364,39 @@ function recomendacionesCards(own, games) {
   const fueraDeRango = (g) => (rCompl && g.complejidad != null && (g.complejidad < rCompl.min || g.complejidad > rCompl.max))
     || (rDur && g.duracion != null && (g.duracion < rDur.min || g.duracion > rDur.max));
 
-  // Top combinado: un solo puntaje por juego que suma tus gustos, los huecos que cubre y el puntaje de BGG.
-  // Los juegos muy lejos de tu rango de complejidad o duración quedan afuera. Elige primero, así el resto no los repite.
+  // Filtro general: antes de pensar en qué hueco cubre, un juego tiene que encajar con tu ludoteca. Se descartan los que
+  // quedan lejos de tu complejidad o duración, los que no se pueden jugar con las cantidades de gente que más usás y los
+  // que tienen un rating esperado menor a 7,2 (BGG ajustado por tus puntajes: lo que se parece a lo que puntuaste bajo
+  // baja). Prefiero pocos y buenos.
+  const tipicos = [1, 2, 3, 4, 5, 6, 7, 8].filter((n) => own.filter((g) => g.jug_min != null && g.jug_max != null && n >= g.jug_min && n <= g.jug_max).length >= own.length * 0.5);
+  const sirvePara = (g) => !tipicos.length || g.jug_min == null || g.jug_max == null || tipicos.some((n) => n >= g.jug_min && n <= g.jug_max);
+  const encaja = (g) => P(g).p >= 7.2 && !fueraDeRango(g) && sirvePara(g);
+  cand = cand.filter(encaja);
+
+  // Top combinado: parte del rating esperado (BGG + tus puntajes) y suma un bono chico por cada hueco que cubre, que
+  // sirve para desempatar entre juegos igual de buenos, no para subir uno mediocre. Elige primero, así el resto no los repite.
   const puntuar = (g) => {
+    const pr = P(g);
     const motivos = [];
-    let pts = g.puntaje_bgg - 7;
-    if (afinidad) { pts += 1.5 * afinidad(g); const fav = afinidad.mecFavoritas(g); if (fav.length) motivos.push(`mecánicas que puntuás alto: ${fav.join(", ")}`); }
+    if (pr.vecino) motivos.push(`parecido a ${pr.vecino.nombre}, que puntuaste ${pr.vecino.rating}`);
+    let bono = 0, huecos = 0;
     const ns = sinIdeal.filter((n) => idealDe(g, n));
-    if (ns.length) { pts += Math.min(1.5, 0.8 * ns.length); motivos.push(`ideal para ${ns.join(", ")} ${ns.length === 1 && ns[0] === 1 ? "jugador" : "jugadores"}, que no cubrís`); }
-    if (sinCoop && /^Cooperativo/.test(g.modo || "")) { pts += 1; motivos.push("cooperativo, que no tenés"); }
+    if (ns.length) { bono += Math.min(0.8, 0.4 * ns.length); huecos++; motivos.push(`ideal para ${ns.join(", ")} ${ns.length === 1 && ns[0] === 1 ? "jugador" : "jugadores"}, que no cubrís`); }
+    if (sinCoop && /^Cooperativo/.test(g.modo || "")) { bono += 0.5; huecos++; motivos.push("cooperativo, que no tenés"); }
     const nuevas = faltanMec.filter((m) => g.mecs && g.mecs.includes(m.i));
-    if (nuevas.length) { pts += Math.min(1.2, 0.4 * nuevas.length); motivos.push(`mecánicas nuevas: ${nuevas.slice(0, 2).map((m) => m.label).join(", ")}`); }
+    if (nuevas.length) { bono += Math.min(0.6, 0.2 * nuevas.length); huecos++; motivos.push(`mecánicas nuevas: ${nuevas.slice(0, 2).map((m) => m.label).join(", ")}`); }
     const bc = huecoEn(BUCKETS_COMPLEJIDAD, rCompl, (x) => x.complejidad, g);
-    if (bc) { pts += 0.6; motivos.push(`franja de complejidad que no tenés (${bc.label.toLowerCase()})`); }
+    if (bc) { bono += 0.3; huecos++; motivos.push(`franja de complejidad que no tenés (${bc.label.toLowerCase()})`); }
     const bd = huecoEn(BUCKETS_DURACION, rDur, (x) => x.duracion, g);
-    if (bd) { pts += 0.6; motivos.push(`franja de duración que no tenés (${bd.label.toLowerCase()})`); }
-    return { g, pts, motivo: motivos.map(escapeHtml).join(" · ") };
+    if (bd) { bono += 0.3; huecos++; motivos.push(`franja de duración que no tenés (${bd.label.toLowerCase()})`); }
+    return { g, pts: pr.p + bono, huecos, adj: pr.adj, motivo: motivos.map(escapeHtml).join(" · ") };
   };
-  const mejores5 = cand.filter((g) => !fueraDeRango(g)).map(puntuar).sort((a, b) => b.pts - a.pts);
-  const topCombinado = bloqueRec("⭐ Tus 5 mejores recomendaciones", afinidad
-    ? "Combinan lo que puntuás alto con los huecos de tu ludoteca; cada una dice por qué."
-    : "Combinan los huecos de tu ludoteca con el puntaje de BGG; cada una dice por qué.", mejores5, usados, 5);
+  // Al top solo entran los que cubren algún hueco y a los que tus puntajes no les restan.
+  const mejores5 = cand.map(puntuar).filter((c) => c.huecos > 0 && c.adj >= -0.15).sort((a, b) => b.pts - a.pts);
+  const conPuntajes = games.filter((g) => esMio(g) && g.mi_puntaje != null).length >= 3;
+  const topCombinado = bloqueRec("⭐ Tus 5 mejores recomendaciones", conPuntajes
+    ? "Juegos bien puntuados en BGG, ajustados según cuánto se parecen a lo que puntuaste alto o bajo, que encajan con tu complejidad, duración y cantidad de gente, y que además cubren algún hueco. Si no hay 5 buenos, ves menos."
+    : "Juegos bien puntuados en BGG que encajan con tu complejidad, duración y cantidad de gente, y que además cubren algún hueco. Si puntuás tus juegos (al menos 3), se ajustan a tus gustos. Si no hay 5 buenos, ves menos.", mejores5, usados, 5);
 
   // Cooperativo y jugadores (los huecos más concretos).
   let coop = null;
@@ -403,8 +459,8 @@ function recomendacionesCards(own, games) {
   ].filter(Boolean);
   const res = [];
   if (topCombinado) res.push({ juegos: topCombinado.juegos, html: `<section class="rec-bloque">${topCombinado.html}</section>` });
-  if (porTema.length) res.push({ juegos: porTema.flatMap((g) => g.juegos), html: `<details class="rec-mas"><summary>Ver más recomendaciones, por hueco</summary>${porTema.map((g) => g.html).join("")}</details>` });
-  res.porPuntajes = !!afinidad;
+  if (porTema.length) res.push({ juegos: porTema.flatMap((g) => g.juegos), html: `<details class="rec-mas"><summary>Ver más recomendaciones</summary>${porTema.map((g) => g.html).join("")}</details>` });
+  res.porPuntajes = conPuntajes;
   return res;
 }
 
@@ -493,7 +549,7 @@ function recomendacionesSeccion(own, recs) {
   if (!falta && !recs.length) return "";
   return `<section class="analisis-seccion">
     <div class="analisis-grid">${falta}</div>
-    <p class="analisis-card__note">${recs.porPuntajes ? "Dentro de cada hueco, van primero los juegos más parecidos a los que puntuaste alto (mecánicas, complejidad y duración), con el puntaje de BGG como desempate." : "Estos van ordenados por el puntaje de BGG. Si puntuás tus juegos en BGG (al menos 6), las recomendaciones se ajustan a tus gustos."}</p>${recs.map((r) => r.html).join("")}</section>`;
+    <p class="analisis-card__note">${recs.porPuntajes ? "El orden parte del puntaje de BGG y se ajusta con tus puntajes: suben los juegos parecidos a los que puntuaste alto y bajan los parecidos a los que puntuaste bajo." : "Estos van ordenados por el puntaje de BGG. Si puntuás tus juegos en BGG (al menos 3), las recomendaciones se ajustan a tus gustos."}</p>${recs.map((r) => r.html).join("")}</section>`;
 }
 
 const ANALISIS_RANKING = [
