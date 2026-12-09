@@ -274,11 +274,15 @@ function perfilGustos(games) {
   };
   const porCompl = porEscala((g) => g.complejidad, 0.6);
   const porDur = porEscala((g) => (g.duracion > 0 ? Math.log(g.duracion) : null), 0.5);
-  return (g) => {
+  const f = (g) => {
     const ms = (g.mecs || []).map((i) => { const m = mecs.get(i); return m ? suavizado(m.num, m.den) : 0; });
     const porMec = ms.length ? ms.reduce((a, v) => a + v, 0) / ms.length : 0;
     return porMec + porCompl(g) + porDur(g);
   };
+  // Las mecánicas del juego que puntuás alto (para decir cuáles son, en vez de un "te va a gustar" genérico).
+  f.mecFavoritas = (g) => (g.mecs || []).map((i) => { const m = mecs.get(i); return { i, a: m ? suavizado(m.num, m.den) : 0 }; })
+    .filter((m) => m.a > 0.3).sort((a, b) => b.a - a.a).slice(0, 2).map((m) => MECANICAS_VOCAB[m.i]);
+  return f;
 }
 
 // Cada tema separa lo que ya tenés (más de lo que te gusta o te queda cómodo) de lo que te falta. Un juego se
@@ -321,7 +325,7 @@ function recomendacionesCards(own, games) {
   const puntuar = (g) => {
     const motivos = [];
     let pts = g.puntaje_bgg - 7;
-    if (afinidad) { const a = afinidad(g); pts += 1.5 * a; if (a > 0.3) motivos.push("parecido a lo que puntuás alto"); }
+    if (afinidad) { pts += 1.5 * afinidad(g); const fav = afinidad.mecFavoritas(g); if (fav.length) motivos.push(`mecánicas que puntuás alto: ${fav.join(", ")}`); }
     const ns = sinIdeal.filter((n) => idealDe(g, n));
     if (ns.length) { pts += Math.min(1.5, 0.8 * ns.length); motivos.push(`ideal para ${ns.join(", ")} ${ns.length === 1 && ns[0] === 1 ? "jugador" : "jugadores"}, que no cubrís`); }
     if (sinCoop && /^Cooperativo/.test(g.modo || "")) { pts += 1; motivos.push("cooperativo, que no tenés"); }
