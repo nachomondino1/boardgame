@@ -25,24 +25,32 @@
   font-size: 0.9rem;
 }
 
+.analisis-dash { display: grid; gap: 16px; margin-bottom: 16px; }
+.analisis-dash__titulo { margin: 0 0 8px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .analisis-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 40px;
-  margin: 0 0 24px;
-  padding: 16px 20px;
-  background: var(--surface);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
 }
 
 .analisis-stat {
   display: flex;
   flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
 }
+.analisis-stat--hero { border-color: var(--accent, currentColor); }
+.analisis-stat__icon { font-size: 1.1rem; }
+.analisis-stat__sub { font-size: 0.76rem; color: var(--muted); }
 
 .analisis-stat__num {
   font-size: 1.6rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
@@ -340,3 +348,9 @@ details.bar-more[open] summary::before { content: none; }
 .bar-group:first-child { margin-top: 0; }
 
 .bar-games__link { display: inline-block; margin: 4px 0 4px 0; font-size: 0.8rem; font-weight: 600; color: var(--accent); }
+
+/* Resumen en prosa y recomendaciones (cards completas de juego, una tanda por hueco). */
+.analisis-resumen { margin: 0; line-height: 1.6; }
+.rec-bloque { margin-top: 22px; }
+.rec-bloque__title { margin: 0 0 4px; font-size: 1rem; font-weight: 800; }
+.rec-item__motivo { margin: 0 0 6px; font-size: 0.82rem; font-weight: 700; color: var(--muted); }

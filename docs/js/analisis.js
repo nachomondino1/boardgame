@@ -62,8 +62,42 @@ document.addEventListener("click", (e) => {
   if (card) card.scrollIntoView({ block: "nearest" });
 });
 
-function statTileHtml(num, label) {
-  return `<div class="analisis-stat"><span class="analisis-stat__num">${num}</span><span class="analisis-stat__label">${escapeHtml(label)}</span></div>`;
+function statTileHtml(num, label, { icon, sub, hero } = {}) {
+  return `<div class="analisis-stat${hero ? " analisis-stat--hero" : ""}">${icon ? `<span class="analisis-stat__icon" aria-hidden="true">${icon}</span>` : ""}<span class="analisis-stat__num">${num}</span><span class="analisis-stat__label">${escapeHtml(label)}</span>${sub ? `<span class="analisis-stat__sub">${sub}</span>` : ""}</div>`;
+}
+
+// Tablero del resumen: números clave de la colección (arriba) y de tus gustos (abajo).
+function dashboardHtml(games, own, want) {
+  const propios = games.filter((g) => g.estado === "Own" || g.estado === "Prev. owned");
+  const tuve = games.filter((g) => g.estado === "Prev. owned").length;
+  const nums = (arr, f) => arr.map(f).filter((v) => v != null);
+  const prom = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+  const usd = (n) => `US$ ${Math.round(n).toLocaleString("es-AR")}`;
+  const valor = (arr) => { const v = nums(arr, (g) => g.precio_ref_usd); return v.length ? { total: v.reduce((x, y) => x + y, 0), n: v.length } : null; };
+  const vOwn = valor(own), vWant = valor(want);
+  const puntuados = propios.filter((g) => g.mi_puntaje != null);
+  const miProm = prom(puntuados.map((g) => g.mi_puntaje));
+  const mejor = [...puntuados].sort((a, b) => b.mi_puntaje - a.mi_puntaje || (a.ranking_bgg ?? 1e9) - (b.ranking_bgg ?? 1e9))[0];
+  const ranks = nums(own, (g) => g.ranking_bgg);
+  const bgg = prom(nums(own, (g) => g.puntaje_bgg));
+  const comp = prom(nums(own, (g) => g.complejidad));
+  const dur = nums(own, (g) => g.duracion).sort((a, b) => a - b);
+  const anios = nums(own, (g) => (g.anio > 0 ? g.anio : null));
+  const fila = (titulo, tiles) => `<div class="analisis-dash__fila"><p class="analisis-dash__titulo">${titulo}</p><div class="analisis-stats">${tiles.filter(Boolean).join("")}</div></div>`;
+  return `<div class="analisis-dash">
+    ${fila("Tu colección", [
+      statTileHtml(own.length, "juegos en casa", { icon: "🏠", hero: true, sub: tuve ? `y ${tuve} que tuviste` : "" }),
+      statTileHtml(want.length, "para comprar", { icon: "🛒", sub: vWant ? `≈ ${usd(vWant.total)}${vWant.n < want.length ? ` (${vWant.n} con precio)` : ""}` : "" }),
+      vOwn ? statTileHtml(usd(vOwn.total), "valor de lo que tenés", { icon: "💰", sub: vOwn.n < own.length ? `precio de ${vOwn.n} de ${own.length}` : "precio de referencia" }) : "",
+      anios.length ? statTileHtml(`${Math.min(...anios)}–${Math.max(...anios)}`, "épocas que cubrís", { icon: "📅" }) : "",
+    ])}
+    ${fila("Cómo son y cómo los puntuás", [
+      statTileHtml(puntuados.length, "con tu puntaje", { icon: "⭐", sub: miProm != null ? `promedio ${miProm.toFixed(1)}` : "" }),
+      mejor ? statTileHtml(escapeHtml(mejor.nombre), "tu favorito", { icon: "❤️", sub: `le pusiste ${mejor.mi_puntaje}`, hero: false }) : "",
+      ranks.length ? statTileHtml(`#${Math.min(...ranks).toLocaleString("es-AR")}`, "mejor ranking BGG", { icon: "🏆", sub: bgg != null ? `puntaje BGG medio ${bgg.toFixed(1)}` : "" }) : "",
+      comp != null ? statTileHtml(comp.toFixed(1), "complejidad media", { icon: "⚙️", sub: dur.length ? `duración típica ${dur[Math.floor(dur.length / 2)]} min` : "de 1 a 5" }) : "",
+    ])}
+  </div>`;
 }
 
 function bucketCounts(games, buckets, getValue) {
@@ -186,26 +220,87 @@ function epocaCard(own) {
 
 // Resumen de huecos: qué no tenés, cruzando tus juegos con las categorías de las otras cards. Se calcula entero en el
 // navegador con la colección cargada y el catálogo del sitio; no hace falta ninguna API.
-// Juegos para vos: toma las 3 mecánicas que mejor puntuás (mismo criterio que "Qué mecánicas te gustan más") y busca,
-// entre los juegos del catálogo que no tenés, los que más de esas mecánicas combinan, con buen puntaje y reviews.
-function sugerenciaItem(games) {
-  const puntuados = games.filter((g) => (g.estado === "Own" || g.estado === "Prev. owned") && g.mi_puntaje != null && g.mecs && g.mecs.length);
-  if (puntuados.length < 6) return "";
-  const top = MECANICAS_VOCAB.map((label, i) => {
-    const j = puntuados.filter((g) => g.mecs.includes(i));
-    return { i, label, prom: j.length ? j.reduce((a, g) => a + g.mi_puntaje, 0) / j.length : null, n: j.length };
-  }).filter((m) => m.n >= 2).sort((a, b) => b.prom - a.prom || b.n - a.n).slice(0, 3);
-  if (top.length < 2) return "";
-  const candidatos = games.filter((g) => g.estado !== "Own" && g.estado !== "Prev. owned" && g.mecs && g.reviews_bgg >= 1000 && g.puntaje_bgg != null)
-    .map((g) => ({ g, coinciden: top.filter((m) => g.mecs.includes(m.i)) }))
-    .filter((c) => c.coinciden.length >= 2)
-    .sort((a, b) => b.coinciden.length - a.coinciden.length || b.g.puntaje_bgg - a.g.puntaje_bgg)
-    .slice(0, 3);
-  if (!candidatos.length) return "";
-  return `🎯 Como tus mecánicas favoritas son <strong>${top.map((m) => escapeHtml(m.label)).join(", ")}</strong>, te pueden ir: ${candidatos.map((c) => `<strong>${escapeHtml(c.g.nombre)}</strong> (${c.coinciden.map((m) => escapeHtml(m.label)).join(" + ")})`).join("; ")}.`;
+// Juegos recomendados: una card por hueco de tu ludoteca. Los candidatos son juegos del catálogo que no tenés, con
+// buen puntaje y al menos 1.000 reviews en BGG; cada card muestra los 3 mejores para ese hueco.
+// El catálogo ya deja afuera las expansiones de BGG, pero se cuelan algunas que BGG lista como juego: se descartan por nombre.
+const ES_EXPANSION = /\bexpansions?\b|\bfan[- ]made\b|\bpromo\b/i;
+const esMio = (g) => g.estado === "Own" || g.estado === "Prev. owned";
+
+function recCard(titulo, sub, items) {
+  if (!items.length) return null;
+  const juegos = items.slice(0, 3);
+  const html = `
+    <section class="rec-bloque">
+      <h4 class="rec-bloque__title">${escapeHtml(titulo)}</h4>
+      <p class="analisis-card__sub">${sub}</p>
+      <div class="grid">${juegos.map(({ g, motivo }) => `<div class="rec-item">${motivo ? `<p class="rec-item__motivo">${motivo}</p>` : ""}${cardTemplate(g)}</div>`).join("")}</div>
+    </section>`;
+  return { html, juegos: juegos.map((j) => j.g) };
 }
 
-function faltaCard(own, games) {
+function recomendacionesCards(own, games) {
+  if (own.length < 3) return [];
+  const cand = games.filter((g) => !esMio(g) && !ES_EXPANSION.test(g.nombre) && g.reviews_bgg >= 1000 && g.puntaje_bgg != null);
+  const mejores = (arr) => arr.sort((a, b) => b.g.puntaje_bgg - a.g.puntaje_bgg);
+  const cards = [];
+
+  // Mecánicas favoritas: las 3 que mejor puntuás (mismo criterio que "Qué mecánicas te gustan más").
+  const puntuados = games.filter((g) => esMio(g) && g.mi_puntaje != null && g.mecs && g.mecs.length);
+  if (puntuados.length >= 6) {
+    const top = MECANICAS_VOCAB.map((label, i) => {
+      const j = puntuados.filter((g) => g.mecs.includes(i));
+      return { i, label, prom: j.length ? j.reduce((a, g) => a + g.mi_puntaje, 0) / j.length : null, n: j.length };
+    }).filter((m) => m.n >= 2).sort((a, b) => b.prom - a.prom || b.n - a.n).slice(0, 3);
+    if (top.length >= 2) {
+      const items = cand.filter((g) => g.mecs).map((g) => ({ g, co: top.filter((m) => g.mecs.includes(m.i)) })).filter((c) => c.co.length >= 2)
+        .sort((a, b) => b.co.length - a.co.length || b.g.puntaje_bgg - a.g.puntaje_bgg)
+        .map((c) => ({ g: c.g, motivo: c.co.map((m) => escapeHtml(m.label)).join(" + ") }));
+      cards.push(recCard("🎯 Según tus mecánicas favoritas", `Las que mejor puntuás: <strong>${top.map((m) => escapeHtml(m.label)).join(", ")}</strong>.`, items));
+    }
+  }
+
+  // Cantidad de jugadores ideal que no cubrís (de 1 a 6).
+  const idealDe = (g, n) => { const r = jugBestRange(g); return r && n >= r[0] && n <= r[1]; };
+  const sinIdeal = [1, 2, 3, 4, 5, 6].filter((n) => !own.some((g) => idealDe(g, n)));
+  if (sinIdeal.length && sinIdeal.length < 6) {
+    const items = mejores(cand.map((g) => ({ g, ns: sinIdeal.filter((n) => idealDe(g, n)) })).filter((c) => c.ns.length)
+      .map((c) => ({ g: c.g, motivo: `Ideal para ${c.ns.join(", ")} ${c.ns.length === 1 && c.ns[0] === 1 ? "jugador" : "jugadores"}` })));
+    cards.push(recCard("👥 Para la gente que te falta", `Ningún juego tuyo es ideal para <strong>${sinIdeal.join(", ")}</strong> jugadores.`, items));
+  }
+
+  // Cooperativo, si no tenés ninguno.
+  const modos = new Set(own.map((g) => g.modo).filter(Boolean));
+  if (modos.size && ![...modos].some((m) => /^Cooperativo/.test(m))) {
+    cards.push(recCard("🤝 Tu primer cooperativo", "No tenés ningún juego cooperativo.", mejores(cand.filter((g) => /^Cooperativo/.test(g.modo || "")).map((g) => ({ g })))));
+  }
+
+  // Mecánicas (o grupos enteros) que no tenés.
+  const conMec = own.filter((g) => g.mecs && g.mecs.length);
+  if (conMec.length) {
+    const tenidas = new Set(conMec.flatMap((g) => g.mecs));
+    const faltan = MECANICAS_VOCAB.map((label, i) => ({ label, i })).filter((m) => !tenidas.has(m.i));
+    const items = mejores(cand.filter((g) => g.mecs).map((g) => ({ g, ms: faltan.filter((m) => g.mecs.includes(m.i)) })).filter((c) => c.ms.length)
+      .map((c) => ({ g: c.g, motivo: `Trae ${c.ms.map((m) => escapeHtml(m.label)).join(" + ")}`, n: c.ms.length })))
+      .sort((a, b) => b.n - a.n || b.g.puntaje_bgg - a.g.puntaje_bgg);
+    if (faltan.length) cards.push(recCard("🧩 Mecánicas que no probaste", `Te faltan ${faltan.length} de ${MECANICAS_VOCAB.length} mecánicas.`, items));
+  }
+
+  // Complejidad y duración sin juegos.
+  const hueco = (buckets, getValue) => buckets.filter((b) => !own.some((g) => getValue(g) != null && b.match(getValue(g))));
+  const bucketCard = (titulo, buckets, getValue) => {
+    const vac = hueco(buckets, getValue);
+    if (!vac.length) return "";
+    const items = mejores(cand.map((g) => ({ g, b: vac.find((b) => getValue(g) != null && b.match(getValue(g))) })).filter((c) => c.b)
+      .map((c) => ({ g: c.g, motivo: escapeHtml(c.b.label) })));
+    return recCard(titulo, `No tenés nada de: <strong>${vac.map((b) => escapeHtml(b.label.toLowerCase())).join(", ")}</strong>.`, items);
+  };
+  cards.push(bucketCard("⚙️ Otra complejidad", BUCKETS_COMPLEJIDAD, (g) => g.complejidad));
+  cards.push(bucketCard("⏱ Otra duración", BUCKETS_DURACION, (g) => g.duracion));
+  return cards.filter(Boolean);
+}
+
+
+function faltaCard(own) {
   if (own.length < 3) return "";
   const items = [];
   const sinIdeal = [];
@@ -226,16 +321,42 @@ function faltaCard(own, games) {
     const faltan = MECANICAS_VOCAB.filter((_, i) => !tenidas.has(i));
     if (faltan.length && !grupos.length) items.push(`🧩 Mecánicas que no tenés: <strong>${faltan.slice(0, 5).join(", ")}</strong>${faltan.length > 5 ? ` y ${faltan.length - 5} más` : ""}.`);
   }
-  const sugerencia = games ? sugerenciaItem(games) : "";
-  if (sugerencia) items.push(sugerencia);
   const modos = new Set(own.map((g) => g.modo).filter(Boolean));
   if (modos.size && ![...modos].some((m) => /^Cooperativo/.test(m))) items.push("🤝 Ningún juego cooperativo.");
   return `
     <article class="analisis-card">
       <h3 class="analisis-card__title">🔭 Qué te falta</h3>
-      <p class="analisis-card__sub">Huecos de tu ludoteca según las demás cards. Sirve para decidir qué comprar.</p>
+      <p class="analisis-card__sub">Huecos de tu ludoteca según las demás cards. Abajo, juegos para cubrirlos.</p>
       ${items.length ? `<ul class="falta-list">${items.map((t) => `<li>${t}</li>`).join("")}</ul>` : `<p class="analisis-card__note">No se te escapa nada: tenés juegos de todas las categorías.</p>`}
     </article>`;
+}
+
+// Resumen en prosa de la ludoteca, para leer antes de los gráficos.
+function resumenCard(own) {
+  if (own.length < 3) return "";
+  const prom = (arr) => (arr.length ? arr.reduce((a, v) => a + v, 0) / arr.length : null);
+  const frases = [`Tenés <strong>${pluralJuegos(own.length)}</strong> en casa.`];
+  const comp = prom(own.map((g) => g.complejidad).filter((v) => v != null));
+  const dur = own.map((g) => g.duracion).filter((v) => v != null).sort((a, b) => a - b);
+  if (comp != null) frases.push(`Su complejidad media es de <strong>${comp.toFixed(1)}</strong> sobre 5` + (dur.length ? ` y duran típicamente <strong>${dur[Math.floor(dur.length / 2)]} minutos</strong>.` : "."));
+  const modos = new Map();
+  own.forEach((g) => { if (g.modo) modos.set(modoLabel(g.modo), (modos.get(modoLabel(g.modo)) || 0) + 1); });
+  const modo = [...modos].sort((a, b) => b[1] - a[1])[0];
+  if (modo) frases.push(`Predominan los juegos de tipo <strong>${escapeHtml(modo[0].toLowerCase())}</strong> (${modo[1]}).`);
+  const conMec = own.filter((g) => g.mecs && g.mecs.length);
+  if (conMec.length) {
+    const top = MECANICAS_VOCAB.map((label, i) => ({ label, n: conMec.filter((g) => g.mecs.includes(i)).length })).filter((m) => m.n).sort((a, b) => b.n - a.n).slice(0, 3);
+    if (top.length) frases.push(`Las mecánicas que más se repiten son ${top.map((m) => `<strong>${escapeHtml(m.label)}</strong>`).join(", ")}.`);
+  }
+  return `<article class="analisis-card analisis-card--resumen"><p class="analisis-resumen">${frases.join(" ")}</p></article>`;
+}
+
+// Cierre del análisis: qué te falta y, por cada hueco, los juegos del catálogo que lo cubren (con su card).
+function recomendacionesSeccion(own, recs) {
+  const falta = faltaCard(own);
+  if (!falta && !recs.length) return "";
+  return `<section class="analisis-seccion"><h3 class="analisis-seccion__title">🎁 Qué te falta y qué te recomendamos</h3>
+    <div class="analisis-grid">${falta}</div>${recs.map((r) => r.html).join("")}</section>`;
 }
 
 const ANALISIS_RANKING = [
@@ -381,16 +502,11 @@ function renderAnalisis(container, games) {
   const complejidad = bucketCounts(own, ANALISIS_COMPLEJIDAD, (g) => g.complejidad);
   const duracion = bucketCounts(own, ANALISIS_DURACION, (g) => g.duracion);
 
+  const recs = recomendacionesCards(own, games);
   container.innerHTML = `
     <h2 class="analisis__title">📊 Análisis de tu ludoteca</h2>
     <p class="analisis__lead">Calculado en este navegador con los juegos que marcaste como "Lo tengo".</p>
-    <div class="analisis-stats">
-      ${statTileHtml(own.length, "juegos en casa")}
-      ${statTileHtml(want.length, "en la lista para comprar")}
-      ${statTileHtml(puntuados, "con tu puntaje")}
-      ${statTileHtml(ranks.length ? `#${Math.min(...ranks).toLocaleString("es-AR")}` : "–", "mejor ranking BGG")}
-    </div>
-    ${seccionHtml("🔭 Resumen", [faltaCard(own, games)])}
+    <section class="analisis-seccion"><h3 class="analisis-seccion__title">🔭 Resumen de tu ludoteca</h3>${dashboardHtml(games, own, want)}${resumenCard(own)}</section>
     ${seccionHtml("👥 Cantidad de jugadores", [own.length ? jugadoresCard(own) : "", own.length ? calidadJugadoresCard(own) : ""])}
     ${seccionHtml("🧩 Mecánicas y tipo de juego", [own.length ? modoCard(own) : "", own.length ? mecanicasCard(own) : "", gustosCard(games)])}
     ${seccionHtml("⚙️ Complejidad y duración", [
@@ -406,8 +522,9 @@ function renderAnalisis(container, games) {
     ])}
     ${seccionHtml("📅 Época", [own.length ? epocaCard(own) : ""])}
     ${seccionHtml("⭐ Tus puntajes", [puntajeCard(games)])}
+    ${recomendacionesSeccion(own, recs)}
   `;
 
   // Las mecánicas salen de la ficha: se piden una vez y se vuelve a dibujar.
-  hydrate(games.filter((g) => g.estado === "Own" || g.estado === "Prev. owned")).then((n) => { if (n) renderAnalisis(container, games); });
+  hydrate([...games.filter((g) => g.estado === "Own" || g.estado === "Prev. owned"), ...recs.flatMap((r) => r.juegos)]).then((n) => { if (n) renderAnalisis(container, games); });
 }
