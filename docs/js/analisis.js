@@ -9,7 +9,8 @@ const ANALISIS_JUGADORES_MAX = 7; // la última barra agrupa "7 o más"
 const ANALISIS_COMPLEJIDAD = BUCKETS_COMPLEJIDAD.map((b) => ({ label: `${b.label} (${b.hint})`, match: b.match }));
 const ANALISIS_DURACION = BUCKETS_DURACION;
 
-// Promedios de un grupo de juegos: tu nota (solo los que puntuaste; prom y n) y el puntaje de BGG (bgg, siempre que haya dato).
+// Promedios de un grupo de juegos: tu nota (solo los que puntuaste; prom y n) y el puntaje de BGG (bgg). Si puntuaste alguno,
+// el BGG se promedia sobre esos mismos juegos, así Tu nota, BGG y Dif. son comparables (dif = tu nota menos BGG); si no, sobre todos.
 function notaDe(juegos) {
   const mios = juegos.filter((g) => g.mi_puntaje != null).map((g) => g.mi_puntaje);
   const bgg = juegos.filter((g) => g.puntaje_bgg != null).map((g) => g.puntaje_bgg);
@@ -18,7 +19,7 @@ function notaDe(juegos) {
   // dif: tu nota menos la de BGG, comparando los mismos juegos (los que puntuaste), en puntos.
   const puntuados = juegos.filter((g) => g.mi_puntaje != null && g.puntaje_bgg != null);
   const dif = puntuados.length ? prom(puntuados.map((g) => g.mi_puntaje - g.puntaje_bgg)) : null;
-  return { prom: prom(mios), n: mios.length, bgg: prom(bgg), dif };
+  return { prom: prom(mios), n: mios.length, bgg: puntuados.length ? prom(puntuados.map((g) => g.puntaje_bgg)) : prom(bgg), dif };
 }
 
 function pluralJuegos(n) {
