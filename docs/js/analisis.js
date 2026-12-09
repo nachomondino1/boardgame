@@ -27,7 +27,33 @@ function pluralJuegos(n) {
 
 // Una barra por fila: etiqueta, barra proporcional al máximo y el valor al final.
 // Una sola serie, así que no lleva leyenda: el título dice qué se está contando.
-function barChartHtml({ titulo, subtitulo, filas, nota, ayuda, leyenda, visibles, escala }) {
+const BAR_CARDS = new Map();
+let barCardSeq = 0;
+const ORDEN_COLS = {
+  label: { get: (f) => f.label, asc: true },
+  valor: { get: (f) => f.valor },
+  tu: { get: (f) => f.nota && f.nota.prom },
+  bgg: { get: (f) => f.nota && f.nota.bgg },
+  dif: { get: (f) => f.nota && f.nota.dif },
+};
+function ordenarFilas(filas, orden) {
+  const col = ORDEN_COLS[orden.col];
+  const dir = orden.asc ? 1 : -1;
+  return [...filas].sort((a, b) => {
+    const x = col.get(a), y = col.get(b);
+    if (x == null && y == null) return 0;
+    if (x == null) return 1;
+    if (y == null) return -1;
+    return (typeof x === "string" ? x.localeCompare(y, "es") : x - y) * dir;
+  });
+}
+
+function barChartHtml(opts) {
+  if (!opts.id) { opts.id = `bc${++barCardSeq}`; BAR_CARDS.set(opts.id, opts); }
+  const { titulo, subtitulo, nota, ayuda, leyenda, visibles, escala, orden } = opts;
+  // Al ordenar por una columna se pierde el agrupado por categoría.
+  const filas = orden ? ordenarFilas(opts.filas, orden).map((f) => ({ ...f, grupo: null })) : opts.filas;
+  const th = (col, txt) => `<button type="button" class="bar-sort${orden && orden.col === col ? " bar-sort--on" : ""}" data-col="${col}">${txt}${orden && orden.col === col ? (orden.asc ? " ▲" : " ▼") : ""}</button>`;
   const max = escala || Math.max(1, ...filas.map((f) => f.valor));
   // Columnas opcionales: "Tu nota" (promedio de lo que puntuaste en esa fila) y "BGG" (promedio del puntaje de BGG).
   const conTu = filas.some((f) => f.nota && f.nota.prom != null);
@@ -61,11 +87,11 @@ function barChartHtml({ titulo, subtitulo, filas, nota, ayuda, leyenda, visibles
   const labelW = Math.min(26, Math.max(4, ...filas.map((f) => String(f.label).length))) + 1;
   const resto = visibles && filas.length > visibles ? filas.slice(visibles) : [];
   return `
-    <article class="analisis-card">
+    <article class="analisis-card" data-bc="${opts.id}">
       <h3 class="analisis-card__title">${escapeHtml(titulo)}</h3>
       ${subtitulo ? `<p class="analisis-card__sub">${escapeHtml(subtitulo)}</p>` : ""}
       ${leyenda ? `<p class="bar-legend"><span class="bar-legend__item"><i class="bar-legend__dot"></i>Se puede jugar</span><span class="bar-legend__item"><i class="bar-legend__dot bar-legend__dot--ideal"></i>Ideal</span></p>` : ""}
-      <ul class="bar-list${conNotas ? " bar-list--notas" : ""}" style="--label-w:${labelW}ch;--cols-extra:${colsExtra}">${conNotas ? `<li class="bar-head"><span></span><span></span><span>Juegos</span>${conTu ? "<span>Tu nota</span>" : ""}${conBgg ? "<span>BGG</span>" : ""}${conDif ? "<span>Dif.</span>" : ""}</li>` : ""}${rows}</ul>
+      <ul class="bar-list${conNotas ? " bar-list--notas" : ""}" style="--label-w:${labelW}ch;--cols-extra:${colsExtra}">${conNotas ? `<li class="bar-head">${th("label", "Nombre")}<span></span>${th("valor", "Juegos")}${conTu ? th("tu", "Tu nota") : ""}${conBgg ? th("bgg", "BGG") : ""}${conDif ? th("dif", "Dif.") : ""}</li>` : ""}${rows}</ul>
       ${resto.length ? `<details class="bar-more"><summary>Ver ${resto.length} más</summary><ul class="bar-list${conNotas ? " bar-list--notas" : ""}" style="--label-w:${labelW}ch;--cols-extra:${colsExtra}">${rowHtml(resto, filas[visibles - 1].grupo)}</ul><button type="button" class="bar-more__menos">Ver menos</button></details>` : ""}
       ${nota ? `<p class="analisis-card__note">${nota}</p>` : ""}
       ${ayuda ? `<details class="analisis-card__help"><summary>ℹ️ ¿Qué es cada una?</summary><dl>${ayuda.map(([t, d]) => `<dt>${escapeHtml(t)}</dt><dd>${escapeHtml(d)}</dd>`).join("")}</dl></details>` : ""}
@@ -73,6 +99,21 @@ function barChartHtml({ titulo, subtitulo, filas, nota, ayuda, leyenda, visibles
 }
 
 // "Ver menos" va al pie de la lista desplegada: cierra el bloque y deja la card a la vista.
+// Orden por columna: 1er clic mayor→menor (A→Z en nombre), 2º clic invierte, 3º vuelve al orden original.
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".bar-sort");
+  if (!btn) return;
+  const card = btn.closest("[data-bc]");
+  const opts = card && BAR_CARDS.get(card.dataset.bc);
+  if (!opts) return;
+  const col = btn.dataset.col;
+  const o = opts.orden;
+  if (!o || o.col !== col) opts.orden = { col, asc: !!ORDEN_COLS[col].asc };
+  else if (o.asc === !!ORDEN_COLS[col].asc) opts.orden = { col, asc: !o.asc };
+  else opts.orden = null;
+  card.outerHTML = barChartHtml(opts);
+});
+
 document.addEventListener("click", (e) => {
   const btn = e.target.closest && e.target.closest(".bar-more__menos");
   if (!btn) return;

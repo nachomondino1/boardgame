@@ -375,7 +375,10 @@ details.bar-more[open] summary::before { content: none; }
 .bar-nota small { color: var(--muted); }
 .bar-row--cero .bar-nota { opacity: 0.5; }
 .bar-head { display: grid; grid-template-columns: minmax(0, min(var(--label-w, 38%), 15ch)) minmax(36px, 1fr) var(--cols-extra, 6ch 8ch); gap: 8px; margin: 0 0 4px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
-.bar-head span { text-align: right; }
+.bar-head span, .bar-sort { text-align: right; }
+.bar-sort { all: unset; cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: right; white-space: nowrap; }
+.bar-head .bar-sort:first-child { text-align: left; }
+.bar-sort:hover, .bar-sort--on { color: var(--text, #222); }
 .bar-nota--bgg { color: var(--muted); }
 .bar-dif { color: var(--muted); font-weight: 700; }
 .bar-dif--up { color: #2f7a3e; }
