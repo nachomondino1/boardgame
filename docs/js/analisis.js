@@ -9,10 +9,13 @@ const ANALISIS_JUGADORES_MAX = 7; // la última barra agrupa "7 o más"
 const ANALISIS_COMPLEJIDAD = BUCKETS_COMPLEJIDAD.map((b) => ({ label: `${b.label} (${b.hint})`, match: b.match }));
 const ANALISIS_DURACION = BUCKETS_DURACION;
 
-// Tu nota promedio en un grupo de juegos (solo los que puntuaste): { prom, n } o null si no hay ninguno.
+// Promedios de un grupo de juegos: tu nota (solo los que puntuaste; prom y n) y el puntaje de BGG (bgg, siempre que haya dato).
 function notaDe(juegos) {
-  const v = juegos.filter((g) => g.mi_puntaje != null).map((g) => g.mi_puntaje);
-  return v.length ? { prom: v.reduce((a, x) => a + x, 0) / v.length, n: v.length } : null;
+  const mios = juegos.filter((g) => g.mi_puntaje != null).map((g) => g.mi_puntaje);
+  const bgg = juegos.filter((g) => g.puntaje_bgg != null).map((g) => g.puntaje_bgg);
+  if (!mios.length && !bgg.length) return null;
+  const prom = (v) => (v.length ? v.reduce((a, x) => a + x, 0) / v.length : null);
+  return { prom: prom(mios), n: mios.length, bgg: prom(bgg) };
 }
 
 function pluralJuegos(n) {
@@ -23,7 +26,11 @@ function pluralJuegos(n) {
 // Una sola serie, así que no lleva leyenda: el título dice qué se está contando.
 function barChartHtml({ titulo, subtitulo, filas, nota, ayuda, leyenda, visibles, escala }) {
   const max = escala || Math.max(1, ...filas.map((f) => f.valor));
-  const conNotas = filas.some((f) => f.nota); // columna "Tu nota" (promedio de lo que puntuaste en esa fila)
+  // Columnas opcionales: "Tu nota" (promedio de lo que puntuaste en esa fila) y "BGG" (promedio del puntaje de BGG).
+  const conTu = filas.some((f) => f.nota && f.nota.prom != null);
+  const conBgg = filas.some((f) => f.nota && f.nota.bgg != null);
+  const conNotas = conTu || conBgg;
+  const colsExtra = ["6ch", conTu ? "8ch" : "", conBgg ? "4.5ch" : ""].filter(Boolean).join(" ");
   let grupoActual = null;
   const rowHtml = (filas, previo = null) => (grupoActual = previo, filas)
     .map((f) => {
@@ -33,7 +40,7 @@ function barChartHtml({ titulo, subtitulo, filas, nota, ayuda, leyenda, visibles
       const fila = `
         <span class="bar-label">${escapeHtml(f.label)}</span>
         <span class="bar-track${f.ideal != null ? " bar-track--doble" : ""}"><span class="bar-fill" style="width:${(f.valor / max) * 100}%"></span>${f.ideal != null ? `<span class="bar-fill bar-fill--ideal" style="width:${(f.ideal / max) * 100}%"></span>` : ""}</span>
-        <span class="bar-value">${f.valorTxt != null ? f.valorTxt : f.ideal != null ? `<strong>${f.ideal}</strong> / ${f.valor}` : f.valor}</span>${conNotas ? `<span class="bar-nota">${f.nota ? `<strong>${f.nota.prom.toFixed(1)}</strong> <small>(${f.nota.n})</small>` : "–"}</span>` : ""}`;
+        <span class="bar-value">${f.valorTxt != null ? f.valorTxt : f.ideal != null ? `<strong>${f.ideal}</strong> / ${f.valor}` : f.valor}</span>${conTu ? `<span class="bar-nota">${f.nota && f.nota.prom != null ? `<strong>${f.nota.prom.toFixed(1)}</strong> <small>(${f.nota.n})</small>` : "–"}</span>` : ""}${conBgg ? `<span class="bar-nota bar-nota--bgg">${f.nota && f.nota.bgg != null ? f.nota.bgg.toFixed(1) : "–"}</span>` : ""}`;
       // Con juegos, la fila se despliega para ver cuáles son; sin juegos queda fija.
       if (f.juegos && f.juegos.length) {
         const ordenar = (arr) => [...arr].sort((a, b) => a.localeCompare(b, "es"));
@@ -54,8 +61,8 @@ function barChartHtml({ titulo, subtitulo, filas, nota, ayuda, leyenda, visibles
       <h3 class="analisis-card__title">${escapeHtml(titulo)}</h3>
       ${subtitulo ? `<p class="analisis-card__sub">${escapeHtml(subtitulo)}</p>` : ""}
       ${leyenda ? `<p class="bar-legend"><span class="bar-legend__item"><i class="bar-legend__dot"></i>Se puede jugar</span><span class="bar-legend__item"><i class="bar-legend__dot bar-legend__dot--ideal"></i>Ideal</span></p>` : ""}
-      <ul class="bar-list${conNotas ? " bar-list--notas" : ""}" style="--label-w:${labelW}ch">${conNotas ? `<li class="bar-head"><span>Juegos</span><span>Tu nota</span></li>` : ""}${rows}</ul>
-      ${resto.length ? `<details class="bar-more"><summary>Ver ${resto.length} más</summary><ul class="bar-list${conNotas ? " bar-list--notas" : ""}" style="--label-w:${labelW}ch">${rowHtml(resto, filas[visibles - 1].grupo)}</ul><button type="button" class="bar-more__menos">Ver menos</button></details>` : ""}
+      <ul class="bar-list${conNotas ? " bar-list--notas" : ""}" style="--label-w:${labelW}ch;--cols-extra:${colsExtra}">${conNotas ? `<li class="bar-head"><span></span><span></span><span>Juegos</span>${conTu ? "<span>Tu nota</span>" : ""}${conBgg ? "<span>BGG</span>" : ""}</li>` : ""}${rows}</ul>
+      ${resto.length ? `<details class="bar-more"><summary>Ver ${resto.length} más</summary><ul class="bar-list${conNotas ? " bar-list--notas" : ""}" style="--label-w:${labelW}ch;--cols-extra:${colsExtra}">${rowHtml(resto, filas[visibles - 1].grupo)}</ul><button type="button" class="bar-more__menos">Ver menos</button></details>` : ""}
       ${nota ? `<p class="analisis-card__note">${nota}</p>` : ""}
       ${ayuda ? `<details class="analisis-card__help"><summary>ℹ️ ¿Qué es cada una?</summary><dl>${ayuda.map(([t, d]) => `<dt>${escapeHtml(t)}</dt><dd>${escapeHtml(d)}</dd>`).join("")}</dl></details>` : ""}
     </article>`;
@@ -143,30 +150,6 @@ function calidadPorJugadores(own) {
   });
 }
 
-function calidadJugadoresCard(own) {
-  const datos = calidadPorJugadores(own);
-  if (!datos.some((d) => d.promedio != null)) return "";
-  const filas = datos.map((d) => ({
-    label: d.label, valor: d.promedio != null ? d.promedio : 0,
-    valorTxt: d.promedio != null ? `${d.promedio.toFixed(1)} <small>(${d.juegos.length})</small>` : "–",
-    juegos: d.juegos.map((g) => g.nombre),
-  }));
-  const conDato = datos.filter((d) => d.promedio != null);
-  const mejor = conDato.reduce((a, b) => (b.promedio > a.promedio ? b : a));
-  const peor = conDato.reduce((a, b) => (b.promedio < a.promedio ? b : a));
-  const sin = datos.filter((d) => !d.juegos.length).map((d) => d.label);
-  const notas = [
-    conDato.length >= 2 && mejor.promedio - peor.promedio >= 0.3
-      ? `Tus mejores juegos son para <strong>${mejor.label}</strong> (${mejor.promedio.toFixed(1)}) y los más flojos para <strong>${peor.label}</strong> (${peor.promedio.toFixed(1)}).` : "",
-    sin.length ? `Sin ningún juego recomendado para: ${sin.join(", ")}.` : "",
-  ];
-  return barChartHtml({
-    titulo: "⭐ Calidad según cantidad de jugadores",
-    subtitulo: "Puntaje promedio en BGG de tus juegos que la comunidad recomienda para esa cantidad de gente (entre paréntesis, cuántos son). Un juego cuenta en cada cantidad en la que se recomienda, no solo en la ideal.",
-    filas, escala: 10, nota: notas.filter(Boolean).join(" "),
-  });
-}
-
 function jugadoresCard(own) {
   const filas = [];
   const enRango = (r, n, ultimo) => r && (ultimo ? r[1] >= n : n >= r[0] && n <= r[1]);
@@ -199,7 +182,7 @@ function jugadoresCard(own) {
   ];
   return barChartHtml({
     titulo: "👥 Jugadores posibles e ideales",
-    subtitulo: "Cuántos de tus juegos se pueden jugar con esa cantidad de gente y, de esos, cuántos son ideales según la comunidad de BGG. Un juego puede tener más de una cantidad ideal, así que cuenta en cada una.",
+    subtitulo: "Cuántos de tus juegos se pueden jugar con esa cantidad de gente y, de esos, cuántos son ideales según la comunidad de BGG. Un juego puede tener más de una cantidad ideal, así que cuenta en cada una. A la derecha, tu nota promedio y el puntaje de BGG de los juegos que se pueden jugar con esa cantidad.",
     leyenda: true,
     filas,
     nota: notas.filter(Boolean).join(" "),
@@ -624,37 +607,10 @@ function mecanicasCard(own) {
   return barChartHtml({
     visibles: 12,
     titulo: "🧩 Mecánicas",
-    subtitulo: `Sobre ${pluralJuegos(conMecanicas.length)} con mecánicas cargadas en BGG. A la derecha, cuántos juegos tenés y tu nota promedio (entre paréntesis, cuántos puntuaste).`,
+    subtitulo: `Sobre ${pluralJuegos(conMecanicas.length)} con mecánicas cargadas en BGG. A la derecha: cuántos juegos tenés, tu nota promedio (entre paréntesis, cuántos puntuaste) y el puntaje promedio de BGG.`,
     filas,
     ayuda: filas.filter((f) => f.hint).map((f) => [f.label, f.hint]),
   });
-}
-
-// Tu puntaje contra el promedio de BGG, solo para lo que tenés o tuviste y puntuaste.
-function puntajeCard(games) {
-  const puntuados = games.filter((g) => (g.estado === "Own" || g.estado === "Prev. owned") && g.mi_puntaje != null && g.puntaje_bgg != null)
-    .map((g) => ({ g, diff: g.mi_puntaje - g.puntaje_bgg }));
-  if (puntuados.length < 3) return "";
-  const promedio = puntuados.reduce((acc, p) => acc + p.diff, 0) / puntuados.length;
-  const fmtDif = (d) => `${d > 0 ? "+" : d < 0 ? "−" : ""}${Math.abs(d).toFixed(1)}`;
-  const filas = (items) => items.map((p) =>
-    `<tr><td class="puntaje-tabla__juego">${escapeHtml(p.g.nombre)}</td><td>${p.g.mi_puntaje}</td><td>${p.g.puntaje_bgg.toFixed(1)}</td><td class="puntaje-tabla__dif puntaje-tabla__dif--${p.diff > 0 ? "up" : "down"}">${fmtDif(p.diff)}</td></tr>`).join("");
-  const grupo = (titulo, items) => items.length ? `<tbody><tr class="puntaje-tabla__grupo"><th colspan="4">${titulo}</th></tr>${filas(items)}</tbody>` : "";
-  const arriba = [...puntuados].filter((p) => p.diff > 0).sort((a, b) => b.diff - a.diff).slice(0, 3);
-  // Los más bajos, del menos negativo (cerca de 0) al más extremo, que queda al final de la tabla.
-  const abajo = [...puntuados].filter((p) => p.diff < 0).sort((a, b) => a.diff - b.diff).slice(0, 3).reverse();
-  const resumen = Math.abs(promedio) < 0.25
-    ? "Puntuás parecido a BGG."
-    : `Puntuás en promedio <strong>${Math.abs(promedio).toFixed(1)} puntos ${promedio > 0 ? "más alto" : "más bajo"}</strong> que BGG.`;
-  return `
-    <article class="analisis-card">
-      <h3 class="analisis-card__title">⭐ Tu puntaje contra BGG</h3>
-      <p class="analisis-card__sub">${resumen} (${pluralJuegos(puntuados.length)} puntuados)</p>
-      <table class="puntaje-tabla">
-        <thead><tr><th>Juego</th><th>Vos</th><th>BGG</th><th>Dif.</th></tr></thead>
-        ${grupo("Los que ponés más alto", arriba)}${grupo("Los que ponés más bajo", abajo)}
-      </table>
-    </article>`;
 }
 
 // Una subsección del análisis: título y su grilla de cards. Si ninguna card tiene contenido, no se dibuja.
@@ -684,7 +640,7 @@ function renderAnalisis(container, games) {
     ${tabsHtml([
     parteHtml(0, "Resumen", "Los números clave y una descripción en pocas líneas.", `${dashboardHtml(games, own, want)}${resumenCard(own)}`),
     parteHtml(1, "Análisis", "Cómo es tu colección, tema por tema.", `
-    ${seccionHtml("👥 Cantidad de jugadores", [own.length ? jugadoresCard(own) : "", own.length ? calidadJugadoresCard(own) : ""])}
+    ${seccionHtml("👥 Cantidad de jugadores", [own.length ? jugadoresCard(own) : ""])}
     ${seccionHtml("🧩 Mecánicas y tipo de juego", [own.length ? modoCard(own) : "", own.length ? mecanicasCard(own) : ""])}
     ${seccionHtml("⚙️ Complejidad y duración", [
       own.length ? barChartHtml({ titulo: "⚙️ Complejidad", subtitulo: "Peso del juego según BGG, de 1 a 5", filas: complejidad.filas, nota: notaSinDato(complejidad.sinDato) }) : "",
@@ -697,8 +653,7 @@ function renderAnalisis(container, games) {
       personasCard(own, "🎨 Diseñadores", "Quién ideó tus juegos (no el arte), con los que se repiten primero. Tocá uno para ver cuáles son.", nombresDisenadores,
         (n) => ({ href: `https://boardgamegeek.com/geeksearch.php?action=search&objecttype=boardgamedesigner&q=${encodeURIComponent(n)}`, texto: `Más juegos de ${n} en BGG ↗` })),
     ])}
-    ${seccionHtml("📅 Época", [own.length ? epocaCard(own) : ""])}
-    ${seccionHtml("⭐ Tus puntajes", [puntajeCard(games)])}`),
+    ${seccionHtml("📅 Época", [own.length ? epocaCard(own) : ""])}`),
     parteHtml(2, "Recomendaciones", "Qué te falta y juegos del catálogo para cubrirlo.", recomendacionesSeccion(own, recs)),
     ])}
   `;
