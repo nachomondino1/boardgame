@@ -352,10 +352,38 @@ function resumenCard(own) {
 }
 
 // Cierre del análisis: qué te falta y, por cada hueco, los juegos del catálogo que lo cubren (con su card).
+// Las tres partes del análisis van en pestañas (resumen, análisis, recomendaciones): se ve una por vez.
+// La pestaña elegida se recuerda mientras la página siga abierta, porque el análisis se vuelve a dibujar al llegar las fichas.
+let analisisTab = 0;
+
+function parteHtml(i, titulo, desc, contenido) {
+  if (!contenido.trim()) return null;
+  return {
+    titulo,
+    html: `<div class="analisis-parte" role="tabpanel" id="analisis-panel-${i}" aria-labelledby="analisis-tab-${i}" data-parte="${i}"><p class="analisis-parte__desc">${escapeHtml(desc)}</p>${contenido}</div>`,
+  };
+}
+
+function tabsHtml(partes) {
+  const hay = partes.filter(Boolean);
+  const activa = Math.min(analisisTab, hay.length - 1);
+  return `<div class="analisis-tabs" role="tablist">${hay.map((p, i) => `<button type="button" role="tab" class="analisis-tab" id="analisis-tab-${i}" aria-controls="analisis-panel-${i}" aria-selected="${i === activa}" data-tab="${i}">${escapeHtml(p.titulo)}</button>`).join("")}</div>`
+    + hay.map((p, i) => p.html.replace('<div class="analisis-parte"', `<div class="analisis-parte"${i === activa ? "" : " hidden"}`)).join("");
+}
+
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest && e.target.closest(".analisis-tab");
+  if (!btn) return;
+  analisisTab = Number(btn.dataset.tab);
+  const cont = btn.closest(".analisis-tabs").parentElement;
+  cont.querySelectorAll(".analisis-tab").forEach((t) => t.setAttribute("aria-selected", String(t === btn)));
+  cont.querySelectorAll(".analisis-parte").forEach((p) => { p.hidden = Number(p.dataset.parte) !== analisisTab; });
+});
+
 function recomendacionesSeccion(own, recs) {
   const falta = faltaCard(own);
   if (!falta && !recs.length) return "";
-  return `<section class="analisis-seccion"><h3 class="analisis-seccion__title">🎁 Qué te falta y qué te recomendamos</h3>
+  return `<section class="analisis-seccion">
     <div class="analisis-grid">${falta}</div>${recs.map((r) => r.html).join("")}</section>`;
 }
 
@@ -486,7 +514,7 @@ function puntajeCard(games) {
 function seccionHtml(titulo, cards) {
   const con = cards.filter(Boolean);
   if (!con.length) return "";
-  return `<section class="analisis-seccion"><h3 class="analisis-seccion__title">${escapeHtml(titulo)}</h3><div class="analisis-grid">${con.join("")}</div></section>`;
+  return `<section class="analisis-seccion"><h4 class="analisis-seccion__title">${escapeHtml(titulo)}</h4><div class="analisis-grid">${con.join("")}</div></section>`;
 }
 
 function renderAnalisis(container, games) {
@@ -506,7 +534,9 @@ function renderAnalisis(container, games) {
   container.innerHTML = `
     <h2 class="analisis__title">📊 Análisis de tu ludoteca</h2>
     <p class="analisis__lead">Calculado en este navegador con los juegos que marcaste como "Lo tengo".</p>
-    <section class="analisis-seccion"><h3 class="analisis-seccion__title">🔭 Resumen de tu ludoteca</h3>${dashboardHtml(games, own, want)}${resumenCard(own)}</section>
+    ${tabsHtml([
+    parteHtml(0, "Resumen", "Los números clave y una descripción en pocas líneas.", `${dashboardHtml(games, own, want)}${resumenCard(own)}`),
+    parteHtml(1, "Análisis", "Cómo es tu colección, tema por tema.", `
     ${seccionHtml("👥 Cantidad de jugadores", [own.length ? jugadoresCard(own) : "", own.length ? calidadJugadoresCard(own) : ""])}
     ${seccionHtml("🧩 Mecánicas y tipo de juego", [own.length ? modoCard(own) : "", own.length ? mecanicasCard(own) : "", gustosCard(games)])}
     ${seccionHtml("⚙️ Complejidad y duración", [
@@ -521,8 +551,9 @@ function renderAnalisis(container, games) {
         (n) => ({ href: `https://boardgamegeek.com/geeksearch.php?action=search&objecttype=boardgamedesigner&q=${encodeURIComponent(n)}`, texto: `Más juegos de ${n} en BGG ↗` })),
     ])}
     ${seccionHtml("📅 Época", [own.length ? epocaCard(own) : ""])}
-    ${seccionHtml("⭐ Tus puntajes", [puntajeCard(games)])}
-    ${recomendacionesSeccion(own, recs)}
+    ${seccionHtml("⭐ Tus puntajes", [puntajeCard(games)])}`),
+    parteHtml(2, "Recomendaciones", "Qué te falta y juegos del catálogo para cubrirlo.", recomendacionesSeccion(own, recs)),
+    ])}
   `;
 
   // Las mecánicas salen de la ficha: se piden una vez y se vuelve a dibujar.
