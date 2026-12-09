@@ -356,9 +356,12 @@ function recomendacionesCards(own, games) {
   const tipicos = [1, 2, 3, 4, 5, 6, 7, 8].filter((n) => own.filter((g) => g.jug_min != null && g.jug_max != null && n >= g.jug_min && n <= g.jug_max).length >= own.length * 0.5);
   const sirvePara = (g) => !tipicos.length || g.jug_min == null || g.jug_max == null || tipicos.some((n) => n >= g.jug_min && n <= g.jug_max);
 
+  // Lo que ya marcaste para comprar o jugar suma un empujoncito (ya lo investigaste) y puede entrar con menos reviews.
+  const enLista = (g) => g.estado === "Want to buy" || g.estado === "Want to play";
+
   // Candidatos: del catálogo, que no tenés ni son expansión o variante de algo que tenés, con rating esperado alto y que
   // encajan con tu ludoteca. Se descarta lo casi idéntico a algo que ya tenés.
-  const candidatos = games.filter((g) => !esMio(g) && !ES_EXPANSION.test(g.nombre) && g.reviews_bgg >= 1000 && g.puntaje_bgg != null
+  const candidatos = games.filter((g) => !esMio(g) && !ES_EXPANSION.test(g.nombre) && (g.reviews_bgg >= 1000 || (enLista(g) && g.reviews_bgg >= 200)) && g.puntaje_bgg != null
     && !(g.grupo && gruposPropios.has(g.grupo)) && !fueraDeRango(g) && sirvePara(g))
     .map((g) => ({ g, pr: prediccion(g) })).filter((c) => c.pr.p >= 7.2 && c.pr.adj >= -0.15)
     .map((c) => ({ ...c, parecido: propios.reduce((m, o) => { const s = similitud(c.g, o); return s > m.s ? { s, o } : m; }, { s: 0, o: null }) }))
@@ -378,6 +381,8 @@ function recomendacionesCards(own, games) {
     const bd = huecoEn(BUCKETS_DURACION, rDur, (x) => x.duracion, g);
     if (bd) huecos.push({ key: `dur:${bd.id}`, bono: 0.3, tipo: "dur", label: bd.label.toLowerCase() });
     const otros = [];
+    if (g.estado === "Want to buy") { base += 0.4; otros.push("ya está en tu lista para comprar"); }
+    else if (g.estado === "Want to play") { base += 0.3; otros.push("ya está en tu lista para jugar"); }
     if (gustos) {
       const fav = gustos.mecFavoritas(g);
       if (fav.length) { base += 0.15 * fav.length; otros.push(`mecánicas que te gustan: ${fav.join(", ")}`); }
