@@ -9,6 +9,12 @@ const ANALISIS_JUGADORES_MAX = 7; // la última barra agrupa "7 o más"
 const ANALISIS_COMPLEJIDAD = BUCKETS_COMPLEJIDAD.map((b) => ({ label: `${b.label} (${b.hint})`, match: b.match }));
 const ANALISIS_DURACION = BUCKETS_DURACION;
 
+// Tu nota promedio en un grupo de juegos (solo los que puntuaste): { prom, n } o null si no hay ninguno.
+function notaDe(juegos) {
+  const v = juegos.filter((g) => g.mi_puntaje != null).map((g) => g.mi_puntaje);
+  return v.length ? { prom: v.reduce((a, x) => a + x, 0) / v.length, n: v.length } : null;
+}
+
 function pluralJuegos(n) {
   return `${n} juego${n === 1 ? "" : "s"}`;
 }
@@ -17,6 +23,7 @@ function pluralJuegos(n) {
 // Una sola serie, así que no lleva leyenda: el título dice qué se está contando.
 function barChartHtml({ titulo, subtitulo, filas, nota, ayuda, leyenda, visibles, escala }) {
   const max = escala || Math.max(1, ...filas.map((f) => f.valor));
+  const conNotas = filas.some((f) => f.nota); // columna "Tu nota" (promedio de lo que puntuaste en esa fila)
   let grupoActual = null;
   const rowHtml = (filas, previo = null) => (grupoActual = previo, filas)
     .map((f) => {
@@ -26,7 +33,7 @@ function barChartHtml({ titulo, subtitulo, filas, nota, ayuda, leyenda, visibles
       const fila = `
         <span class="bar-label">${escapeHtml(f.label)}</span>
         <span class="bar-track${f.ideal != null ? " bar-track--doble" : ""}"><span class="bar-fill" style="width:${(f.valor / max) * 100}%"></span>${f.ideal != null ? `<span class="bar-fill bar-fill--ideal" style="width:${(f.ideal / max) * 100}%"></span>` : ""}</span>
-        <span class="bar-value">${f.valorTxt != null ? f.valorTxt : f.ideal != null ? `<strong>${f.ideal}</strong> / ${f.valor}` : f.valor}</span>`;
+        <span class="bar-value">${f.valorTxt != null ? f.valorTxt : f.ideal != null ? `<strong>${f.ideal}</strong> / ${f.valor}` : f.valor}</span>${conNotas ? `<span class="bar-nota">${f.nota ? `<strong>${f.nota.prom.toFixed(1)}</strong> <small>(${f.nota.n})</small>` : "–"}</span>` : ""}`;
       // Con juegos, la fila se despliega para ver cuáles son; sin juegos queda fija.
       if (f.juegos && f.juegos.length) {
         const ordenar = (arr) => [...arr].sort((a, b) => a.localeCompare(b, "es"));
@@ -47,8 +54,8 @@ function barChartHtml({ titulo, subtitulo, filas, nota, ayuda, leyenda, visibles
       <h3 class="analisis-card__title">${escapeHtml(titulo)}</h3>
       ${subtitulo ? `<p class="analisis-card__sub">${escapeHtml(subtitulo)}</p>` : ""}
       ${leyenda ? `<p class="bar-legend"><span class="bar-legend__item"><i class="bar-legend__dot"></i>Se puede jugar</span><span class="bar-legend__item"><i class="bar-legend__dot bar-legend__dot--ideal"></i>Ideal</span></p>` : ""}
-      <ul class="bar-list" style="--label-w:${labelW}ch">${rows}</ul>
-      ${resto.length ? `<details class="bar-more"><summary>Ver ${resto.length} más</summary><ul class="bar-list" style="--label-w:${labelW}ch">${rowHtml(resto, filas[visibles - 1].grupo)}</ul><button type="button" class="bar-more__menos">Ver menos</button></details>` : ""}
+      <ul class="bar-list${conNotas ? " bar-list--notas" : ""}" style="--label-w:${labelW}ch">${conNotas ? `<li class="bar-head"><span>Juegos</span><span>Tu nota</span></li>` : ""}${rows}</ul>
+      ${resto.length ? `<details class="bar-more"><summary>Ver ${resto.length} más</summary><ul class="bar-list${conNotas ? " bar-list--notas" : ""}" style="--label-w:${labelW}ch">${rowHtml(resto, filas[visibles - 1].grupo)}</ul><button type="button" class="bar-more__menos">Ver menos</button></details>` : ""}
       ${nota ? `<p class="analisis-card__note">${nota}</p>` : ""}
       ${ayuda ? `<details class="analisis-card__help"><summary>ℹ️ ¿Qué es cada una?</summary><dl>${ayuda.map(([t, d]) => `<dt>${escapeHtml(t)}</dt><dd>${escapeHtml(d)}</dd>`).join("")}</dl></details>` : ""}
     </article>`;
@@ -106,8 +113,8 @@ function bucketCounts(games, buckets, getValue) {
   const conDato = games.filter((g) => getValue(g) != null);
   return {
     filas: buckets.map((b) => {
-      const juegos = conDato.filter((g) => b.match(getValue(g))).map((g) => g.nombre);
-      return { label: b.label, valor: juegos.length, juegos };
+      const en = conDato.filter((g) => b.match(getValue(g)));
+      return { label: b.label, valor: en.length, juegos: en.map((g) => g.nombre), nota: notaDe(en) };
     }),
     sinDato: games.length - conDato.length,
   };
@@ -173,6 +180,7 @@ function jugadoresCard(own) {
       ideal: ideales.length,
       juegos: posibles.map((g) => g.nombre),
       idealJuegos: ideales.map((g) => g.nombre),
+      nota: notaDe(posibles),
     });
   }
   const sinPosible = own.filter((g) => !rangoPosible(g)).length;
@@ -208,9 +216,9 @@ function epocaCard(own) {
   const claves = conAnio.map((g) => clave(g.anio));
   const filas = [];
   for (let k = Math.min(...claves); k <= Math.max(...claves); k++) {
-    const juegos = conAnio.filter((g) => clave(g.anio) === k).map((g) => g.nombre);
+    const en = conAnio.filter((g) => clave(g.anio) === k);
     const ini = LUSTRO_DESDE + k * 5;
-    filas.push({ label: k < 0 ? `Antes de ${LUSTRO_DESDE}` : `${ini}–${ini + 4}`, valor: juegos.length, juegos });
+    filas.push({ label: k < 0 ? `Antes de ${LUSTRO_DESDE}` : `${ini}–${ini + 4}`, valor: en.length, juegos: en.map((g) => g.nombre), nota: notaDe(en) });
   }
   const anios = conAnio.map((g) => g.anio);
   return barChartHtml({
@@ -258,6 +266,8 @@ function perfilGustos(games) {
   const suavizado = (num, den) => num / (den + 1);
   const mecs = new Map();
   pts.forEach((g) => (g.mecs || []).forEach((i) => { const m = mecs.get(i) || { num: 0, den: 0 }; m.num += w(g); m.den += 1; mecs.set(i, m); }));
+  const modos = new Map();
+  pts.forEach((g) => { if (g.modo) { const m = modos.get(g.modo) || { num: 0, den: 0 }; m.num += w(g); m.den += 1; modos.set(g.modo, m); } });
   const porEscala = (get, ancho) => (g) => {
     const v = get(g);
     if (v == null) return 0;
@@ -275,6 +285,8 @@ function perfilGustos(games) {
   // Las mecánicas del juego que puntuás alto (para decir cuáles son, en vez de un "te va a gustar" genérico).
   f.mecFavoritas = (g) => (g.mecs || []).map((i) => { const m = mecs.get(i); return { i, a: m ? suavizado(m.num, m.den) : 0 }; })
     .filter((m) => m.a > 0.3).sort((a, b) => b.a - a.a).slice(0, 2).map((m) => MECANICAS_VOCAB[m.i]);
+  // Si el modo de juego (cooperativo, competitivo...) es de los que puntuás alto: devuelve su nombre.
+  f.modoFavorito = (g) => { const m = g.modo && modos.get(g.modo); return m && m.den >= 2 && suavizado(m.num, m.den) > 0.3 ? g.modo : null; };
   // Mecánicas que te gustan menos que el resto: al menos 2 juegos con esa mecánica y, en promedio, 1 punto o más por
   // debajo de tu puntaje medio. Los juegos que las tienen no se recomiendan.
   f.evitadas = new Set([...mecs].filter(([, m]) => m.den >= 2 && m.num / m.den <= -1).map(([i]) => i));
@@ -292,37 +304,51 @@ function similitud(a, b) {
   }
   if (a.complejidad != null && b.complejidad != null) { v += 0.3 * k(a.complejidad - b.complejidad, 0.7); w += 0.3; }
   if (a.duracion > 0 && b.duracion > 0) { v += 0.2 * k(Math.log(a.duracion / b.duracion), 0.6); w += 0.2; }
+  if (a.modo && b.modo) { v += 0.25 * (a.modo === b.modo ? 1 : 0); w += 0.25; }
   return w ? v / w : 0;
+}
+
+// Cuánto es "más de lo mismo" (0 a 1): las mecánicas que comparten dos juegos (Jaccard). A propósito no cuenta la complejidad,
+// la duración ni el modo de juego: si tu colección es toda liviana y corta, o si te gusta lo cooperativo, un juego
+// liviano, corto o cooperativo con otras mecánicas no es repetido.
+function redundancia(a, b) {
+  const ma = a.mecs || [], mb = b.mecs || [];
+  return ma.length && mb.length ? ma.filter((i) => mb.includes(i)).length / new Set([...ma, ...mb]).size : 0;
 }
 
 // Calidad según BGG: el promedio de la comunidad corregido por cantidad de votos (como el "geek rating" de BGG: suma
 // 100 votos de 5,5), para que un 8,0 con 1.200 votos no valga lo mismo que un 8,0 con 60.000.
 const calidadBgg = (g) => (g.reviews_bgg * g.puntaje_bgg + 100 * 5.5) / (g.reviews_bgg + 100);
 
+// BGG pesa mucho, pero no todo: las diferencias de calidad por encima de 7,5 se achican un 30% para que tus gustos puedan
+// pesar frente a un juego mejor puntuado en BGG pero que no es lo tuyo. Por debajo de 7,5 no se toca.
+const pesoBgg = (c) => (c > 7.5 ? 7.5 + 0.7 * (c - 7.5) : c);
+
 // Rating que se espera que le pongas a un juego: parte del puntaje de BGG (lo único que hay si no puntuaste nada) y lo
 // corrige con tus puntajes. Cada juego que puntuaste "vota" según cuánto se parece (mecánicas, complejidad, duración)
-// y cuánto te gustó respecto de lo que BGG esperaría; el voto pesa más cuanto más parecido es y cuantos más
+// y cuánto te gustó respecto de tu promedio; el voto pesa más cuanto más parecido es y cuantos más
 // parecidos hay (con pocos datos el ajuste es chico). Devuelve { p, adj, vecino }: rating esperado, ajuste personal
 // y el juego tuyo más parecido que puntuaste bien.
 function prediccionRating(games) {
-  const sin = (g) => ({ p: calidadBgg(g), adj: 0, vecino: null });
+  const sin = (g) => ({ p: pesoBgg(calidadBgg(g)), adj: 0, vecino: null });
   const puntuados = games.filter((g) => esMio(g) && g.mi_puntaje != null && g.puntaje_bgg != null);
   if (puntuados.length < 3) return sin;
-  const difs = puntuados.map((g) => g.mi_puntaje - g.puntaje_bgg);
-  const mediaDif = difs.reduce((a, d) => a + d, 0) / difs.length; // si puntuás todo más alto que BGG, eso no es "gusto"
-  const res = new Map(puntuados.map((g, i) => [g.bgg_id, difs[i] - mediaDif]));
+  // Cuánto te gustó cada juego respecto de tu propio promedio (no del de BGG): lo que puntuás más alto que tu promedio
+  // es lo que te gusta, y así un 8 para vos pesa más si tu promedio es 5 que si es 8.
+  const media = puntuados.reduce((a, g) => a + g.mi_puntaje, 0) / puntuados.length;
+  const res = new Map(puntuados.map((g) => [g.bgg_id, g.mi_puntaje - media]));
   return (g) => {
     const vecinos = puntuados.filter((h) => h.bgg_id !== g.bgg_id).map((h) => ({ h, s: similitud(g, h) }))
       .filter((x) => x.s >= 0.2).sort((a, b) => b.s - a.s).slice(0, 6);
     const S = vecinos.reduce((a, x) => a + x.s, 0);
-    const adj = vecinos.reduce((a, x) => a + x.s * res.get(x.h.bgg_id), 0) / (S + 1.2);
+    const adj = vecinos.reduce((a, x) => a + x.s * res.get(x.h.bgg_id), 0) / (S + 0.8);
     const mejor = vecinos.filter((x) => x.s >= 0.35 && res.get(x.h.bgg_id) >= 0.5).sort((a, b) => b.s * res.get(b.h.bgg_id) - a.s * res.get(a.h.bgg_id))[0];
-    return { p: calidadBgg(g) + adj, adj, vecino: mejor ? { nombre: mejor.h.nombre, rating: mejor.h.mi_puntaje } : null };
+    return { p: pesoBgg(calidadBgg(g)) + adj, adj, vecino: mejor ? { nombre: mejor.h.nombre, rating: mejor.h.mi_puntaje } : null };
   };
 }
 
 // Recomendaciones: pocas y buenas. Cada juego tiene que (1) ser bueno según BGG ajustado por tus puntajes, (2) encajar con
-// tu complejidad, duración y cantidad de gente, (3) aportar algo que no tenés, no ser más de lo mismo, y (4) no repetir
+// tu complejidad, duración y cantidad de gente, (3) no ser más de lo mismo que ya tenés (cubrir un hueco suma), y (4) no repetir
 // lo que ya se eligió. Una mecánica que te gusta suma un poco; una que puntuás bajo (Take That, por ejemplo) resta mucho.
 function recomendacionesCards(own, games) {
   if (own.length < 3) return [];
@@ -351,6 +377,11 @@ function recomendacionesCards(own, games) {
     const b = buckets.find((k) => k.match(x));
     return b && !r.v.some((y) => b.match(y)) ? b : null;
   };
+  // Lo que es típico en tu ludoteca (mediana): los juegos cerca de eso suman un poco, aunque no cubran ningún hueco.
+  const mediana = (arr) => { const a = arr.filter((x) => x != null && x > 0).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 2)] : null; };
+  const medCompl = mediana(own.map((g) => g.complejidad));
+  const medDur = mediana(own.map((g) => g.duracion));
+  const cerca = (d, ancho) => Math.exp(-((d / ancho) ** 2));
   const fueraDeRango = (g) => (rCompl && g.complejidad != null && (g.complejidad < rCompl.min || g.complejidad > rCompl.max))
     || (rDur && g.duracion != null && (g.duracion < rDur.min || g.duracion > rDur.max));
   const tipicos = [1, 2, 3, 4, 5, 6, 7, 8].filter((n) => own.filter((g) => g.jug_min != null && g.jug_max != null && n >= g.jug_min && n <= g.jug_max).length >= own.length * 0.5);
@@ -364,14 +395,17 @@ function recomendacionesCards(own, games) {
   const candidatos = games.filter((g) => !esMio(g) && !ES_EXPANSION.test(g.nombre) && (g.reviews_bgg >= 1000 || (enLista(g) && g.reviews_bgg >= 200)) && g.puntaje_bgg != null
     && !(g.grupo && gruposPropios.has(g.grupo)) && !fueraDeRango(g) && sirvePara(g))
     .map((g) => ({ g, pr: prediccion(g) })).filter((c) => c.pr.p >= 7.2 && c.pr.adj >= -0.15)
-    .map((c) => ({ ...c, parecido: propios.reduce((m, o) => { const s = similitud(c.g, o); return s > m.s ? { s, o } : m; }, { s: 0, o: null }) }))
-    .filter((c) => c.parecido.s < 0.75);
+    .map((c) => ({ ...c, parecido: propios.reduce((m, o) => { const s = redundancia(c.g, o); return s > m.s ? { s, o } : m; }, { s: 0, o: null }) }))
+    .filter((c) => c.parecido.s < 0.7);
 
+  // (Un juego no necesita cubrir un hueco para entrar: si encaja muy bien con tus gustos y no repite lo que tenés, alcanza.)
   // Cada candidato tiene un puntaje base (rating esperado + novedad + gustos) y una lista de huecos que cubre, cada uno
   // con su bono. Un hueco se premia una sola vez: una vez elegido un juego que lo cubre, el siguiente que lo cubra no
   // recibe ese bono ni lo menciona, así no salen tres cooperativos ni tres juegos para 5 jugadores.
   const preparar = ({ g, pr, parecido }) => {
-    let base = pr.p + 1.2 * (1 - parecido.s);
+    let base = pr.p + 0.8 * (1 - parecido.s);
+    if (medCompl != null && g.complejidad != null) base += 0.3 * cerca(g.complejidad - medCompl, 0.8);
+    if (medDur != null && g.duracion > 0) base += 0.3 * cerca(Math.log(g.duracion / medDur), 0.9);
     const huecos = [];
     sinIdeal.filter((n) => idealDe(g, n)).forEach((n) => huecos.push({ key: `jug:${n}`, bono: 0.3, tipo: "jug", n }));
     if (sinCoop && /^Cooperativo/.test(g.modo || "")) huecos.push({ key: "coop", bono: 0.4, tipo: "coop" });
@@ -384,8 +418,10 @@ function recomendacionesCards(own, games) {
     if (g.estado === "Want to buy") { base += 0.4; otros.push("ya está en tu lista para comprar"); }
     else if (g.estado === "Want to play") { base += 0.3; otros.push("ya está en tu lista para jugar"); }
     if (gustos) {
+      const modo = gustos.modoFavorito(g);
+      if (modo) { base += 0.3; otros.push(`tipo de juego que te gusta: ${modo.toLowerCase()}`); }
       const fav = gustos.mecFavoritas(g);
-      if (fav.length) { base += 0.15 * fav.length; otros.push(`mecánicas que te gustan: ${fav.join(", ")}`); }
+      if (fav.length) { base += 0.3 * fav.length; otros.push(`mecánicas que te gustan: ${fav.join(", ")}`); }
       base -= 1.0 * (g.mecs || []).filter((i) => gustos.evitadas.has(i)).length;
     }
     if (pr.vecino) otros.push(`parecido a ${pr.vecino.nombre}, que puntuaste ${pr.vecino.rating}`);
@@ -404,29 +440,29 @@ function recomendacionesCards(own, games) {
     return t;
   };
 
-  // Selección de a uno: cada elegido baja a los candidatos que se le parecen (así los 5 son distintos entre sí) y
-  // reclama los huecos que cubre.
-  const pool = candidatos.map(preparar).filter((c) => c.huecos.length);
+  // Selección de a uno: cada elegido reclama los huecos que cubre y la lista no se llena de un solo tipo de juego. Dos juegos
+  // parecidos entre sí pueden entrar los dos: son alternativas para evaluar.
+  const pool = candidatos.map(preparar);
   const elegidos = [];
   const reclamados = new Set();
   while (elegidos.length < MAX && pool.length) {
     pool.forEach((c) => {
       c.libres = c.huecos.filter((h) => !reclamados.has(h.key));
-      const bono = Math.min(1.2, c.libres.reduce((a, h) => a + h.bono, 0));
-      c.ajustado = c.base + bono - 2 * Math.max(0, ...elegidos.map((e) => similitud(c.g, e.g) - 0.35));
+      const bono = Math.min(0.8, c.libres.reduce((a, h) => a + h.bono, 0));
+      const mismoModo = c.g.modo ? elegidos.filter((e) => e.g.modo === c.g.modo).length : 0; // que no sean todos del mismo tipo
+      c.ajustado = c.base + bono - Math.min(0.5, 0.1 * mismoModo);
     });
-    const candidatosLibres = pool.filter((c) => c.libres.length).sort((a, b) => b.ajustado - a.ajustado);
-    if (!candidatosLibres.length || candidatosLibres[0].ajustado < 7.5) break; // pocas y buenas: si lo que queda no es bueno, se corta
-    const mejor = candidatosLibres[0];
-    pool.splice(pool.indexOf(mejor), 1);
+    pool.sort((a, b) => b.ajustado - a.ajustado);
+    if (pool[0].ajustado < 7.5) break; // pocas y buenas: si lo que queda no es bueno, se corta
+    const mejor = pool.shift();
     mejor.libres.forEach((h) => reclamados.add(h.key));
-    mejor.motivo = [...textoHuecos(mejor.libres), ...mejor.otros].map(escapeHtml).join(" · ");
+    mejor.motivo = [...textoHuecos(mejor.libres), ...mejor.otros].map(escapeHtml).join(" · ") || "muy bien puntuado en BGG y distinto de lo que ya tenés";
     elegidos.push(mejor);
   }
 
   const bloque = bloqueRec("⭐ Lo que te recomendamos", conPuntajes
-    ? "Hasta 10 juegos, bien puntuados en BGG y ajustados a tus gustos: cada uno aporta algo que no tenés y se parece poco a lo que ya tenés, y son distintos entre sí. Si no hay buenos, ves menos."
-    : "Hasta 10 juegos, bien puntuados en BGG: cada uno aporta algo que no tenés y se parece poco a lo que ya tenés, y son distintos entre sí. Si puntuás tus juegos (al menos 3), se ajustan a tus gustos. Si no hay buenos, ves menos.", elegidos, new Set(), MAX);
+    ? "Hasta 10 juegos, bien puntuados en BGG y ajustados a tus gustos: no son más de lo mismo que ya tenés (si cubren un hueco, mejor) y no se repite el mismo tipo de juego una y otra vez. Si no hay buenos, ves menos."
+    : "Hasta 10 juegos, bien puntuados en BGG: no son más de lo mismo que ya tenés (si cubren un hueco, mejor). Si puntuás tus juegos (al menos 3), se ajustan a tus gustos. Si no hay buenos, ves menos.", elegidos, new Set(), MAX);
   const res = bloque ? [{ juegos: bloque.juegos, html: `<section class="rec-bloque">${bloque.html}</section>` }] : [];
   res.porPuntajes = conPuntajes;
   return res;
@@ -551,8 +587,8 @@ function personasCard(own, titulo, subtitulo, getNombres, enlace) {
   const conDato = own.filter((g) => getNombres(g).length);
   if (!conDato.length) return "";
   const mapa = new Map();
-  conDato.forEach((g) => getNombres(g).forEach((n) => mapa.set(n, [...(mapa.get(n) || []), g.nombre])));
-  const filas = [...mapa].map(([label, juegos]) => ({ label, valor: juegos.length, juegos, enlace: enlace ? enlace(label) : null }))
+  conDato.forEach((g) => getNombres(g).forEach((n) => mapa.set(n, [...(mapa.get(n) || []), g])));
+  const filas = [...mapa].map(([label, gs]) => ({ label, valor: gs.length, juegos: gs.map((g) => g.nombre), nota: notaDe(gs), enlace: enlace ? enlace(label) : null }))
     .sort((a, b) => b.valor - a.valor || a.label.localeCompare(b.label, "es"));
   return barChartHtml({
     titulo, subtitulo, visibles: 8,
@@ -568,7 +604,7 @@ const nombresEditorial = (g) => (g.publisher_principal ? [g.publisher_principal]
 function modoCard(own) {
   const conteo = new Map();
   own.forEach((g) => { if (g.modo) conteo.set(g.modo, (conteo.get(g.modo) || 0) + 1); });
-  const filas = [...conteo].map(([label, valor]) => ({ label: modoLabel(label), valor, juegos: own.filter((g) => g.modo === label).map((g) => g.nombre) })).sort((a, b) => b.valor - a.valor);
+  const filas = [...conteo].map(([label, valor]) => { const en = own.filter((g) => g.modo === label); return { label: modoLabel(label), valor, juegos: en.map((g) => g.nombre), nota: notaDe(en) }; }).sort((a, b) => b.valor - a.valor);
   if (!filas.length) return "";
   return barChartHtml({ titulo: "🎲 Tipo de juego", filas, nota: notaSinDato(own.filter((g) => !g.modo).length) });
 }
@@ -581,38 +617,16 @@ function mecanicasCard(own) {
   if (!conMecanicas.length) return "";
   const orden = MECANICAS_GRUPOS_ORDEN;
   const filas = MECANICAS_VOCAB.map((label, i) => {
-    const juegos = conMecanicas.filter((g) => g.mecs.includes(i)).map((g) => g.nombre);
-    return { label, grupo: MECANICAS_GRUPOS[i], valor: juegos.length, hint: MECANICAS_HINT[label], juegos };
+    const en = conMecanicas.filter((g) => g.mecs.includes(i));
+    return { label, grupo: MECANICAS_GRUPOS[i], valor: en.length, hint: MECANICAS_HINT[label], juegos: en.map((g) => g.nombre), nota: notaDe(en) };
   }).sort((a, b) => orden.indexOf(a.grupo) - orden.indexOf(b.grupo) || b.valor - a.valor || a.label.localeCompare(b.label, "es"));
   // Todas las mecánicas, agrupadas por categoría; las que no tenés quedan en cero.
   return barChartHtml({
     visibles: 12,
     titulo: "🧩 Mecánicas",
-    subtitulo: `Sobre ${pluralJuegos(conMecanicas.length)} con mecánicas cargadas en BGG`,
+    subtitulo: `Sobre ${pluralJuegos(conMecanicas.length)} con mecánicas cargadas en BGG. A la derecha, cuántos juegos tenés y tu nota promedio (entre paréntesis, cuántos puntuaste).`,
     filas,
     ayuda: filas.filter((f) => f.hint).map((f) => [f.label, f.hint]),
-  });
-}
-
-// Qué te gusta más: promedio de tu puntaje por mecánica, con lo que tenés o tuviste y puntuaste.
-function gustosCard(games) {
-  const puntuados = games.filter((g) => (g.estado === "Own" || g.estado === "Prev. owned") && g.mi_puntaje != null && g.mecs && g.mecs.length);
-  if (puntuados.length < 6) return "";
-  const media = puntuados.reduce((a, g) => a + g.mi_puntaje, 0) / puntuados.length;
-  const filas = MECANICAS_VOCAB.map((label, i) => {
-    const juegos = puntuados.filter((g) => g.mecs.includes(i));
-    const prom = juegos.length ? juegos.reduce((a, g) => a + g.mi_puntaje, 0) / juegos.length : null;
-    return { label, prom, juegos };
-  }).filter((f) => f.juegos.length >= 2)
-    .sort((a, b) => b.prom - a.prom || b.juegos.length - a.juegos.length)
-    .map((f) => ({ label: f.label, valor: f.prom, valorTxt: `${f.prom.toFixed(1)} <small>(${f.juegos.length})</small>`, hint: `${f.label}: ${f.prom.toFixed(1)} de promedio en ${pluralJuegos(f.juegos.length)}`, juegos: f.juegos.map((g) => g.nombre) }));
-  if (filas.length < 3) return "";
-  const visibles = Math.min(6, filas.length);
-  return barChartHtml({
-    titulo: "❤️ Qué mecánicas te gustan más",
-    subtitulo: `Tu puntaje promedio en los juegos que tenés o tuviste con cada mecánica (entre paréntesis, cuántos; mínimo 2). Tu promedio general es ${media.toFixed(1)}.`,
-    filas, visibles, escala: 10,
-    nota: `Las que más puntuás: <strong>${filas.slice(0, 3).map((f) => escapeHtml(f.label)).join(", ")}</strong>.`,
   });
 }
 
@@ -671,7 +685,7 @@ function renderAnalisis(container, games) {
     parteHtml(0, "Resumen", "Los números clave y una descripción en pocas líneas.", `${dashboardHtml(games, own, want)}${resumenCard(own)}`),
     parteHtml(1, "Análisis", "Cómo es tu colección, tema por tema.", `
     ${seccionHtml("👥 Cantidad de jugadores", [own.length ? jugadoresCard(own) : "", own.length ? calidadJugadoresCard(own) : ""])}
-    ${seccionHtml("🧩 Mecánicas y tipo de juego", [own.length ? modoCard(own) : "", own.length ? mecanicasCard(own) : "", gustosCard(games)])}
+    ${seccionHtml("🧩 Mecánicas y tipo de juego", [own.length ? modoCard(own) : "", own.length ? mecanicasCard(own) : ""])}
     ${seccionHtml("⚙️ Complejidad y duración", [
       own.length ? barChartHtml({ titulo: "⚙️ Complejidad", subtitulo: "Peso del juego según BGG, de 1 a 5", filas: complejidad.filas, nota: notaSinDato(complejidad.sinDato) }) : "",
       own.length ? barChartHtml({ titulo: "⏱ Duración", filas: duracion.filas, nota: notaSinDato(duracion.sinDato) }) : "",

@@ -368,3 +368,13 @@ details.bar-more[open] summary::before { content: none; }
 .rec-sub { margin-top: 16px; }
 .rec-sub__title { margin: 0 0 2px; font-size: 0.92rem; font-weight: 800; }
 .rec-item > .card { flex: 1; }
+
+/* Columna "Tu nota": promedio de lo que puntuaste en cada fila, al lado de la cantidad de juegos. */
+.bar-list--notas .bar-row { grid-template-columns: minmax(0, min(var(--label-w, 38%), 15ch)) minmax(36px, 1fr) 6ch 8ch; gap: 8px; }
+.bar-nota { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
+.bar-nota small { color: var(--muted); }
+.bar-row--cero .bar-nota { opacity: 0.5; }
+.bar-head { display: grid; grid-template-columns: minmax(0, min(var(--label-w, 38%), 15ch)) minmax(36px, 1fr) 6ch 8ch; gap: 8px; margin: 0 0 4px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.bar-head span { text-align: right; }
+.bar-head span:first-child { grid-column: 3; }
+.bar-head span:last-child { grid-column: 4; }
