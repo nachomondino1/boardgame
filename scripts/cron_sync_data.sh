@@ -16,8 +16,24 @@ STATE_DIR="$HOME/cronjobs/boardgame-sync"
 STATE_FILE="$STATE_DIR/last_run"
 LOG_FILE="$STATE_DIR/sync.log"
 MIN_DAYS_BETWEEN_RUNS=25
+# Aviso por Telegram al terminar (bien o mal). El token vive en este archivo, fuera del repo y solo legible por mí
+# (chmod 600), con dos líneas: TELEGRAM_BOT_TOKEN=... y TELEGRAM_CHAT_ID=... Si no existe, no se avisa y queda en el log.
+TELEGRAM_ENV="$STATE_DIR/telegram.env"
 
 mkdir -p "$STATE_DIR"
+
+avisar() {
+  if [ ! -f "$TELEGRAM_ENV" ]; then
+    echo "$(date '+%Y-%m-%d %H:%M:%S') sin $TELEGRAM_ENV: no se manda el aviso por Telegram." >> "$LOG_FILE"
+    return 0
+  fi
+  # Subshell para no ensuciar el entorno; un fallo del aviso nunca debe cambiar el resultado del sync (set -e).
+  ( . "$TELEGRAM_ENV"
+    curl -sS --fail -m 20 -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+      --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+      --data-urlencode "text=$1" > /dev/null ) >> "$LOG_FILE" 2>&1 \
+    || echo "$(date '+%Y-%m-%d %H:%M:%S') no se pudo mandar el aviso por Telegram." >> "$LOG_FILE"
+}
 
 now_epoch=$(date +%s)
 if [ -f "$STATE_FILE" ]; then
@@ -37,6 +53,8 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 if caffeinate -i ./sync_data.sh --mensual >> "$LOG_FILE" 2>&1; then
   echo "$now_epoch" > "$STATE_FILE"
   echo "$(date '+%Y-%m-%d %H:%M:%S') == listo ==" >> "$LOG_FILE"
+  avisar "✅ boardgame-sync (Mac): la actualización mensual terminó bien."
 else
   echo "$(date '+%Y-%m-%d %H:%M:%S') == FALLÓ, ver log arriba — no se actualiza last_run, reintenta en el próximo disparo ==" >> "$LOG_FILE"
+  avisar "❌ boardgame-sync (Mac): falló la actualización mensual. Reintenta en el próximo login. Detalle en ~/cronjobs/boardgame-sync/sync.log"
 fi
