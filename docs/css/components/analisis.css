@@ -124,7 +124,7 @@
 
 .bar-row {
   display: grid;
-  grid-template-columns: minmax(80px, 38%) 1fr 6ch;
+  grid-template-columns: minmax(0, var(--label-w, 38%)) 1fr 7ch;
   align-items: center;
   gap: 10px;
   font-size: 0.85rem;
@@ -352,7 +352,7 @@ details.bar-more[open] summary::before { content: none; }
 /* Resumen en prosa y recomendaciones (cards completas de juego, una tanda por hueco). */
 .analisis-resumen { margin: 0; line-height: 1.6; }
 .rec-bloque { margin-top: 22px; }
-.rec-bloque__title { margin: 0 0 4px; font-size: 1rem; font-weight: 800; }
+.rec-bloque__title { margin: 0 0 4px; padding-bottom: 6px; border-bottom: 1px solid var(--border-soft); font-size: 1.05rem; font-weight: 800; }
 .rec-item__motivo { margin: 0 0 6px; font-size: 0.82rem; font-weight: 700; color: var(--muted); }
 
 /* Las tres partes del análisis (resumen, análisis, recomendaciones) van en pestañas. */
@@ -363,3 +363,5 @@ details.bar-more[open] summary::before { content: none; }
 .analisis-parte[hidden] { display: none; }
 .analisis-parte__desc { margin: 0 0 4px; font-size: 0.88rem; color: var(--muted); }
 .analisis-parte .analisis-seccion:first-of-type { margin-top: 12px; }
+.rec-sub { margin-top: 16px; }
+.rec-sub__title { margin: 0 0 2px; font-size: 0.92rem; font-weight: 800; }
