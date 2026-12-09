@@ -15,7 +15,10 @@ function notaDe(juegos) {
   const bgg = juegos.filter((g) => g.puntaje_bgg != null).map((g) => g.puntaje_bgg);
   if (!mios.length && !bgg.length) return null;
   const prom = (v) => (v.length ? v.reduce((a, x) => a + x, 0) / v.length : null);
-  return { prom: prom(mios), n: mios.length, bgg: prom(bgg) };
+  // dif: tu nota menos la de BGG, comparando los mismos juegos (los que puntuaste), en puntos.
+  const puntuados = juegos.filter((g) => g.mi_puntaje != null && g.puntaje_bgg != null);
+  const dif = puntuados.length ? prom(puntuados.map((g) => g.mi_puntaje - g.puntaje_bgg)) : null;
+  return { prom: prom(mios), n: mios.length, bgg: prom(bgg), dif };
 }
 
 function pluralJuegos(n) {
@@ -29,8 +32,9 @@ function barChartHtml({ titulo, subtitulo, filas, nota, ayuda, leyenda, visibles
   // Columnas opcionales: "Tu nota" (promedio de lo que puntuaste en esa fila) y "BGG" (promedio del puntaje de BGG).
   const conTu = filas.some((f) => f.nota && f.nota.prom != null);
   const conBgg = filas.some((f) => f.nota && f.nota.bgg != null);
+  const conDif = filas.some((f) => f.nota && f.nota.dif != null);
   const conNotas = conTu || conBgg;
-  const colsExtra = ["6ch", conTu ? "8ch" : "", conBgg ? "4.5ch" : ""].filter(Boolean).join(" ");
+  const colsExtra = ["6ch", conTu ? "8ch" : "", conBgg ? "4.5ch" : "", conDif ? "5ch" : ""].filter(Boolean).join(" ");
   let grupoActual = null;
   const rowHtml = (filas, previo = null) => (grupoActual = previo, filas)
     .map((f) => {
@@ -40,7 +44,7 @@ function barChartHtml({ titulo, subtitulo, filas, nota, ayuda, leyenda, visibles
       const fila = `
         <span class="bar-label">${escapeHtml(f.label)}</span>
         <span class="bar-track${f.ideal != null ? " bar-track--doble" : ""}"><span class="bar-fill" style="width:${(f.valor / max) * 100}%"></span>${f.ideal != null ? `<span class="bar-fill bar-fill--ideal" style="width:${(f.ideal / max) * 100}%"></span>` : ""}</span>
-        <span class="bar-value">${f.valorTxt != null ? f.valorTxt : f.ideal != null ? `<strong>${f.ideal}</strong> / ${f.valor}` : f.valor}</span>${conTu ? `<span class="bar-nota">${f.nota && f.nota.prom != null ? `<strong>${f.nota.prom.toFixed(1)}</strong> <small>(${f.nota.n})</small>` : "–"}</span>` : ""}${conBgg ? `<span class="bar-nota bar-nota--bgg">${f.nota && f.nota.bgg != null ? f.nota.bgg.toFixed(1) : "–"}</span>` : ""}`;
+        <span class="bar-value">${f.valorTxt != null ? f.valorTxt : f.ideal != null ? `<strong>${f.ideal}</strong> / ${f.valor}` : f.valor}</span>${conTu ? `<span class="bar-nota">${f.nota && f.nota.prom != null ? `<strong>${f.nota.prom.toFixed(1)}</strong> <small>(${f.nota.n})</small>` : "–"}</span>` : ""}${conBgg ? `<span class="bar-nota bar-nota--bgg">${f.nota && f.nota.bgg != null ? f.nota.bgg.toFixed(1) : "–"}</span>` : ""}${conDif ? `<span class="bar-nota bar-dif${f.nota && f.nota.dif != null ? (f.nota.dif > 0.05 ? " bar-dif--up" : f.nota.dif < -0.05 ? " bar-dif--down" : "") : ""}">${f.nota && f.nota.dif != null ? (f.nota.dif > 0 ? "+" : f.nota.dif < 0 ? "−" : "") + Math.abs(f.nota.dif).toFixed(1) : "–"}</span>` : ""}`;
       // Con juegos, la fila se despliega para ver cuáles son; sin juegos queda fija.
       if (f.juegos && f.juegos.length) {
         const ordenar = (arr) => [...arr].sort((a, b) => a.localeCompare(b, "es"));
@@ -61,7 +65,7 @@ function barChartHtml({ titulo, subtitulo, filas, nota, ayuda, leyenda, visibles
       <h3 class="analisis-card__title">${escapeHtml(titulo)}</h3>
       ${subtitulo ? `<p class="analisis-card__sub">${escapeHtml(subtitulo)}</p>` : ""}
       ${leyenda ? `<p class="bar-legend"><span class="bar-legend__item"><i class="bar-legend__dot"></i>Se puede jugar</span><span class="bar-legend__item"><i class="bar-legend__dot bar-legend__dot--ideal"></i>Ideal</span></p>` : ""}
-      <ul class="bar-list${conNotas ? " bar-list--notas" : ""}" style="--label-w:${labelW}ch;--cols-extra:${colsExtra}">${conNotas ? `<li class="bar-head"><span></span><span></span><span>Juegos</span>${conTu ? "<span>Tu nota</span>" : ""}${conBgg ? "<span>BGG</span>" : ""}</li>` : ""}${rows}</ul>
+      <ul class="bar-list${conNotas ? " bar-list--notas" : ""}" style="--label-w:${labelW}ch;--cols-extra:${colsExtra}">${conNotas ? `<li class="bar-head"><span></span><span></span><span>Juegos</span>${conTu ? "<span>Tu nota</span>" : ""}${conBgg ? "<span>BGG</span>" : ""}${conDif ? "<span>Dif.</span>" : ""}</li>` : ""}${rows}</ul>
       ${resto.length ? `<details class="bar-more"><summary>Ver ${resto.length} más</summary><ul class="bar-list${conNotas ? " bar-list--notas" : ""}" style="--label-w:${labelW}ch;--cols-extra:${colsExtra}">${rowHtml(resto, filas[visibles - 1].grupo)}</ul><button type="button" class="bar-more__menos">Ver menos</button></details>` : ""}
       ${nota ? `<p class="analisis-card__note">${nota}</p>` : ""}
       ${ayuda ? `<details class="analisis-card__help"><summary>ℹ️ ¿Qué es cada una?</summary><dl>${ayuda.map(([t, d]) => `<dt>${escapeHtml(t)}</dt><dd>${escapeHtml(d)}</dd>`).join("")}</dl></details>` : ""}
@@ -235,15 +239,28 @@ function bloqueRec(titulo, sub, items, usados, max = 3) {
   };
 }
 
+// Cuánto te gustó un juego, de la mezcla de dos cosas (en puntos de nota, 0 = indiferente): (1) tu nota contra tu promedio
+// y (2) tu nota contra la de BGG, descontando tu sesgo general respecto de BGG. La segunda evita castigar una categoría
+// donde simplemente hay juegos malos: un 5 en un juego que BGG puntúa 4,5 es tu nota baja, pero no es que no te guste
+// ese tipo de juego. Sin puntaje de BGG, cuenta solo la primera.
+function desvioGusto(puntuados) {
+  const media = puntuados.reduce((a, g) => a + g.mi_puntaje, 0) / puntuados.length;
+  const conBgg = puntuados.filter((g) => g.puntaje_bgg != null);
+  const mediaDif = conBgg.length ? conBgg.reduce((a, g) => a + (g.mi_puntaje - g.puntaje_bgg), 0) / conBgg.length : 0;
+  return (g) => {
+    const abs = g.mi_puntaje - media;
+    return g.puntaje_bgg != null ? 0.5 * abs + 0.5 * (g.mi_puntaje - g.puntaje_bgg - mediaDif) : abs;
+  };
+}
+
 // Perfil de gustos a partir de TUS puntajes (juegos que tenés o tuviste y puntuaste). Cada juego puntuado "vota" con su
-// diferencia contra tu promedio: las mecánicas, la complejidad y la duración parecidas a las de lo que puntuás alto
+// desvío de gusto (tu nota contra tu promedio y contra BGG): las mecánicas, la complejidad y la duración parecidas a las de lo que puntuás alto
 // suman, y las de lo que puntuás bajo restan. Devuelve una función afinidad(g) en puntos de puntaje (cerca de 0 si
 // no hay datos), o null si puntuaste menos de 6 juegos: ahí se recomienda solo por el puntaje de BGG.
 function perfilGustos(games) {
   const pts = games.filter((g) => esMio(g) && g.mi_puntaje != null);
   if (pts.length < 6) return null;
-  const media = pts.reduce((a, g) => a + g.mi_puntaje, 0) / pts.length;
-  const w = (g) => g.mi_puntaje - media;
+  const w = desvioGusto(pts);
   const kernel = (d, ancho) => Math.exp(-((d / ancho) ** 2));
   // Promedio ponderado con un "voto neutro" extra, para que pocos datos no den afinidades exageradas.
   const suavizado = (num, den) => num / (den + 1);
@@ -316,10 +333,9 @@ function prediccionRating(games) {
   const sin = (g) => ({ p: pesoBgg(calidadBgg(g)), adj: 0, vecino: null });
   const puntuados = games.filter((g) => esMio(g) && g.mi_puntaje != null && g.puntaje_bgg != null);
   if (puntuados.length < 3) return sin;
-  // Cuánto te gustó cada juego respecto de tu propio promedio (no del de BGG): lo que puntuás más alto que tu promedio
-  // es lo que te gusta, y así un 8 para vos pesa más si tu promedio es 5 que si es 8.
-  const media = puntuados.reduce((a, g) => a + g.mi_puntaje, 0) / puntuados.length;
-  const res = new Map(puntuados.map((g) => [g.bgg_id, g.mi_puntaje - media]));
+  // Cuánto te gustó cada juego (ver desvioGusto): tu nota contra tu promedio y contra BGG, las dos cosas.
+  const desvio = desvioGusto(puntuados);
+  const res = new Map(puntuados.map((g) => [g.bgg_id, desvio(g)]));
   return (g) => {
     const vecinos = puntuados.filter((h) => h.bgg_id !== g.bgg_id).map((h) => ({ h, s: similitud(g, h) }))
       .filter((x) => x.s >= 0.2).sort((a, b) => b.s - a.s).slice(0, 6);
@@ -607,7 +623,7 @@ function mecanicasCard(own) {
   return barChartHtml({
     visibles: 12,
     titulo: "🧩 Mecánicas",
-    subtitulo: `Sobre ${pluralJuegos(conMecanicas.length)} con mecánicas cargadas en BGG. A la derecha: cuántos juegos tenés, tu nota promedio (entre paréntesis, cuántos puntuaste) y el puntaje promedio de BGG.`,
+    subtitulo: `Sobre ${pluralJuegos(conMecanicas.length)} con mecánicas cargadas en BGG. A la derecha: cuántos juegos tenés, tu nota promedio (entre paréntesis, cuántos puntuaste) el puntaje promedio de BGG y la diferencia (tu nota menos BGG en los juegos que puntuaste).`,
     filas,
     ayuda: filas.filter((f) => f.hint).map((f) => [f.label, f.hint]),
   });
