@@ -229,8 +229,8 @@ const ES_EXPANSION = /\bexpansions?\b|\bfan[- ]made\b|\bpromo\b/i;
 const esMio = (g) => g.estado === "Own" || g.estado === "Prev. owned";
 
 // Un bloque: hasta 3 juegos de `items` (ya ordenados por prioridad) que no se hayan recomendado antes en otro bloque.
-function bloqueRec(titulo, sub, items, usados) {
-  const juegos = items.filter(({ g }) => !usados.has(g.bgg_id)).slice(0, 3);
+function bloqueRec(titulo, sub, items, usados, max = 3) {
+  const juegos = items.filter(({ g }) => !usados.has(g.bgg_id)).slice(0, max);
   if (!juegos.length) return null;
   juegos.forEach(({ g }) => usados.add(g.bgg_id));
   return {
@@ -297,14 +297,52 @@ function recomendacionesCards(own, games) {
   const faltanMec = MECANICAS_VOCAB.map((label, i) => ({ label, i })).filter((m) => !tenidas.has(m.i));
   const aportaMec = (g) => (g.mecs ? faltanMec.filter((m) => g.mecs.includes(m.i)).length : 0);
 
-  // Cooperativo y jugadores (los huecos más concretos).
-  let coop = null;
-  const modos = new Set(own.map((g) => g.modo).filter(Boolean));
-  if (modos.size && ![...modos].some((m) => /^Cooperativo/.test(m))) {
-    coop = bloqueRec("🤝 Tu primer cooperativo", "No tenés ningún juego cooperativo.", porPuntaje(cand.filter((g) => /^Cooperativo/.test(g.modo || "")).map((g) => ({ g }))), usados);
-  }
+  // Los huecos y rangos de tu ludoteca, que usa tanto el top combinado como los bloques por tema.
   const idealDe = (g, n) => { const r = jugBestRange(g); return r && n >= r[0] && n <= r[1]; };
   const sinIdeal = [1, 2, 3, 4, 5, 6].filter((n) => !own.some((g) => idealDe(g, n)));
+  const sinCoop = (() => { const m = new Set(own.map((g) => g.modo).filter(Boolean)); return m.size > 0 && ![...m].some((x) => /^Cooperativo/.test(x)); })();
+  const rango = (getValue, margen) => {
+    const v = own.map(getValue).filter((x) => x != null);
+    return v.length >= 3 ? { lo: Math.min(...v), hi: Math.max(...v), min: margen.menos(Math.min(...v)), max: margen.mas(Math.max(...v)), v } : null;
+  };
+  const rCompl = rango((g) => g.complejidad, { menos: (lo) => lo - 0.7, mas: (hi) => hi + 0.7 });
+  const rDur = rango((g) => g.duracion, { menos: (lo) => lo * 0.5, mas: (hi) => hi * 1.5 });
+  const huecoEn = (buckets, r, getValue, g) => {
+    const x = getValue(g);
+    if (!r || x == null) return null;
+    const b = buckets.find((k) => k.match(x));
+    return b && !r.v.some((y) => b.match(y)) ? b : null;
+  };
+  const fueraDeRango = (g) => (rCompl && g.complejidad != null && (g.complejidad < rCompl.min || g.complejidad > rCompl.max))
+    || (rDur && g.duracion != null && (g.duracion < rDur.min || g.duracion > rDur.max));
+
+  // Top combinado: un solo puntaje por juego que suma tus gustos, los huecos que cubre y el puntaje de BGG.
+  // Los juegos muy lejos de tu rango de complejidad o duración quedan afuera. Elige primero, así el resto no los repite.
+  const puntuar = (g) => {
+    const motivos = [];
+    let pts = g.puntaje_bgg - 7;
+    if (afinidad) { const a = afinidad(g); pts += 1.5 * a; if (a > 0.3) motivos.push("parecido a lo que puntuás alto"); }
+    const ns = sinIdeal.filter((n) => idealDe(g, n));
+    if (ns.length) { pts += Math.min(1.5, 0.8 * ns.length); motivos.push(`ideal para ${ns.join(", ")} ${ns.length === 1 && ns[0] === 1 ? "jugador" : "jugadores"}, que no cubrís`); }
+    if (sinCoop && /^Cooperativo/.test(g.modo || "")) { pts += 1; motivos.push("cooperativo, que no tenés"); }
+    const nuevas = faltanMec.filter((m) => g.mecs && g.mecs.includes(m.i));
+    if (nuevas.length) { pts += Math.min(1.2, 0.4 * nuevas.length); motivos.push(`mecánicas nuevas: ${nuevas.slice(0, 2).map((m) => m.label).join(", ")}`); }
+    const bc = huecoEn(BUCKETS_COMPLEJIDAD, rCompl, (x) => x.complejidad, g);
+    if (bc) { pts += 0.6; motivos.push(`franja de complejidad que no tenés (${bc.label.toLowerCase()})`); }
+    const bd = huecoEn(BUCKETS_DURACION, rDur, (x) => x.duracion, g);
+    if (bd) { pts += 0.6; motivos.push(`franja de duración que no tenés (${bd.label.toLowerCase()})`); }
+    return { g, pts, motivo: motivos.map(escapeHtml).join(" · ") };
+  };
+  const mejores5 = cand.filter((g) => !fueraDeRango(g)).map(puntuar).sort((a, b) => b.pts - a.pts);
+  const topCombinado = bloqueRec("⭐ Tus 5 mejores recomendaciones", afinidad
+    ? "Combinan lo que puntuás alto con los huecos de tu ludoteca; cada una dice por qué."
+    : "Combinan los huecos de tu ludoteca con el puntaje de BGG; cada una dice por qué.", mejores5, usados, 5);
+
+  // Cooperativo y jugadores (los huecos más concretos).
+  let coop = null;
+  if (sinCoop) {
+    coop = bloqueRec("🤝 Tu primer cooperativo", "No tenés ningún juego cooperativo.", porPuntaje(cand.filter((g) => /^Cooperativo/.test(g.modo || "")).map((g) => ({ g }))), usados);
+  }
   let jug = null;
   if (sinIdeal.length && sinIdeal.length < 6) {
     const items = porPuntaje(cand.map((g) => ({ g, ns: sinIdeal.filter((n) => idealDe(g, n)) })).filter((c) => c.ns.length)
@@ -353,12 +391,15 @@ function recomendacionesCards(own, games) {
   const compl = escala("⚙️ Complejidad", BUCKETS_COMPLEJIDAD, (g) => g.complejidad, { menos: (lo) => lo - 0.7, mas: (hi) => hi + 0.7 }, (v) => v.toFixed(1));
   const dur = escala("⏱ Duración", BUCKETS_DURACION, (g) => g.duracion, { menos: (lo) => lo * 0.5, mas: (hi) => hi * 1.5 }, (v) => `${Math.round(v)} min`);
 
-  const res = [
+  const porTema = [
     grupoRec("🧩 Mecánicas", [mecGusto, mecFalta]),
     grupoRec("👥 Jugadores y modo de juego", [jug, coop]),
     compl,
     dur,
   ].filter(Boolean);
+  const res = [];
+  if (topCombinado) res.push({ juegos: topCombinado.juegos, html: `<section class="rec-bloque">${topCombinado.html}</section>` });
+  if (porTema.length) res.push({ juegos: porTema.flatMap((g) => g.juegos), html: `<details class="rec-mas"><summary>Ver más recomendaciones, por hueco</summary>${porTema.map((g) => g.html).join("")}</details>` });
   res.porPuntajes = !!afinidad;
   return res;
 }

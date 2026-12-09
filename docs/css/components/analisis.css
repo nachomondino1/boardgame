@@ -365,3 +365,5 @@ details.bar-more[open] summary::before { content: none; }
 .analisis-parte .analisis-seccion:first-of-type { margin-top: 12px; }
 .rec-sub { margin-top: 16px; }
 .rec-sub__title { margin: 0 0 2px; font-size: 0.92rem; font-weight: 800; }
+.rec-mas { margin-top: 22px; }
+.rec-mas > summary { cursor: pointer; font-weight: 800; color: var(--accent); }
