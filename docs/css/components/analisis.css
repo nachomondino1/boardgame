@@ -353,7 +353,9 @@ details.bar-more[open] summary::before { content: none; }
 .analisis-resumen { margin: 0; line-height: 1.6; }
 .rec-bloque { margin-top: 22px; }
 .rec-bloque__title { margin: 0 0 4px; padding-bottom: 6px; border-bottom: 1px solid var(--border-soft); font-size: 1.05rem; font-weight: 800; }
-.rec-item__motivo { margin: 0 0 6px; font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+.rec-item { display: flex; flex-direction: column; gap: 8px; }
+.rec-item__motivos { margin: 0; padding: 0 0 0 18px; font-size: 0.82rem; color: var(--muted); }
+.rec-item__motivos li { margin: 2px 0; }
 
 /* Las tres partes del análisis (resumen, análisis, recomendaciones) van en pestañas. */
 .analisis-tabs { display: flex; gap: 4px; margin: 18px 0 20px; border-bottom: 2px solid var(--border-soft); }
@@ -367,3 +369,4 @@ details.bar-more[open] summary::before { content: none; }
 .rec-sub__title { margin: 0 0 2px; font-size: 0.92rem; font-weight: 800; }
 .rec-mas { margin-top: 22px; }
 .rec-mas > summary { cursor: pointer; font-weight: 800; color: var(--accent); }
+.rec-item > .card { flex: 1; }

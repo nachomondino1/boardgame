@@ -239,7 +239,7 @@ function bloqueRec(titulo, sub, items, usados, max = 3) {
     <div class="rec-sub">
       <h5 class="rec-sub__title">${titulo}</h5>
       <p class="analisis-card__sub">${sub}</p>
-      <div class="grid">${juegos.map(({ g, motivo }) => `<div class="rec-item">${motivo ? `<p class="rec-item__motivo">${motivo}</p>` : ""}${cardTemplate(g)}</div>`).join("")}</div>
+      <div class="grid">${juegos.map(({ g, motivo }) => `<div class="rec-item">${cardTemplate(g)}${motivo ? `<ul class="rec-item__motivos">${motivo.split(" · ").map((m) => `<li>${m}</li>`).join("")}</ul>` : ""}</div>`).join("")}</div>
     </div>`,
   };
 }
