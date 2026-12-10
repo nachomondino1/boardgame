@@ -39,7 +39,7 @@ function mountCollectionLoader(container, { onChange }) {
           <span class="col-option__tag">Opción 2 · Sin cuenta</span>
           <h3 class="col-option__title">Marcar mis juegos a mano</h3>
           <p class="col-option__desc">Buscá un juego y marcalo como "Lo tengo", "Lo tuve" o "Quiero comprar".</p>
-          <input type="text" class="col-search" placeholder="Buscar juego (ej: catan)" autocomplete="off" />
+          <input type="text" class="col-search" placeholder="Buscar juego (ej: catan · &quot;ra&quot; = nombre exacto)" autocomplete="off" />
           <ul class="col-list col-list--scroll" data-results></ul>
         </section>
       </div>
@@ -128,12 +128,15 @@ function mountCollectionLoader(container, { onChange }) {
     if (!query) {
       resultsEl.innerHTML = "";
     } else {
-      const q = makeQuery(query);
+      const q = makeQuery(sinComillas(query));
+      const coincide = entreComillas(query) ? keyEquals : keyMatches; // entre comillas: solo el nombre exacto
       // Si lo escrito coincide con un nombre alternativo (y no con el principal), se muestra cuál.
       const found = names
-        .map((n) => ({ n, alias: keyMatches(n.key, q) ? null : n.alts.find((a) => keyMatches(a, q)) }))
-        .filter(({ n, alias }) => keyMatches(n.key, q) || alias)
-        .slice(0, MAX_RESULTS);
+        .map((n) => ({ n, alias: coincide(n.key, q) ? null : n.alts.find((a) => coincide(a, q)) }))
+        .filter(({ n, alias }) => coincide(n.key, q) || alias);
+      // Un nombre exacto va primero, para que no quede cortado por el máximo de resultados.
+      found.sort((a, b) => keyEquals(b.n.key, q) - keyEquals(a.n.key, q));
+      found.splice(MAX_RESULTS);
       resultsEl.innerHTML = found.length
         ? found.map(({ n, alias }) => rowHtml(n.id, n.nombre, alias && alias.text)).join("")
         : `<li class="col-empty">${namesPromise && !names.length ? "Cargando juegos…" : "No encontré juegos con ese nombre."}</li>`;

@@ -214,6 +214,14 @@ function keyMatches(key, q) {
   return key.norm.includes(q.norm) || (q.compact.length >= 3 && key.compact.includes(q.compact));
 }
 
+// Búsqueda de nombre exacto: lo escrito entre comillas ("ra") solo encuentra el juego que se llama así
+// (ignorando mayúsculas, tildes, espacios y signos), no los que lo contienen (Ra: The Dice Game, Rattlebones...).
+const entreComillas = (text) => /^["“”].*["“”]$/.test((text || "").trim());
+const sinComillas = (text) => (text || "").trim().replace(/^["“”]+|["“”]+$/g, "").trim();
+function keyEquals(key, q) {
+  return key.norm === q.norm || (q.compact !== "" && key.compact === q.compact);
+}
+
 // "Alt 1|Alt 2" (como viene en names.json) -> [{ text, norm, compact }]
 function parseAlts(altString) {
   return altString ? altString.split("|").map(textKey) : [];
@@ -241,12 +249,27 @@ let lastQuery = { text: null, q: null };
 
 // ¿El juego (de index.json) coincide con lo escrito en el buscador?
 function matchesNombre(g, text) {
-  if (lastQuery.text !== text) lastQuery = { text, q: makeQuery(text) };
+  if (lastQuery.text !== text) lastQuery = { text, q: makeQuery(sinComillas(text)), exacto: entreComillas(text) };
   const q = lastQuery.q;
+  const coincide = lastQuery.exacto ? keyEquals : keyMatches;
   if (!g._nk) g._nk = textKey(g.nombre);
-  if (keyMatches(g._nk, q)) return true;
+  if (coincide(g._nk, q)) return true;
   const alts = altByGame.get(g.bgg_id);
-  return !!alts && alts.some((a) => keyMatches(a, q));
+  return !!alts && alts.some((a) => coincide(a, q));
+}
+
+// Si lo escrito es justo el nombre de un juego, ese juego sube arriba del resto (el orden elegido
+// se mantiene dentro de cada grupo). Así "ra" muestra Ra antes que Ra: The Dice Game, Rattlebones, etc.
+function exactFirst(list, text) {
+  const t = sinComillas(text);
+  if (!t) return list;
+  const q = makeQuery(t);
+  const exact = (g) => {
+    if (!g._nk) g._nk = textKey(g.nombre);
+    const alts = altByGame.get(g.bgg_id);
+    return keyEquals(g._nk, q) || (!!alts && alts.some((a) => keyEquals(a, q)));
+  };
+  return [...list.filter(exact), ...list.filter((g) => !exact(g))];
 }
 
 function jugBestRange(g) {

@@ -15,7 +15,7 @@ function matchesFilters(g) {
 }
 
 function render() {
-  const filtered = sortGames(GAMES.filter(matchesFilters), state.sort);
+  const filtered = exactFirst(sortGames(GAMES.filter(matchesFilters), state.sort), state.query);
   const grid = document.getElementById("grid");
   const count = document.getElementById("result-count");
   count.textContent = `${filtered.length} juego${filtered.length === 1 ? "" : "s"}`;
