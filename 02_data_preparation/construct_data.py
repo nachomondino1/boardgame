@@ -37,12 +37,10 @@ ROOT = Path(__file__).resolve().parent.parent
 INTEGRATED_DATA_PATH = ROOT / "data" / "02_data_preparation" / "integrated_data.jsonl"
 OUTPUT_PATH = ROOT / "docs" / "data" / "data.json"
 
-# Grupos: juegos que son el mismo sistema con otra caja (mapa, expansión
-# standalone, edición). Salen de las familias de BGG ("Game: Azul", "Series:
-# Exit: The Game"): cada juego va a su familia más grande, y un grupo solo se
-# acepta si al menos esa fracción de sus miembros comparte el principio del
-# nombre ("Exit: …", "Azul: …") — así se descartan series de una editorial
-# ("Series: Alea Big Box") que no son un mismo sistema de juego.
+# Grupos: ediciones y versiones de la misma caja (ver "Agrupar ediciones/variantes" en DATA_PLAYBOOK.md). Salen de las
+# familias de BGG ("Game: Azul", "Series: Exit: The Game"): cada juego va a su familia más grande, y un grupo solo se acepta
+# si al menos esa fracción de sus miembros comparte el principio del nombre ("Exit: …", "Azul: …"); después se filtra por
+# nombre, mecánicas y complejidad, y se aplican las excepciones manuales de más abajo.
 GRUPO_FAMILIAS = ("Game", "Series")
 GRUPO_PREFIJO_COMUN_MIN = 0.6
 GRUPO_MECANICAS_MIN = 0.3  # parecido (Jaccard) de mecánicas con el juego principal del grupo

@@ -402,13 +402,8 @@ function hydrate(list) {
   });
 }
 
-// Colapsa una lista ya filtrada/ordenada: la primera aparición de cada
-// grupo (la de mejor orden, porque la lista ya viene ordenada) se queda
-// como representante de la tarjeta; el resto de sus variantes se cuelgan
-// adentro en vez de ocupar su propia fila en la grilla. `g.grupo` ya viene
-// calculado en data.json (ver construct_data.py / data/grupos.json).
-// Todas las variantes de un grupo van adentro de la card del original (ya no hay cards sueltas por tener muchas reviews):
-// al desplegarlas se ve el ranking y el puntaje de cada una para elegir la mejor de un vistazo.
+// Cada grupo (`g.grupo`, calculado en construct_data.py) es una sola card con sus variantes adentro, en vez de una card por caja.
+// Al desplegarlas se ve el ranking y el puntaje de cada una para elegir la mejor de un vistazo.
 // La cara de cada grupo (la card que se ve): el juego de mejor ranking en BGG; sin ranking, el que se llama igual que el
 // grupo o, si no hay, el más antiguo. Así Brass: Birmingham (#1) no queda escondido adentro de la card de Brass.
 // Se calcula con todo el catálogo (`todos`), no con la lista filtrada.
