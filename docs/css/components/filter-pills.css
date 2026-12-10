@@ -290,3 +290,22 @@
 /* Título de grupo dentro de un menú de fichas (p. ej. las mecánicas). */
 .pill-pop__group { flex-basis: 100%; margin: 8px 0 0; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted-soft); }
 .pill-pop__group:first-child { margin-top: 0; }
+
+/* Filtro de valor mínimo (`minimo`): campo numérico debajo de las fichas de atajo. */
+.pill-pop__num {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 0.85rem;
+}
+
+.pill-pop__num input {
+  width: 90px;
+  padding: 6px 8px;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  font: inherit;
+  background: var(--bg-subtle);
+  color: var(--text);
+}

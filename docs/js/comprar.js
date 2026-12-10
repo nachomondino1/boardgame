@@ -21,6 +21,7 @@ const state = {
   mecanicas: new Set(), // posiciones en MECANICAS_VOCAB; el juego tiene que tener todas las elegidas
   mecanicasNo: new Set(), // mecánicas que NO quiero: se descartan los juegos que tengan alguna
   jugadores: new Set(), // cantidades de jugadores elegidas (como texto); el juego tiene que tolerar todas. Vacío = cualquiera
+  puntajeMin: null, // puntaje mínimo en BGG; null = cualquiera (con mínimo, los juegos sin puntaje quedan afuera)
   jugadoresIdeal: new Set(), // subconjunto de `jugadores` que tiene que ser además la cantidad ideal según BGG
   estados: new Set(), // "buy" / "play" / "own"; vacío = todos (también los que ya tenés y los que solo están en seguimiento)
   estadosNo: new Set(), // estados que NO quiero ver (doble clic en la ficha)
@@ -64,6 +65,7 @@ function matchesFilters(g) {
   if (state.decadas.size > 0) {
     if (g.anio == null || !BUCKETS_DECADA.some((b) => state.decadas.has(b.id) && b.match(g.anio))) return false;
   }
+  if (state.puntajeMin != null && (g.puntaje_bgg == null || g.puntaje_bgg < state.puntajeMin)) return false;
   for (const j of state.jugadores) {
     const n = Number(j);
     if (g.jug_min == null || g.jug_max == null || n < g.jug_min || n > g.jug_max) return false;
@@ -174,6 +176,11 @@ const FILTROS = [
       return `${ns.length === 1 ? t(ns[0]) : `${ns.slice(0, -1).map(t).join(", ")} y ${t(ns[ns.length - 1])}`} jugador${ns.length === 1 && ns[0] === "1" ? "" : "es"}`;
     },
     opciones: Array.from({ length: MAX_JUGADORES_FILTRO }, (_, i) => ({ id: String(i + 1), label: String(i + 1) })) },
+  { id: "puntajeMin", titulo: "Puntaje BGG", icono: "⭐", multiple: false,
+    minimo: { atajos: [7, 7.5, 8], paso: 0.1, min: 1, max: 10 },
+    unidad: (n) => `BGG ${String(n).replace(".", ",")}+`,
+    nota: "Tocá un atajo o escribí tu mínimo (ej: 7,4). Los juegos sin puntaje quedan afuera.",
+    opciones: [] },
   { id: "duraciones", titulo: "Duración", icono: "⏱", multiple: true, opciones: BUCKETS_DURACION },
   { id: "complejidades", titulo: "Complejidad", icono: "⚙️", multiple: true,
     opciones: BUCKETS_COMPLEJIDAD.map((b) => ({ ...b, hint: `Peso en BGG: ${b.hint}` })) },

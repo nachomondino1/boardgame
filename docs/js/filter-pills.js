@@ -17,9 +17,13 @@
 //               defecto?: [ids],      (selección por defecto de un filtro de varias; si no, vacía)
 //               excluir?: "clave"   (filtro de varias con exclusión: cada ficha rota neutral → incluir → excluir → neutral;
 //                                    las excluidas quedan en state[clave], un Set de ids)
+//               minimo?: { atajos: [n], paso, min, max }   (filtro de un valor mínimo: campo numérico con fichas de atajo;
+//                                    state[id] = número o null; `unidad(n)` arma el resumen, ej. "BGG 7,4+"),
 //               extra?: { key, label, sufijo } }   (ficha booleana que se habilita al elegir un valor)
 //   toggles: [{ key, label, icono }]
 // Devuelve { sync }.
+
+const fmtNum = (n) => String(n).replace(".", ",");
 
 function mountFilterPills(container, { filters = [], toggles = [], state, clearButton, onChange }) {
   const defectoDe = (f) => (f.multiple ? (f.defecto || []).map(String) : []);
@@ -51,8 +55,7 @@ function mountFilterPills(container, { filters = [], toggles = [], state, clearB
     }
     if (!sel.length) return `${f.icono} ${f.titulo}`;
     if (!f.multiple) {
-      const op = f.opciones.find((o) => String(o.id) === sel[0]);
-      const base = f.unidad ? f.unidad(Number(sel[0])) : op.label;
+      const base = f.unidad ? f.unidad(Number(sel[0])) : f.opciones.find((o) => String(o.id) === sel[0]).label;
       return `${f.icono} ${base}${f.extra && state[f.extra.key] ? ` · ${f.extra.sufijo}` : ""}`;
     }
     if (f.resumen && sel.length) return `${f.icono} ${f.resumen(sel.sort((a, b) => a - b), ideales(f))}${f.extra && state[f.extra.key] ? ` · ${f.extra.sufijo}` : ""}`;
@@ -66,6 +69,20 @@ function mountFilterPills(container, { filters = [], toggles = [], state, clearB
 
   function pillHtml(f) {
     let grupoActual = null;
+    if (f.minimo) {
+      const m = f.minimo;
+      const atajos = m.atajos.map((n) => `<button type="button" class="fchip" data-filtro="${f.id}" data-atajo="${n}" aria-pressed="false">${fmtNum(n)}+</button>`).join("");
+      return `
+      <div class="pill-wrap" data-pill="${f.id}">
+        <button type="button" class="pill" aria-haspopup="true" aria-expanded="false"><span class="pill__label"></span><span class="pill__chev" aria-hidden="true">▾</span></button>
+        <div class="pill-pop" hidden>
+          <p class="pill-pop__title">${escapeHtml(f.titulo)}</p>
+          <div class="pill-pop__chips">${atajos}</div>
+          <label class="pill-pop__num">Mínimo <input type="number" inputmode="decimal" data-minimo="${f.id}" min="${m.min}" max="${m.max}" step="${m.paso}" placeholder="ej: 7,4" /></label>
+          ${f.nota ? `<p class="pill-pop__note">${escapeHtml(f.nota)}</p>` : ""}
+        </div>
+      </div>`;
+    }
     const chips = f.opciones
       .map((o) => (o.grupo && o.grupo !== grupoActual ? (grupoActual = o.grupo, `<p class="pill-pop__group">${escapeHtml(o.grupo)}</p>`) : "") + `<button type="button" class="fchip" data-filtro="${f.id}" data-opcion="${escapeHtml(String(o.id))}" aria-pressed="false"${o.hint ? ` title="${escapeHtml(o.hint)}"` : ""}>${escapeHtml(o.label)}</button>`)
       .join("");
@@ -89,6 +106,16 @@ function mountFilterPills(container, { filters = [], toggles = [], state, clearB
     filters.forEach((f) => {
       const wrap = container.querySelector(`[data-pill="${f.id}"]`);
       const sel = seleccion(f);
+      if (f.minimo) {
+        wrap.querySelector(".pill").classList.toggle("on", difiereDelDefecto(f));
+        wrap.querySelector(".pill__label").textContent = etiqueta(f);
+        wrap.querySelectorAll("[data-atajo]").forEach((c) => c.setAttribute("aria-pressed", String(state[f.id] === Number(c.dataset.atajo))));
+        const input = wrap.querySelector("[data-minimo]");
+        // Mientras se escribe no se pisa el campo; solo se corrige si quedó distinto de lo filtrado (ej. "Limpiar filtros").
+        const escrito = parseFloat(String(input.value).replace(",", "."));
+        if (!(document.activeElement === input && (Number.isFinite(escrito) ? escrito : null) === state[f.id])) input.value = state[f.id] == null ? "" : state[f.id];
+        return;
+      }
       wrap.querySelector(".pill").classList.toggle("on", difiereDelDefecto(f));
       wrap.querySelector(".pill__label").textContent = etiqueta(f);
       const no = excluidas(f);
@@ -138,7 +165,11 @@ function mountFilterPills(container, { filters = [], toggles = [], state, clearB
   }
 
   function elegirOpcion(chip) {
-    if (chip.dataset.extra) {
+    if (chip.dataset.atajo) {
+      const f = filters.find((x) => x.id === chip.dataset.filtro);
+      const n = Number(chip.dataset.atajo);
+      state[f.id] = state[f.id] === n ? null : n;
+    } else if (chip.dataset.extra) {
       const f = filters.find((x) => x.extra && x.extra.key === chip.dataset.extra);
       if (!tieneSeleccion(f)) return;
       state[f.extra.key] = !state[f.extra.key];
@@ -197,6 +228,14 @@ function mountFilterPills(container, { filters = [], toggles = [], state, clearB
       sync();
       onChange();
     }
+  });
+  container.addEventListener("input", (e) => {
+    const input = e.target.closest("[data-minimo]");
+    if (!input) return;
+    const n = parseFloat(String(input.value).replace(",", "."));
+    state[input.dataset.minimo] = Number.isFinite(n) ? n : null;
+    sync();
+    onChange();
   });
   document.addEventListener("click", (e) => { if (!e.target.closest(".pill-wrap")) cerrarMenus(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarMenus(); });
