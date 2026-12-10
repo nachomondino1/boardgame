@@ -155,6 +155,16 @@
   display: inline-block;
 }
 
+/* Cantidad ideal (filtro con `ideal`): verde, para distinguirla de la que solo tiene que tolerar el juego. */
+.fchip[data-ideal="true"] {
+  background: var(--good, #2e7d32);
+  color: #fff;
+}
+
+.fchip[data-ideal="true"]::before {
+  content: "🎯 ";
+}
+
 .fchip:disabled {
   color: var(--muted-soft);
   cursor: not-allowed;

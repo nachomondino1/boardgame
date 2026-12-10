@@ -10,7 +10,10 @@
 //   filters (opcional): [{ id, titulo, icono, multiple, opciones: [{ id, label, hint? }],
 //               (opcional `grupo` en cada opción: las opciones, ya ordenadas, se muestran bajo el título de su grupo)
 //               numero?: true         (las opciones de una sola elección son números),
-//               unidad?: (n) => str   (cómo se resume la elección, ej. "4 jugadores"),
+//               unidad?: (n) => str   (cómo se resume la elección de una sola opción, ej. "4 jugadores"),
+//               ideal?: "clave"   (filtro de varias donde cada ficha rota neutral → incluir → ideal (verde) → neutral;
+//                                  las ideales quedan además en state[clave], un Set de ids que también están en state[id])
+//               resumen?: ([ids], [ideales]) => str   (lo mismo para varias opciones, ej. "2 y 3 jugadores"; si no, "Título · cantidad"),
 //               defecto?: [ids],      (selección por defecto de un filtro de varias; si no, vacía)
 //               excluir?: "clave"   (filtro de varias con exclusión: cada ficha rota neutral → incluir → excluir → neutral;
 //                                    las excluidas quedan en state[clave], un Set de ids)
@@ -25,6 +28,10 @@ function mountFilterPills(container, { filters = [], toggles = [], state, clearB
     if (f.multiple) return [...state[f.id]].map(String);
     return state[f.id] == null ? [] : [String(state[f.id])];
   }
+
+  const tieneSeleccion = (f) => (f.multiple ? state[f.id].size > 0 : state[f.id] != null);
+
+  const ideales = (f) => (f.ideal ? [...state[f.ideal]].map(String) : []);
 
   const excluidas = (f) => (f.excluir ? [...state[f.excluir]].map(String) : []);
 
@@ -48,6 +55,7 @@ function mountFilterPills(container, { filters = [], toggles = [], state, clearB
       const base = f.unidad ? f.unidad(Number(sel[0])) : op.label;
       return `${f.icono} ${base}${f.extra && state[f.extra.key] ? ` · ${f.extra.sufijo}` : ""}`;
     }
+    if (f.resumen && sel.length) return `${f.icono} ${f.resumen(sel.sort((a, b) => a - b), ideales(f))}${f.extra && state[f.extra.key] ? ` · ${f.extra.sufijo}` : ""}`;
     if (sel.length === 1) return `${f.icono} ${f.opciones.find((o) => String(o.id) === sel[0]).label}`;
     return `${f.icono} ${f.titulo} · ${sel.length}`;
   }
@@ -84,13 +92,15 @@ function mountFilterPills(container, { filters = [], toggles = [], state, clearB
       wrap.querySelector(".pill").classList.toggle("on", difiereDelDefecto(f));
       wrap.querySelector(".pill__label").textContent = etiqueta(f);
       const no = excluidas(f);
+      const ideal = ideales(f);
       wrap.querySelectorAll(".fchip[data-opcion]").forEach((c) => {
+        if (f.ideal) c.dataset.ideal = String(ideal.includes(c.dataset.opcion));
         c.setAttribute("aria-pressed", String(sel.includes(c.dataset.opcion)));
         if (f.excluir) c.dataset.excluida = String(no.includes(c.dataset.opcion));
       });
       if (f.extra) {
         const extra = wrap.querySelector("[data-extra]");
-        extra.disabled = state[f.id] == null;
+        extra.disabled = !tieneSeleccion(f);
         extra.setAttribute("aria-pressed", String(!!state[f.extra.key]));
       }
     });
@@ -130,7 +140,7 @@ function mountFilterPills(container, { filters = [], toggles = [], state, clearB
   function elegirOpcion(chip) {
     if (chip.dataset.extra) {
       const f = filters.find((x) => x.extra && x.extra.key === chip.dataset.extra);
-      if (state[f.id] == null) return;
+      if (!tieneSeleccion(f)) return;
       state[f.extra.key] = !state[f.extra.key];
     } else {
       const f = filters.find((x) => x.id === chip.dataset.filtro);
@@ -140,9 +150,15 @@ function mountFilterPills(container, { filters = [], toggles = [], state, clearB
         if (state[f.excluir].has(opcion)) state[f.excluir].delete(opcion);
         else if (state[f.id].has(opcion)) { state[f.id].delete(opcion); state[f.excluir].add(opcion); }
         else state[f.id].add(opcion);
+      } else if (f.multiple && f.ideal) {
+        // neutral → incluir → ideal → neutral
+        if (state[f.ideal].has(opcion)) { state[f.ideal].delete(opcion); state[f.id].delete(opcion); }
+        else if (state[f.id].has(opcion)) state[f.ideal].add(opcion);
+        else state[f.id].add(opcion);
       } else if (f.multiple) {
         if (state[f.id].has(opcion)) state[f.id].delete(opcion);
         else state[f.id].add(opcion);
+        if (f.extra && !state[f.id].size) state[f.extra.key] = false;
       } else {
         const valor = f.numero ? Number(opcion) : opcion;
         state[f.id] = state[f.id] === valor ? null : valor;
@@ -160,6 +176,7 @@ function mountFilterPills(container, { filters = [], toggles = [], state, clearB
       else state[f.id] = null;
       if (f.extra) state[f.extra.key] = false;
       if (f.excluir) state[f.excluir] = new Set();
+      if (f.ideal) state[f.ideal] = new Set();
     });
     toggles.forEach((t) => { state[t.key] = false; });
     sync();

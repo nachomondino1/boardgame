@@ -489,7 +489,8 @@ const VARIANTES_ABIERTAS = new Map();
 
 function cardTemplate(g, opts) {
   opts = opts || {};
-  const esBest = opts.jugadores != null && matchesJugBest(g, opts.jugadores);
+  const jugElegidos = opts.jugadores == null ? [] : [].concat(opts.jugadores);
+  const esBest = jugElegidos.length > 0 && jugElegidos.every((n) => matchesJugBest(g, n));
   const jugRange = g.jug_min != null && g.jug_max != null
     ? (g.jug_min === g.jug_max ? `${g.jug_min}` : `${g.jug_min}–${g.jug_max}`)
     : "?";
