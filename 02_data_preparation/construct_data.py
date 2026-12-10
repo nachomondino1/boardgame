@@ -47,6 +47,28 @@ GRUPO_FAMILIAS = ("Game", "Series")
 GRUPO_PREFIJO_COMUN_MIN = 0.6
 GRUPO_MECANICAS_MIN = 0.3  # parecido (Jaccard) de mecánicas con el juego principal del grupo
 GRUPO_COMPLEJIDAD_MAX = 1.0  # diferencia máxima de complejidad con el juego principal
+# Un nombre que se dice edición/versión del original ("Winter Edition", "Pocket") queda en el grupo aunque BGG lo etiquete
+# con pocas mecánicas y el parecido dé bajo (las mecánicas de BGG son poco confiables: a algunos juegos les cargan pocas); el
+# chequeo de nombre y la regla de 2 jugadores (Duel/Duet) siguen valiendo.
+GRUPO_NOMBRE_EDICION = re.compile(r"\b(edition|revised|reprint|anniversary|pocket|travel|mini|deluxe)\b", re.I)
+# Variantes que no se parecen en mecánicas pero se consideran la misma caja del grupo.
+GRUPO_JUEGOS_FORZADOS = {
+    "Ticket to Ride: The Card Game",
+}
+# Falsos positivos de GRUPO_NOMBRE_EDICION (otro juego de la misma serie), por nombre exacto.
+GRUPO_JUEGOS_EXCLUIDOS = {
+    "Tiny Epic Galaxies",  # otro juego de la serie Tiny Epic
+    "Space Hulk: Death Angel – The Card Game",  # juego de cartas distinto del Space Hulk de mesa
+    "Fleet: The Dice Game (Second Edition)",  # otro juego que Fleet
+    "Monopoly Deal Pocket",  # juego de cartas, no el Monopoly de tablero
+    "Bios: Genesis", "Bios: Megafauna (Second Edition)", "Bios: Origins (Second Edition)",  # trilogía de tres juegos distintos
+    "RIP", "Mini Crimes: Family Matters", "Mini Crimes: Homicide in Cold Blood", "Mini Crimes: Like Cat and Mouse",
+    "Mini Crimes: The Drowned King", "Mini Crimes: The End of the Games", "Mini Crimes: The Strange Cup",  # casos de una serie
+    "The African Campaign: Designer Signature Edition",
+    "Decision at Kasserine: Rommel's Last Chance – Designer Signature Edition",  # dos juegos distintos de GMT
+    "Detective Stories: History Edition – Kaifeng 982",  # caso suelto de una serie
+    "Phantom Leader: Deluxe Edition",  # quedó en el grupo genérico "Leader"
+}
 
 PUBLISHER_IGNORADOS = ("(",)  # BGG lista "(Unknown)", "(Self-Published)", etc.
 
@@ -307,12 +329,17 @@ def compute_grupos(rows):
         patrones = [re.compile(r"\b" + re.escape(x.lower()) + r"\b") for x in {nombre, base} if len(x) >= 3]
         for j in juegos:
             nombra = any(p.search((j.get("name") or "").lower()) for p in patrones)
-            if j is not principal and (not nombra or not parecido(principal, j)):
+            if j is not principal and (not nombra or not (parecido(principal, j) or GRUPO_NOMBRE_EDICION.search(j.get("name") or "") or j.get("name") in GRUPO_JUEGOS_FORZADOS)):
                 del grupos[j["bgg_id"]]
         if sum(g == nombre for g in grupos.values()) < 2:  # quedó uno solo
             for j in juegos:
                 grupos.pop(j["bgg_id"], None)
-    return grupos
+
+    for row in rows:
+        if row["bgg_id"] in grupos and row.get("name") in GRUPO_JUEGOS_EXCLUIDOS:
+            del grupos[row["bgg_id"]]
+    cuenta = collections.Counter(grupos.values())
+    return {k: g for k, g in grupos.items() if cuenta[g] >= 2}
 
 
 def build_game(row, grupo):

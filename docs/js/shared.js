@@ -407,12 +407,10 @@ function hydrate(list) {
 // como representante de la tarjeta; el resto de sus variantes se cuelgan
 // adentro en vez de ocupar su propia fila en la grilla. `g.grupo` ya viene
 // calculado en data.json (ver construct_data.py / data/grupos.json).
-// Una variante sale como card propia ("vida propia") si tiene tantas reviews como un juego importante y no es una
-// simple reimpresión (Second Edition, Revised, (2019)...), que queda adentro del grupo.
-const REVIEWS_VIDA_PROPIA = 10000;
-const ES_REIMPRESION = /\b(edition|revised|reprint|anniversary)\b|\(\d{4}\)\s*$/i;
-
-// El original de cada grupo: el que se llama igual que el grupo o, si no hay, el más antiguo.
+// Todas las variantes de un grupo van adentro de la card del original (ya no hay cards sueltas por tener muchas reviews):
+// al desplegarlas se ve el ranking y el puntaje de cada una para elegir la mejor de un vistazo.
+// La cara de cada grupo (la card que se ve): el juego de mejor ranking en BGG; sin ranking, el que se llama igual que el
+// grupo o, si no hay, el más antiguo. Así Brass: Birmingham (#1) no queda escondido adentro de la card de Brass.
 // Se calcula con todo el catálogo (`todos`), no con la lista filtrada.
 let originalesCache = { fuente: null, mapa: null };
 function originalesDeGrupos(todos) {
@@ -421,7 +419,9 @@ function originalesDeGrupos(todos) {
   todos.forEach((g) => {
     if (!g.grupo) return;
     const actual = mapa.get(g.grupo);
+    const rk = (x) => (x.ranking_bgg == null ? Infinity : x.ranking_bgg);
     const mejor = (x, y) => {
+      if (rk(x) !== rk(y)) return rk(x) < rk(y);
       if ((x.nombre === g.grupo) !== (y.nombre === g.grupo)) return x.nombre === g.grupo;
       return (x.anio == null ? 9999 : x.anio) <= (y.anio == null ? 9999 : y.anio);
     };
@@ -431,16 +431,8 @@ function originalesDeGrupos(todos) {
   return mapa;
 }
 
-// Reimpresión: lo dice el nombre, o se llama igual que el original y es igual de complejo (Love Letter 2012 y 2019).
-const esReimpresion = (g, original) =>
-  ES_REIMPRESION.test(g.nombre)
-  || (g.nombre === original.nombre && g.complejidad != null && original.complejidad != null && Math.abs(g.complejidad - original.complejidad) < 0.4);
-
-const tieneVidaPropia = (g, original) =>
-  g !== original && (g.reviews_bgg || 0) >= REVIEWS_VIDA_PROPIA && !esReimpresion(g, original);
-
 // Colapsa una lista ya filtrada/ordenada: la cara de cada grupo es su original (si pasa los filtros; si no, el
-// primero que quede); las variantes con vida propia van como card aparte y el resto se cuelga de la cara.
+// primero que quede); el resto de la lista (lo que pasó los filtros) se cuelga de la cara.
 function collapseGrupos(list, todos) {
   const originales = originalesDeGrupos(todos || list);
   const caras = new Map(); // nombre del grupo -> juego que es la cara
@@ -451,9 +443,8 @@ function collapseGrupos(list, todos) {
   });
   list.forEach((g) => {
     if (!g.grupo || caras.has(g.grupo)) return;
-    // El original no está en la lista: la cara es el primero (por orden) que no tenga vida propia.
-    const candidato = list.find((x) => x.grupo === g.grupo && !tieneVidaPropia(x, originales.get(g.grupo)));
-    if (candidato) caras.set(g.grupo, candidato);
+    // El original no está en la lista: la cara es el primero (por orden).
+    caras.set(g.grupo, g);
   });
   const entries = new Map();
   const result = [];
@@ -464,12 +455,10 @@ function collapseGrupos(list, todos) {
       const entry = { game: g, variantes: [], grupoNombre: g.grupo };
       entries.set(g.grupo, entry);
       result.push(entry);
-    } else if (tieneVidaPropia(g, originales.get(g.grupo))) {
-      result.push({ game: g, variantes: [], grupoNombre: null });
     }
   });
   list.forEach((g) => {
-    if (!g.grupo || g === caras.get(g.grupo) || tieneVidaPropia(g, originales.get(g.grupo))) return;
+    if (!g.grupo || g === caras.get(g.grupo)) return;
     const entry = entries.get(g.grupo);
     if (entry) entry.variantes.push(g);
   });
@@ -492,15 +481,17 @@ function cardTemplate(g, opts) {
     ? `<span class="complexity-pill" style="background:${complexityColor(g.complejidad)}">${g.complejidad.toFixed(1)}</span>`
     : `<span class="tag">complejidad ?</span>`;
 
-  // Variantes de la más vieja a la más nueva (las sin año, al final): arriba queda el original.
-  const variantes = [...(opts.variantes || [])].sort((a, b) => (a.anio == null) - (b.anio == null) || a.anio - b.anio);
+  // Variantes por ranking de BGG (la mejor arriba; las sin ranking al final, de la más vieja a la más nueva).
+  const variantes = [...(opts.variantes || [])].sort((a, b) => (a.ranking_bgg == null) - (b.ranking_bgg == null) || a.ranking_bgg - b.ranking_bgg || (a.anio == null) - (b.anio == null) || a.anio - b.anio);
   const variantesHtml = variantes.length
     ? `<details class="variantes">
         <summary>${variantes.length} variante${variantes.length === 1 ? "" : "s"} más de ${escapeHtml(opts.grupoNombre)}</summary>
         <ul>${variantes
           .map((v) => {
             VARIANTES_ABIERTAS.set(String(v.bgg_id), { game: v, opts: { ...opts, variantes: null, showComparar: false } });
-            return `<li><button type="button" class="variante-btn" data-variante="${escapeHtml(String(v.bgg_id))}" title="Ver la card">${escapeHtml(v.nombre)}${v.anio ? ` (${v.anio})` : ""}</button>${v.nombre === opts.grupoNombre ? ` <span class="variante-original">original</span>` : ""}</li>`;
+            const rank = v.ranking_bgg != null ? `<span class="variante-rank" title="Ranking BGG">#${Number(v.ranking_bgg).toLocaleString("es-AR")}</span>` : `<span class="variante-rank variante-rank-sin" title="Sin ranking en BGG">s/r</span>`;
+            const nota = v.puntaje_bgg != null ? ` <span class="variante-nota" title="Puntaje BGG">⭐ ${v.puntaje_bgg.toFixed(2)}</span>` : "";
+            return `<li>${rank}<button type="button" class="variante-btn" data-variante="${escapeHtml(String(v.bgg_id))}" title="Ver la card">${escapeHtml(v.nombre)}${v.anio ? ` (${v.anio})` : ""}</button>${nota}${v.nombre === opts.grupoNombre ? ` <span class="variante-original">original</span>` : ""}</li>`;
           })
           .join("")}</ul>
       </details>`

@@ -21,6 +21,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  align-content: start; /* en el layout de grilla, la card vecina de una con variantes desplegadas no reparte la altura sobrante entre sus filas */
   overflow: hidden;
   padding: 18px 20px;
   background: var(--card-bg);
@@ -425,7 +426,35 @@ details p {
 
 details.variantes ul {
   margin: 6px 0 0;
-  padding-left: 18px;
+  padding-left: 0;
+  list-style: none;
+}
+
+details.variantes li {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  padding: 2px 0;
+}
+
+.variante-rank {
+  min-width: 3.4em;
+  color: var(--muted);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.variante-rank-sin {
+  font-weight: 400;
+  opacity: 0.6;
+}
+
+.variante-nota {
+  color: var(--muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
 }
 
 .variante-btn {
