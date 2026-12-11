@@ -11,7 +11,7 @@ colección de BGG, y salta los que ya están en el archivo; `--refresh` los vuel
 perder lo hecho (agrega al archivo cada lote).
 
 Uso:
-    python3 01_data_understanding/collect_initial_data/bgg/collect_bgg_cajas.py [--top 5000] [--refresh] [--limit N]
+    python3 01_data_understanding/collect_initial_data/bgg/collect_bgg_cajas.py [--top 5000 | --todos] [--refresh] [--limit N]
 
 Salida: data/01_data_understanding/bgg_cajas.jsonl, una fila por juego:
     {"bgg_id", "fecha_actualizacion", "versiones": [{"width", "length", "depth", "weight"}, ...]}
@@ -38,6 +38,7 @@ def cargar():
 
 
 def ids_a_traer(top):
+    """Los `top` mejor rankeados + tu colección; con top=None, todos los juegos de bgg_data.jsonl (también sin ranking)."""
     por_ranking = []
     with c.BGG_DATA_PATH.open(encoding="utf-8") as f:
         for linea in f:
@@ -45,7 +46,7 @@ def ids_a_traer(top):
             try:
                 por_ranking.append((int(r.get("Board Game Rank")), r["bgg_id"]))
             except (TypeError, ValueError):
-                continue
+                por_ranking.append((10**9, r["bgg_id"]))  # sin ranking: al final
     ids = [i for _, i in sorted(por_ranking)[:top]]
     ids += [r["bgg_id"] for r in c.load_collection()]
     return list(dict.fromkeys(ids))
@@ -70,12 +71,13 @@ def versiones_de(item):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--top", type=int, default=5000)
+    ap.add_argument("--todos", action="store_true", help="todo el catálogo, no solo el top (unas 3 horas la primera vez)")
     ap.add_argument("--refresh", action="store_true", help="volver a pedir también los que ya están")
     ap.add_argument("--limit", type=int, help="máximo de juegos a pedir en esta corrida")
     args = ap.parse_args()
 
     hechos = cargar()
-    pendientes = [i for i in ids_a_traer(args.top) if args.refresh or i not in hechos]
+    pendientes = [i for i in ids_a_traer(None if args.todos else args.top) if args.refresh or i not in hechos]
     if args.limit:
         pendientes = pendientes[: args.limit]
     print(f"{len(pendientes)} juegos para pedir ({len(hechos)} ya estaban)")

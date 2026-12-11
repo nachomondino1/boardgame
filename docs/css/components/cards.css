@@ -303,6 +303,10 @@ img.card-thumb.is-ready {
 .stat-popover:popover-open { display: flex; }
 .stat-popover a { padding: 6px 10px; border-radius: 6px; color: var(--text); text-decoration: none; white-space: nowrap; font-size: 0.85rem; }
 .stat-popover a:hover { background: var(--border-soft); }
+.stat-popover--caja { flex-direction: column; gap: 4px; padding: 10px 12px; font-size: 0.85rem; }
+.caja-titulo { font-weight: 700; }
+.caja-dato b { display: inline-block; min-width: 4.2em; color: var(--muted); font-weight: 600; }
+.caja-nota { margin-top: 4px; font-size: 0.72rem; color: var(--muted); }
 
 .complexity-pill {
   padding: 1px 8px;

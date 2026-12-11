@@ -263,6 +263,13 @@ const COMPARE_ROWS = [
     },
   },
   { label: "Duración", desc: "Minutos de una partida. En color, el más corto.", emoji: "⏱", get: (g) => g.duracion, format: (v) => `${v} min`, better: "lower" },
+  { label: "Caja", desc: "Tamaño de la caja: medidas y litros (mediana de las ediciones cargadas en BGG).", emoji: "📦",
+    get: (g) => {
+      if (!g.caja_cm) return null;
+      const tam = BUCKETS_TAMANO.find((b) => b.id === String(g.tamano));
+      return `${tam ? tam.label + " · " : ""}${medidasCaja(g)} · ${numEs(g.volumen_l)} L`;
+    } },
+  { label: "Peso de la caja", desc: "Cuánto pesa la caja, en kilos. En color, la más liviana.", emoji: "⚖️", get: (g) => g.peso_kg, format: (v) => `${numEs(v)} kg`, better: "lower" },
   { label: "Complejidad", desc: "Peso del juego en BGG, de 1 (liviano) a 5 (pesado). En color, el más simple.", emoji: "⚙️", get: (g) => g.complejidad, format: (v) => v.toFixed(1), better: "lower" },
   { label: "Puntaje BGG", desc: "Promedio de las notas de la comunidad de BGG, sobre 10. En color, el más alto.", emoji: "⭐", get: (g) => g.puntaje_bgg, format: (v) => v.toFixed(2), better: "higher" },
   { label: "Reviews BGG", desc: "Cuánta gente lo puntuó: con más reviews, el puntaje es más confiable.", emoji: "💬", get: (g) => g.reviews_bgg, format: (v) => v.toLocaleString("es-AR") },

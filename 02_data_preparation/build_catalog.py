@@ -32,7 +32,7 @@ INDEX_FIELDS = (
     "bgg_id", "nombre", "jug_min", "jug_max", "jug_best_min", "jug_best_max",
     "duracion", "complejidad", "puntaje_bgg", "reviews_bgg", "ranking_bgg",
     "grupo", "anio", "modo", "precio_ref_usd", "precio_ars", "precio_ars_visto",
-    "tamano", "caja_cm", "peso_kg",
+    "tamano", "caja_cm", "volumen_l", "peso_kg",
 )
 
 
@@ -98,7 +98,7 @@ assert set(_GRUPO_DE) == {corto for _, corto in MECANICAS_CLAVE}, "toda mecánic
 
 # Precisión del índice: la que se ve en el sitio (puntaje y complejidad con 2 decimales, precio entero). Las fichas
 # (games/NNN.json) conservan los valores completos.
-REDONDEO_INDICE = {"puntaje_bgg": 2, "complejidad": 2, "precio_ref_usd": 0, "precio_ars": 0}
+REDONDEO_INDICE = {"puntaje_bgg": 2, "complejidad": 2, "precio_ref_usd": 0, "precio_ars": 0, "volumen_l": 1}
 
 
 def valor_indice(campo, valor):

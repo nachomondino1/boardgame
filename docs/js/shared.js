@@ -611,13 +611,21 @@ function cardTemplate(g, opts) {
   `;
 }
 
-// En la card solo el tamaño ("Grande"); las medidas y el peso van en el tooltip.
+const numEs = (n) => String(n).replace(".", ",");
+const medidasCaja = (g) => (g.caja_cm ? g.caja_cm.map(numEs).join("×") + " cm" : null);
+
+// En la card solo el tamaño ("Grande"). Tocarlo (o pasar el mouse) muestra medidas, litros y peso: un popover como el
+// de "Comprar", para que también se vea en el celular, donde no hay tooltip.
 function cajaHtml(g) {
   const tam = g.tamano ? BUCKETS_TAMANO.find((b) => b.id === String(g.tamano)) : null;
   if (!tam) return "";
-  const num = (n) => String(n).replace(".", ",");
-  const detalle = [g.caja_cm ? g.caja_cm.map(num).join("×") + " cm" : null, g.peso_kg != null ? num(g.peso_kg) + " kg" : null].filter(Boolean).join(" · ");
-  return `<span class="stat" title="${escapeHtml(`Caja ${tam.label.toLowerCase()}: ${detalle} (mediana de las ediciones cargadas en BGG)`)}">📦 ${escapeHtml(tam.label)}</span>`;
+  const filas = [
+    ["Medidas", medidasCaja(g)],
+    ["Volumen", g.volumen_l != null ? numEs(g.volumen_l) + " L" : null],
+    ["Peso", g.peso_kg != null ? numEs(g.peso_kg) + " kg" : null],
+  ].filter(([, v]) => v).map(([k, v]) => `<span class="caja-dato"><b>${k}</b> ${escapeHtml(v)}</span>`).join("");
+  return `<button type="button" class="stat stat-menu-btn" popovertarget="caja-${g.bgg_id}" title="${escapeHtml(`Caja ${tam.label.toLowerCase()}. Tocá para ver medidas y peso`)}">📦 ${escapeHtml(tam.label)} ▾</button>`
+    + `<div popover id="caja-${g.bgg_id}" class="stat-popover stat-popover--caja"><span class="caja-titulo">Caja ${escapeHtml(tam.label.toLowerCase())}</span>${filas}<span class="caja-nota">Mediana de las ediciones cargadas en BGG</span></div>`;
 }
 
 // Fecha de la última actualización de los datos de BGG, en el pie de cada página (data/meta.json,
