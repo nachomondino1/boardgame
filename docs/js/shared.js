@@ -598,9 +598,9 @@ function cardTemplate(g, opts) {
             <div class="stat-row">
               <span class="stat" title="Cantidad de jugadores que indica la caja">👥 ${jugRange}</span>
               ${jugBestLabel ? `<span class="stat${esBest ? " stat-best" : ""}" title="Cantidad ideal de jugadores, según la comunidad de BGG">🎯 Ideal ${jugBestLabel}</span>` : ""}
-              <span class="stat">⏱ ${g.duracion != null ? g.duracion + " min" : "?"}</span>
-              ${cajaHtml(g)}
+              ${duracionHtml(g)}
               <span class="stat">⚙️ ${complejidadHtml}</span>
+              ${cajaHtml(g)}
             </div>
             ${compraHtml}
           </div>
@@ -612,6 +612,18 @@ function cardTemplate(g, opts) {
 }
 
 const numEs = (n) => String(n).replace(".", ",");
+// Rango real de BGG ("30 a 45 min"); la duración que se muestra es el promedio redondeado a 5.
+const rangoDuracion = (g) => (g.duracion_min != null && g.duracion_max != null
+  ? (g.duracion_min === g.duracion_max ? `Dura ${g.duracion_min} min` : `Entre ${g.duracion_min} y ${g.duracion_max} min según BGG`)
+  : null);
+// Con rango de BGG, la pill es un botón: tocarla (o pasar el mouse) muestra el rango, también en el celular.
+function duracionHtml(g) {
+  const txt = `⏱ ${g.duracion != null ? g.duracion + " min" : "?"}`;
+  const rango = g.duracion_min !== g.duracion_max ? rangoDuracion(g) : null; // si es un solo valor, no hay nada que mostrar
+  if (!rango) return `<span class="stat">${txt}</span>`;
+  return `<button type="button" class="stat stat-menu-btn" popovertarget="dur-${g.bgg_id}" title="${escapeHtml(rango)}">${txt}</button>`
+    + `<div popover id="dur-${g.bgg_id}" class="stat-popover stat-popover--caja"><span class="caja-titulo">Duración</span><span class="caja-dato">${escapeHtml(rango)}</span><span class="caja-nota">Mostramos el promedio, redondeado a 5</span></div>`;
+}
 const medidasCaja = (g) => (g.caja_cm ? g.caja_cm.map(numEs).join("×") + " cm" : null);
 
 // En la card solo el tamaño ("Grande"). Tocarlo (o pasar el mouse) muestra medidas, litros y peso: un popover como el

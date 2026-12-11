@@ -184,7 +184,7 @@ const FILTROS = [
     nota: "Tocá un atajo o escribí tu mínimo (ej: 7,4). Los juegos sin puntaje quedan afuera.",
     opciones: [] },
   { id: "tamanos", titulo: "Tamaño", icono: "📦", multiple: true, opciones: BUCKETS_TAMANO,
-    nota: "Tamaño de la caja, para saber si se lleva. Salen de las medidas de BGG; los juegos sin medidas quedan afuera." },
+    nota: "Mini: menos de 0,5 L · Chico: 0,5 a 2,2 L · Mediano: 2,2 a 4 L · Grande: 4 a 8 L · Muy grande: más de 8 L. Los juegos sin medidas en BGG quedan afuera." },
   { id: "duraciones", titulo: "Duración", icono: "⏱", multiple: true, opciones: BUCKETS_DURACION },
   { id: "complejidades", titulo: "Complejidad", icono: "⚙️", multiple: true,
     opciones: BUCKETS_COMPLEJIDAD.map((b) => ({ ...b, hint: `Peso en BGG: ${b.hint}` })) },
@@ -262,7 +262,7 @@ const COMPARE_ROWS = [
       return range[0] === range[1] ? `${range[0]}` : `${range[0]}–${range[1]}`;
     },
   },
-  { label: "Duración", desc: "Minutos de una partida. En color, el más corto.", emoji: "⏱", get: (g) => g.duracion, format: (v) => `${v} min`, better: "lower" },
+  { label: "Duración", desc: "Minutos de una partida. En color, el más corto.", emoji: "⏱", get: (g) => g.duracion, format: (v, g) => `${v} min${g.duracion_min != null && g.duracion_max != null && g.duracion_min !== g.duracion_max ? ` (${g.duracion_min}–${g.duracion_max})` : ""}`, better: "lower" },
   { label: "Caja", desc: "Tamaño de la caja: medidas y litros (mediana de las ediciones cargadas en BGG).", emoji: "📦",
     get: (g) => {
       if (!g.caja_cm) return null;
@@ -346,7 +346,9 @@ function renderCompare() {
   }
 
   // Una fila sin dato en ninguno de los juegos no aporta nada: no se muestra.
-  const filasConDato = COMPARE_ROWS.filter((row) => games.some((g) => {
+  // Excepto Caja y Peso de la caja: van siempre (con "?" si falta), porque son clave para decidir si se lleva.
+  const SIEMPRE = new Set(["Caja", "Peso de la caja"]);
+  const filasConDato = COMPARE_ROWS.filter((row) => SIEMPRE.has(row.label) || games.some((g) => {
     const v = row.get(g);
     return v != null && v !== "";
   }));

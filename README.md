@@ -103,7 +103,7 @@ Ninguna de estas viene directo de una fuente: `02_data_preparation/construct_dat
 - `estado`/`mi_puntaje` — de tu colección en BGG: Own > Prev. owned > Want to buy, y Watchlist para el resto; el puntaje es tu `rating`.
 - `grupo` — juegos que son el mismo sistema con otra caja, derivado de las familias de BGG (`Game:`/`Series:`) con un filtro por nombre (ver `DATA_PLAYBOOK.md`).
 - `publisher_principal`, `dependencia_idioma` (1 sin texto a 5 injugable en otro idioma), `edad_comunidad`, `precio_ref_usd` (mediana de publicaciones recientes del marketplace de BGG, solo se muestra en ¿Cuál comprar?).
-- `duracion` — promedio de `duracion_min`/`duracion_max` (ambos de BGG); si falta uno de los dos, el que haya.
+- `duracion` — promedio de `duracion_min`/`duracion_max` (ambos de BGG) redondeado a múltiplos de 5; si falta uno de los dos, el que haya. El rango real viaja aparte y se ve en el tooltip.
 - `modo` (`Competitivo`/`Cooperativo`/`Equipos`/`Cooperativo y competitivo`) — derivado 100% de las mecánicas/categorías de BGG (`Cooperative Game`, `Team-Based Game`, `Semi-Cooperative Game`, `infer_modo` en `bgg_common.py`); sin mecánicas/categorías, queda en `null` en vez de asumir "Competitivo" a ciegas. No vive en ninguna fuente curada a mano.
 
 

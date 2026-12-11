@@ -484,12 +484,14 @@ def compute_precio_calidad(games):
 
 def compute_duracion(game):
     """Un solo número de duración (minutos) a partir de duracion_min/
-    duracion_max de BGG: el promedio de ambos cuando los dos están, el que
+    duracion_max de BGG: el promedio de ambos redondeado a múltiplos de 5
+    (38 -> 40, 52 -> 50, para no mostrar minutos que parecen exactos), el que
     haya si falta uno, o lo que ya hubiera en `duracion` como último
-    recurso (no debería pasar: BGG siempre los trae juntos o ninguno)."""
+    recurso (no debería pasar: BGG siempre los trae juntos o ninguno).
+    El rango real queda en duracion_min/duracion_max (tooltip del sitio)."""
     mn, mx = game.get("duracion_min"), game.get("duracion_max")
     if mn is not None and mx is not None:
-        return round((mn + mx) / 2)
+        return max(5, 5 * round((mn + mx) / 2 / 5))
     if mx is not None:
         return mx
     if mn is not None:

@@ -2,7 +2,7 @@ Mejores juegos por ranking de BGG que son ideales para 1 jugadores.
 Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Una línea por juego: ranking BGG, nombre (año), puntaje BGG, complejidad de 1 a 5, jugadores posibles (ideal), duración, tipo y mecánicas, y precio en Argentina (en pesos si hay precio real de una tienda; si no, el precio de referencia del marketplace de BGG en USD, que es solo una guía).
 
 #39 Mage Knight Board Game (2011): BGG 8.1 · complejidad 4.4 · 1-3 jug. (ideal 1-2) · 150 min · Cooperativo · Deck Building, Drafting, Hand Management · ref. US$90
-#52 Marvel Champions: The Card Game (2019): BGG 8.1 · complejidad 3.0 · 1-3 jug. (ideal 1-2) · 68 min · Cooperativo · Hand Management, Campaign, Player Powers · ref. US$52
+#52 Marvel Champions: The Card Game (2019): BGG 8.1 · complejidad 3.0 · 1-3 jug. (ideal 1-2) · 70 min · Cooperativo · Hand Management, Campaign, Player Powers · ref. US$52
 #75 Voidfall (2023): BGG 8.5 · complejidad 4.6 · 1-4 jug. (ideal 1) · 165 min · Cooperativo · Hand Management, Player Powers · ref. US$96
 #79 Sleeping Gods (2021): BGG 8.1 · complejidad 3.3 · 1-3 jug. (ideal 1-2) · 90 min · Cooperativo · Push Your Luck, Hand Management, Storytelling · ref. US$84
 #93 Final Girl Core Box (2021): BGG 8.2 · complejidad 2.8 · 1 jug. (ideal 1) · 40 min · Competitivo · Pick-up & Deliver, Push Your Luck, Hand Management · ref. US$20
@@ -10,8 +10,8 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #143 Tainted Grail: The Fall of Avalon (2019): BGG 8.0 · complejidad 3.4 · 1-3 jug. (ideal 1-2) · 90 min · Cooperativo · Deck Building, Hand Management, Dice Rolling · ref. US$100
 #163 ISS Vanguard (2022): BGG 8.3 · complejidad 3.7 · 1-4 jug. (ideal 1-2) · 105 min · Cooperativo · Drafting, Dice Rolling, Storytelling · $415.650 ARS
 #173 Hadrian's Wall (2021): BGG 7.9 · complejidad 3.2 · 1-3 jug. (ideal 1) · 45 min · Competitivo · Hand Management, Paper & Pencil · ref. US$51
-#175 The 7th Continent (2017): BGG 7.7 · complejidad 2.9 · 1-2 jug. (ideal 1-2) · 502 min · Cooperativo · Hand Management, Storytelling, Campaign · ref. US$90
-#226 This War of Mine: The Board Game (2017): BGG 7.8 · complejidad 3.3 · 1-3 jug. (ideal 1) · 82 min · Cooperativo · Worker Placement, Push Your Luck, Dice Rolling · ref. US$67
+#175 The 7th Continent (2017): BGG 7.7 · complejidad 2.9 · 1-2 jug. (ideal 1-2) · 500 min · Cooperativo · Hand Management, Storytelling, Campaign · ref. US$90
+#226 This War of Mine: The Board Game (2017): BGG 7.8 · complejidad 3.3 · 1-3 jug. (ideal 1) · 80 min · Cooperativo · Worker Placement, Push Your Luck, Dice Rolling · ref. US$67
 #272 Under Falling Skies (2020): BGG 7.6 · complejidad 2.4 · 1 jug. (ideal 1) · 30 min · Competitivo · Worker Placement, Dice Rolling, Campaign · ref. US$24
 #322 Cloudspire (2019): BGG 8.2 · complejidad 4.4 · 1-4 jug. (ideal 1-2) · 135 min · Equipos · Tile Placement, Dice Rolling, Action Queue · $324.615 ARS
 #327 Turing Machine (2022): BGG 7.6 · complejidad 2.5 · 1-4 jug. (ideal 1) · 20 min · Competitivo · Deduction, Paper & Pencil · ref. US$33
@@ -21,18 +21,18 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #373 Legacy of Yu (2023): BGG 8.1 · complejidad 2.9 · 1 jug. (ideal 1) · 60 min · Competitivo · Worker Placement, Hand Management, Campaign · ref. US$49
 #389 Nusfjord (2017): BGG 7.6 · complejidad 2.9 · 1-5 jug. (ideal 1-3) · 60 min · Competitivo · Worker Placement, Drafting · ref. US$48
 #422 Nemo's War (Second Edition) (2017): BGG 7.8 · complejidad 3.3 · 1 jug. (ideal 1) · 90 min · Cooperativo · Area Control, Push Your Luck, Dice Rolling · ref. US$55
-#431 For Northwood! A Solo Trick-Taking Game (2021): BGG 7.7 · complejidad 1.8 · 1 jug. (ideal 1) · 22 min · Competitivo · Trick-taking, Hand Management, Campaign · ref. US$14
+#431 For Northwood! A Solo Trick-Taking Game (2021): BGG 7.7 · complejidad 1.8 · 1 jug. (ideal 1) · 20 min · Competitivo · Trick-taking, Hand Management, Campaign · ref. US$14
 #471 Star Trek: Captain's Chair (2025): BGG 8.7 · complejidad 4.1 · 1-2 jug. (ideal 1-2) · 90 min · Competitivo · Deck Building, Area Control, Hand Management · ref. US$56
-#559 Sprawlopolis (2018): BGG 7.3 · complejidad 1.8 · 1-2 jug. (ideal 1) · 18 min · Cooperativo · Tile Placement, Hand Management
+#559 Sprawlopolis (2018): BGG 7.3 · complejidad 1.8 · 1-2 jug. (ideal 1) · 20 min · Cooperativo · Tile Placement, Hand Management
 #561 Kingdom Legacy: Feudal Kingdom (2024): BGG 8.0 · complejidad 2.3 · 1 jug. (ideal 1) · 420 min · Competitivo · Deck Building, Push Your Luck, Hand Management · ref. US$14
 #578 Aeon Trespass: Odyssey (2022): BGG 9.0 · complejidad 4.8 · 1-4 jug. (ideal 1-2) · 90 min · Cooperativo · Dice Rolling, Storytelling, Campaign · ref. US$400
 #586 Dawn of the Zeds (Third Edition) (2016): BGG 8.1 · complejidad 3.8 · 1-2 jug. (ideal 1) · 105 min · Cooperativo · Dice Rolling, Card Driven, Action Points · ref. US$120
 #599 Friday (2011): BGG 7.1 · complejidad 2.2 · 1 jug. (ideal 1) · 25 min · Competitivo · Deck Building, Push Your Luck, Hand Management · ref. US$16
 #634 Unstoppable (2025): BGG 8.3 · complejidad 3.0 · 1-2 jug. (ideal 1) · 60 min · Cooperativo · Deck Building, Hand Management · $125.880 ARS
 #646 Bullet♥︎ (2021): BGG 7.6 · complejidad 2.2 · 1-4 jug. (ideal 1) · 15 min · Cooperativo · Push Your Luck, Pattern Building, Real-Time · ref. US$39
-#659 Warp's Edge (2020): BGG 7.6 · complejidad 2.4 · 1 jug. (ideal 1) · 38 min · Competitivo · Deck Building · ref. US$32
-#735 The 7th Citadel (2024): BGG 8.3 · complejidad 2.9 · 1-2 jug. (ideal 1) · 502 min · Cooperativo · Hand Management, Campaign · ref. US$134
-#772 Fliptown (2023): BGG 7.7 · complejidad 2.3 · 1-4 jug. (ideal 1) · 38 min · Competitivo · Player Powers, Paper & Pencil · ref. US$20
+#659 Warp's Edge (2020): BGG 7.6 · complejidad 2.4 · 1 jug. (ideal 1) · 40 min · Competitivo · Deck Building · ref. US$32
+#735 The 7th Citadel (2024): BGG 8.3 · complejidad 2.9 · 1-2 jug. (ideal 1) · 500 min · Cooperativo · Hand Management, Campaign · ref. US$134
+#772 Fliptown (2023): BGG 7.7 · complejidad 2.3 · 1-4 jug. (ideal 1) · 40 min · Competitivo · Player Powers, Paper & Pencil · ref. US$20
 #776 Bloodborne: The Board Game (2021): BGG 7.7 · complejidad 3.1 · 1-3 jug. (ideal 1-2) · 60 min · Cooperativo · Deck Building, Hand Management, Storytelling · ref. US$85
 #806 Creature Caravan (2024): BGG 7.8 · complejidad 2.5 · 1-4 jug. (ideal 1-3) · 75 min · Competitivo · Set Collection, Hand Management, Dice Rolling · ref. US$40
 #839 D-Day at Omaha Beach (2009): BGG 8.3 · complejidad 3.5 · 1 jug. (ideal 1) · 300 min · Cooperativo · ref. US$92
@@ -45,57 +45,57 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #938 A Gentle Rain (2021): BGG 7.6 · complejidad 1.1 · 1 jug. (ideal 1) · 15 min · Competitivo · Tile Placement, Pattern Building · ref. US$19
 #951 Leaving Earth (2015): BGG 7.7 · complejidad 3.8 · 1-4 jug. (ideal 1) · 120 min · Competitivo · Pick-up & Deliver, Push Your Luck, Campaign · ref. US$200
 #956 Black Sonata (2017): BGG 7.5 · complejidad 2.1 · 1 jug. (ideal 1) · 30 min · Competitivo · Push Your Luck, Deduction, Action Queue · ref. US$26
-#1025 One Deck Dungeon (2016): BGG 6.9 · complejidad 2.1 · 1-2 jug. (ideal 1) · 38 min · Cooperativo · Deck Building, Dice Rolling, Role Playing · ref. US$28
+#1025 One Deck Dungeon (2016): BGG 6.9 · complejidad 2.1 · 1-2 jug. (ideal 1) · 40 min · Cooperativo · Deck Building, Dice Rolling, Role Playing · ref. US$28
 #1027 Coffee Roaster (2015): BGG 7.3 · complejidad 2.2 · 1 jug. (ideal 1) · 20 min · Competitivo · Deck Building, Push Your Luck, Memory · ref. US$24
 #1050 The Lost Expedition (2017): BGG 7.0 · complejidad 1.9 · 1-3 jug. (ideal 1) · 40 min · Cooperativo · Hand Management, Action Queue · $49.990 ARS
 #1063 The Anarchy (2025): BGG 8.4 · complejidad 3.9 · 1-2 jug. (ideal 1) · 75 min · Competitivo · Campaign, Paper & Pencil · ref. US$50
-#1072 Eila and Something Shiny (2021): BGG 7.9 · complejidad 2.0 · 1 jug. (ideal 1) · 38 min · Competitivo · Storytelling, Campaign · $108.970 ARS
+#1072 Eila and Something Shiny (2021): BGG 7.9 · complejidad 2.0 · 1 jug. (ideal 1) · 40 min · Competitivo · Storytelling, Campaign · $108.970 ARS
 #1091 Palm Island (2018): BGG 7.0 · complejidad 1.7 · 1-2 jug. (ideal 1) · 15 min · Cooperativo · Deck Building, Hand Management, Memory · ref. US$7
-#1107 Grove: 9 card solitaire game (2021): BGG 7.5 · complejidad 1.3 · 1 jug. (ideal 1) · 8 min · Competitivo · Tile Placement, Pattern Building · ref. US$10
+#1107 Grove: 9 card solitaire game (2021): BGG 7.5 · complejidad 1.3 · 1 jug. (ideal 1) · 10 min · Competitivo · Tile Placement, Pattern Building · ref. US$10
 #1149 Witchcraft! (2023): BGG 7.6 · complejidad 2.4 · 1 jug. (ideal 1) · 30 min · Competitivo · Deck Building, Drafting, Hand Management · ref. US$24
 #1152 Rolling Realms (2021): BGG 7.1 · complejidad 2.0 · 1-6 jug. (ideal 1-2) · 30 min · Competitivo · Dice Rolling, Simultaneous Actions, Paper & Pencil · ref. US$19
-#1165 Orchard: 9 card solitaire game (2018): BGG 7.2 · complejidad 1.2 · 1 jug. (ideal 1) · 8 min · Competitivo · Tile Placement, Pattern Building · ref. US$13
+#1165 Orchard: 9 card solitaire game (2018): BGG 7.2 · complejidad 1.2 · 1 jug. (ideal 1) · 10 min · Competitivo · Tile Placement, Pattern Building · ref. US$13
 #1213 Resist! (2022): BGG 7.3 · complejidad 2.3 · 1 jug. (ideal 1) · 30 min · Competitivo · Deck Building, Drafting, Push Your Luck · ref. US$22
 #1244 Tend (2025): BGG 7.9 · complejidad 3.1 · 1-5 jug. (ideal 1-3) · 75 min · Competitivo · Simultaneous Actions, Paper & Pencil · ref. US$66
-#1253 Set a Watch (2019): BGG 7.2 · complejidad 2.4 · 1-4 jug. (ideal 1) · 62 min · Cooperativo · Dice Rolling, Player Powers · ref. US$28
+#1253 Set a Watch (2019): BGG 7.2 · complejidad 2.4 · 1-4 jug. (ideal 1) · 60 min · Cooperativo · Dice Rolling, Player Powers · ref. US$28
 #1321 Star Trek: Frontiers (2016): BGG 7.8 · complejidad 4.3 · 1-3 jug. (ideal 1) · 150 min · Cooperativo · Deck Building, Tile Placement, Player Powers · ref. US$37
 #1329 ROVE: Results-Oriented Versatile Explorer (2021): BGG 7.5 · complejidad 1.9 · 1 jug. (ideal 1) · 15 min · Competitivo · Hand Management, Action Points, Pattern Recognition · ref. US$18
 #1330 20 Strong (2023): BGG 7.3 · complejidad 2.4 · 1 jug. (ideal 1) · 35 min · Competitivo · Dice Rolling · ref. US$35
-#1341 The Isofarian Guard (2023): BGG 8.5 · complejidad 3.2 · 1-2 jug. (ideal 1-2) · 68 min · Cooperativo · Deck Building, Hand Management, Storytelling · ref. US$365
-#1359 Mini Rogue (2020): BGG 7.3 · complejidad 2.0 · 1-2 jug. (ideal 1) · 38 min · Cooperativo · Push Your Luck, Dice Rolling · $112.500 ARS
+#1341 The Isofarian Guard (2023): BGG 8.5 · complejidad 3.2 · 1-2 jug. (ideal 1-2) · 70 min · Cooperativo · Deck Building, Hand Management, Storytelling · ref. US$365
+#1359 Mini Rogue (2020): BGG 7.3 · complejidad 2.0 · 1-2 jug. (ideal 1) · 40 min · Cooperativo · Push Your Luck, Dice Rolling · $112.500 ARS
 #1376 Fallout (2017): BGG 6.9 · complejidad 3.0 · 1-3 jug. (ideal 1) · 150 min · Competitivo · Hand Management, Dice Rolling, Storytelling · ref. US$40
 #1404 Food Chain Island (2020): BGG 7.2 · complejidad 1.3 · 1 jug. (ideal 1) · 15 min · Competitivo · Route Building · ref. US$8
 #1413 Dragon Eclipse (2025): BGG 8.3 · complejidad 2.7 · 1-2 jug. (ideal 1) · 90 min · Cooperativo · Hand Management, Campaign, Card Driven · $400.010 ARS
 #1430 Ambush! (1983): BGG 7.5 · complejidad 3.2 · 1 jug. (ideal 1) · 210 min · Competitivo · Dice Rolling, Campaign, Action Points
-#1471 Agropolis (2021): BGG 7.2 · complejidad 1.8 · 1-2 jug. (ideal 1) · 18 min · Cooperativo · Tile Placement · ref. US$10
+#1471 Agropolis (2021): BGG 7.2 · complejidad 1.8 · 1-2 jug. (ideal 1) · 20 min · Cooperativo · Tile Placement · ref. US$10
 #1473 Deep Space D-6 (2015): BGG 7.1 · complejidad 1.7 · 1 jug. (ideal 1) · 30 min · Competitivo · Worker Placement, Dice Rolling · ref. US$26
-#1479 The City of Kings (2018): BGG 7.4 · complejidad 3.2 · 1-4 jug. (ideal 1) · 112 min · Cooperativo · Dice Rolling, Storytelling, Role Playing · ref. US$87
+#1479 The City of Kings (2018): BGG 7.4 · complejidad 3.2 · 1-4 jug. (ideal 1) · 110 min · Cooperativo · Dice Rolling, Storytelling, Role Playing · ref. US$87
 #1486 Legacy of Dragonholt (2017): BGG 7.2 · complejidad 1.3 · 1-3 jug. (ideal 1) · 530 min · Cooperativo · Storytelling, Role Playing, Campaign · ref. US$37
-#1490 Street Masters (2018): BGG 7.9 · complejidad 2.8 · 1-3 jug. (ideal 1-2) · 82 min · Cooperativo · Hand Management, Dice Rolling, Campaign · ref. US$100
-#1497 Pavlov's House (2018): BGG 7.8 · complejidad 2.8 · 1-2 jug. (ideal 1) · 68 min · Cooperativo · Dice Rolling, Action Points · ref. US$55
-#1565 Skara Brae (2025): BGG 7.5 · complejidad 2.7 · 1-4 jug. (ideal 1) · 52 min · Competitivo · Drafting, Player Powers · ref. US$46
-#1568 burncycle (2022): BGG 7.9 · complejidad 4.1 · 1-3 jug. (ideal 1-2) · 112 min · Cooperativo · Dice Rolling, Campaign, Action Queue · ref. US$168
+#1490 Street Masters (2018): BGG 7.9 · complejidad 2.8 · 1-3 jug. (ideal 1-2) · 80 min · Cooperativo · Hand Management, Dice Rolling, Campaign · ref. US$100
+#1497 Pavlov's House (2018): BGG 7.8 · complejidad 2.8 · 1-2 jug. (ideal 1) · 70 min · Cooperativo · Dice Rolling, Action Points · ref. US$55
+#1565 Skara Brae (2025): BGG 7.5 · complejidad 2.7 · 1-4 jug. (ideal 1) · 50 min · Competitivo · Drafting, Player Powers · ref. US$46
+#1568 burncycle (2022): BGG 7.9 · complejidad 4.1 · 1-3 jug. (ideal 1-2) · 110 min · Cooperativo · Dice Rolling, Campaign, Action Queue · ref. US$168
 #1572 Tamashii: Chronicle of Ascend (2023): BGG 8.0 · complejidad 3.0 · 1-3 jug. (ideal 1-2) · 120 min · Cooperativo y competitivo · Deck Building, Dice Rolling, Pattern Building · ref. US$124
 #1575 Machina Arcana (Second/Third Edition) (2019): BGG 7.8 · complejidad 3.7 · 1-4 jug. (ideal 1-2) · 150 min · Cooperativo · Dice Rolling, Storytelling, Action Points · ref. US$75
 #1589 Fateforge: Chronicles of Kaan (2024): BGG 8.2 · complejidad 2.9 · 1-4 jug. (ideal 1-2) · 60 min · Cooperativo · Dice Rolling, Role Playing, Campaign · $204.935 ARS
 #1640 Super-Skill Pinball: 4-Cade (2020): BGG 7.0 · complejidad 2.2 · 1-3 jug. (ideal 1) · 30 min · Competitivo · Dice Rolling, Roll & Move, Paper & Pencil · ref. US$21
-#1647 Hostage Negotiator (2015): BGG 6.8 · complejidad 2.1 · 1 jug. (ideal 1) · 22 min · Competitivo · Drafting, Hand Management, Dice Rolling · ref. US$22
+#1647 Hostage Negotiator (2015): BGG 6.8 · complejidad 2.1 · 1 jug. (ideal 1) · 20 min · Competitivo · Drafting, Hand Management, Dice Rolling · ref. US$22
 #1650 Thunderbolt Apache Leader (2012): BGG 8.0 · complejidad 3.2 · 1 jug. (ideal 1) · 90 min · Competitivo · Hand Management, Area Movement · ref. US$96
 #1665 After the Virus (2017): BGG 7.3 · complejidad 2.3 · 1-2 jug. (ideal 1) · 60 min · Cooperativo · Deck Building, Hand Management · $47.000 ARS
 #1666 The Hunters: German U-Boats at War, 1939-43 (2013): BGG 7.7 · complejidad 2.5 · 1 jug. (ideal 1) · 120 min · Competitivo · Push Your Luck, Dice Rolling, Paper & Pencil · ref. US$46
 #1676 Dungeon Degenerates: Hand of Doom (2017): BGG 8.0 · complejidad 3.6 · 1-4 jug. (ideal 1-2) · 195 min · Cooperativo · Dice Rolling, Role Playing, Campaign · ref. US$80
 #1680 Sylvion (2015): BGG 7.0 · complejidad 2.1 · 1-2 jug. (ideal 1) · 30 min · Cooperativo · Drafting, Hand Management · $53.700 ARS
 #1682 Oranienburger Kanal (2023): BGG 7.9 · complejidad 3.2 · 1-2 jug. (ideal 1-2) · 45 min · Competitivo · Worker Placement
-#1687 Kingdom Rush: Rift in Time (2020): BGG 7.3 · complejidad 3.0 · 1-3 jug. (ideal 1-2) · 68 min · Cooperativo · Tile Placement, Hand Management, Pattern Building · ref. US$128
-#1696 The Castles of Burgundy: The Dice Game (2017): BGG 6.9 · complejidad 1.9 · 1-5 jug. (ideal 1-2) · 22 min · Competitivo · Dice Rolling, Simultaneous Actions, Paper & Pencil
+#1687 Kingdom Rush: Rift in Time (2020): BGG 7.3 · complejidad 3.0 · 1-3 jug. (ideal 1-2) · 70 min · Cooperativo · Tile Placement, Hand Management, Pattern Building · ref. US$128
+#1696 The Castles of Burgundy: The Dice Game (2017): BGG 6.9 · complejidad 1.9 · 1-5 jug. (ideal 1-2) · 20 min · Competitivo · Dice Rolling, Simultaneous Actions, Paper & Pencil
 #1703 Deckers (2025): BGG 8.1 · complejidad 3.8 · 1-3 jug. (ideal 1-2) · 75 min · Cooperativo · Deck Building, Route Building, Drafting · ref. US$35
 #1733 V-Sabotage (2016): BGG 7.6 · complejidad 2.7 · 1-4 jug. (ideal 1) · 105 min · Cooperativo · Dice Rolling, Campaign, Card Driven · ref. US$119
-#1736 Conservas (2024): BGG 7.4 · complejidad 2.2 · 1 jug. (ideal 1) · 32 min · Competitivo · Deck Building · ref. US$30
+#1736 Conservas (2024): BGG 7.4 · complejidad 2.2 · 1 jug. (ideal 1) · 30 min · Competitivo · Deck Building · ref. US$30
 #1765 Gloom of Kilforth: A Fantasy Quest Game (2017): BGG 7.5 · complejidad 3.1 · 1-2 jug. (ideal 1) · 120 min · Cooperativo · Set Collection, Dice Rolling, Role Playing · ref. US$66
 #1800 Shipwrights of the North Sea: Redux (2024): BGG 7.6 · complejidad 2.7 · 1-5 jug. (ideal 1-2) · 70 min · Competitivo · Worker Placement, Hand Management, Simultaneous Actions · ref. US$48
 #1850 Voyages (2021): BGG 7.4 · complejidad 1.8 · 1-8 jug. (ideal 1-3) · 25 min · Competitivo · Dice Rolling, Paper & Pencil
 #1882 Onirim (2010): BGG 6.6 · complejidad 1.7 · 1-2 jug. (ideal 1) · 15 min · Cooperativo · Set Collection, Hand Management · $59.490 ARS
-#1901 Pharaon (2019): BGG 7.4 · complejidad 2.7 · 1-5 jug. (ideal 1-3) · 52 min · Competitivo · Worker Placement, Player Powers · ref. US$32
+#1901 Pharaon (2019): BGG 7.4 · complejidad 2.7 · 1-5 jug. (ideal 1-3) · 50 min · Competitivo · Worker Placement, Player Powers · ref. US$32
 #1911 Corps of Discovery: A Game Set in the World of Manifest Destiny (2025): BGG 7.6 · complejidad 2.8 · 1-4 jug. (ideal 1-2) · 75 min · Cooperativo · Deduction, Campaign, Area Movement · ref. US$40
 #1916 Aerion (2019): BGG 7.3 · complejidad 2.0 · 1-2 jug. (ideal 1) · 15 min · Cooperativo · Drafting, Set Collection, Push Your Luck · ref. US$20
 #1935 Halls of Hegra (2023): BGG 8.1 · complejidad 3.4 · 1 jug. (ideal 1) · 80 min · Competitivo · Worker Placement, Deck Building, Pick-up & Deliver · ref. US$47
@@ -119,18 +119,18 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #2140 Navajo Wars (2013): BGG 7.9 · complejidad 4.0 · 1-2 jug. (ideal 1) · 120 min · Competitivo · Card Driven · ref. US$60
 #2142 Renegade (2018): BGG 7.6 · complejidad 3.7 · 1-3 jug. (ideal 1) · 90 min · Cooperativo · Deck Building, Area Control, Route Building · ref. US$29
 #2144 Stars of Akarios (2022): BGG 8.0 · complejidad 2.9 · 1-4 jug. (ideal 1-2) · 75 min · Equipos · Push Your Luck, Dice Rolling, Storytelling · ref. US$143
-#2185 Ace of Spades (2025): BGG 7.5 · complejidad 2.1 · 1-2 jug. (ideal 1) · 42 min · Cooperativo · Hand Management · $53.940 ARS
+#2185 Ace of Spades (2025): BGG 7.5 · complejidad 2.1 · 1-2 jug. (ideal 1) · 40 min · Cooperativo · Hand Management · $53.940 ARS
 #2192 Dragons of Etchinstone (2022): BGG 7.9 · complejidad 2.4 · 1 jug. (ideal 1) · 25 min · Competitivo · Deck Building · ref. US$11
 #2200 Eleven: Football Manager Board Game (2022): BGG 7.2 · complejidad 3.4 · 1-2 jug. (ideal 1) · 90 min · Competitivo · Drafting, Set Collection, Dice Rolling · ref. US$42
-#2237 Samurai Spirit (2014): BGG 6.6 · complejidad 2.1 · 1-7 jug. (ideal 1) · 32 min · Cooperativo · Push Your Luck, Player Powers · ref. US$10
+#2237 Samurai Spirit (2014): BGG 6.6 · complejidad 2.1 · 1-7 jug. (ideal 1) · 30 min · Cooperativo · Push Your Luck, Player Powers · ref. US$10
 #2299 Cyberion (2023): BGG 7.9 · complejidad 2.1 · 1-2 jug. (ideal 1) · 30 min · Cooperativo · Hand Management · $59.499 ARS
 #2342 Four Against Darkness (2016): BGG 7.5 · complejidad 2.1 · 1 jug. (ideal 1) · 60 min · Competitivo · Dice Rolling, Paper & Pencil · ref. US$10
 #2345 The Elder Scrolls V: Skyrim – The Adventure Game (2022): BGG 7.6 · complejidad 3.2 · 1-3 jug. (ideal 1-2) · 90 min · Cooperativo · Dice Rolling, Role Playing, Campaign · ref. US$150
 #2369 B-17: Queen of the Skies (1981): BGG 7.1 · complejidad 2.3 · 1 jug. (ideal 1) · 40 min · Competitivo · Dice Rolling, Campaign, Area Movement · ref. US$96
 #2387 Imperial Miners (2023): BGG 7.1 · complejidad 2.0 · 1-5 jug. (ideal 1-2) · 40 min · Competitivo · Hand Management, Simultaneous Actions · $76.900 ARS
-#2443 Iron Helm (2019): BGG 8.1 · complejidad 2.0 · 1 jug. (ideal 1) · 38 min · Competitivo · Push Your Luck, Dice Rolling
+#2443 Iron Helm (2019): BGG 8.1 · complejidad 2.0 · 1 jug. (ideal 1) · 40 min · Competitivo · Push Your Luck, Dice Rolling
 #2445 Altar Quest (2020): BGG 7.6 · complejidad 3.4 · 1-3 jug. (ideal 1-2) · 60 min · Cooperativo · Deck Building, Hand Management, Dice Rolling · ref. US$68
-#2449 Cascadia: Rolling Rivers (2024): BGG 7.2 · complejidad 1.9 · 1-4 jug. (ideal 1-2) · 22 min · Competitivo · Set Collection, Dice Rolling, Paper & Pencil · ref. US$23
+#2449 Cascadia: Rolling Rivers (2024): BGG 7.2 · complejidad 1.9 · 1-4 jug. (ideal 1-2) · 20 min · Competitivo · Set Collection, Dice Rolling, Paper & Pencil · ref. US$23
 #2495 Field Commander: Napoleon (2011): BGG 7.6 · complejidad 2.7 · 1 jug. (ideal 1) · 180 min · Competitivo · Dice Rolling, Area Movement
 #2498 Legendary: Buffy The Vampire Slayer (2017): BGG 7.5 · complejidad 2.2 · 1-5 jug. (ideal 1-2) · 45 min · Cooperativo · Deck Building, Drafting · ref. US$61
 #2516 Castellion (2015): BGG 6.9 · complejidad 2.1 · 1-2 jug. (ideal 1) · 30 min · Cooperativo · Tile Placement · ref. US$25
@@ -140,27 +140,27 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #2594 Metal Gear Solid: The Board Game (2025): BGG 8.3 · complejidad 3.1 · 1-4 jug. (ideal 1) · 75 min · Cooperativo · Dice Rolling, Campaign, Action Points · $364.990 ARS
 #2624 Comanchería: The Rise and Fall of the Comanche Empire (2016): BGG 8.0 · complejidad 4.1 · 1 jug. (ideal 1) · 210 min · Competitivo · Drafting, Dice Rolling · ref. US$55
 #2634 Tiny Epic Defenders (Second Edition) (2018): BGG 6.9 · complejidad 2.0 · 1-4 jug. (ideal 1) · 45 min · Cooperativo · Area Control, Action Points, Player Powers · ref. US$20
-#2635 Tír na nÓg (2024): BGG 7.2 · complejidad 2.2 · 1-5 jug. (ideal 1-3) · 38 min · Competitivo · Worker Placement, Drafting, Hand Management · $63.720 ARS
+#2635 Tír na nÓg (2024): BGG 7.2 · complejidad 2.2 · 1-5 jug. (ideal 1-3) · 40 min · Competitivo · Worker Placement, Drafting, Hand Management · $63.720 ARS
 #2642 Enemy Action: Ardennes (2015): BGG 8.5 · complejidad 4.3 · 1-2 jug. (ideal 1-2) · 480 min · Competitivo · Dice Rolling, Card Driven · ref. US$115
 #2715 Dungeon Alliance (2018): BGG 7.5 · complejidad 3.7 · 1-3 jug. (ideal 1) · 120 min · Cooperativo · Deck Building, Tile Placement, Drafting · ref. US$48
 #2794 Skytear Horde (2023): BGG 7.4 · complejidad 2.8 · 1-2 jug. (ideal 1) · 30 min · Cooperativo · Card Driven · ref. US$33
 #2817 Freshwater Fly (2019): BGG 7.1 · complejidad 2.4 · 1-4 jug. (ideal 1-3) · 65 min · Competitivo · Drafting, Set Collection, Push Your Luck · ref. US$21
-#2855 Miasto Tańczącego Karpia (2024): BGG 8.8 · complejidad 1.3 · 1-3 jug. (ideal 1-2) · 1352 min · Cooperativo · Deduction, Legacy · ref. US$26
+#2855 Miasto Tańczącego Karpia (2024): BGG 8.8 · complejidad 1.3 · 1-3 jug. (ideal 1-2) · 1350 min · Cooperativo · Deduction, Legacy · ref. US$26
 #2878 Village Attacks (2018): BGG 7.4 · complejidad 2.6 · 1-4 jug. (ideal 1-3) · 105 min · Cooperativo · Dice Rolling, Area Movement, Player Powers · ref. US$72
 #2891 Kingdom Come: Deliverance – The Board Game (2026): BGG 8.7 · complejidad 3.9 · 1-3 jug. (ideal 1-2) · 220 min · Competitivo · Deck Building, Drafting, Hand Management · ref. US$104
 #2900 Legendary: A James Bond Deck Building Game (2019): BGG 7.8 · complejidad 2.5 · 1-4 jug. (ideal 1-2) · 45 min · Cooperativo · Deck Building · ref. US$64
 #2911 Silent Victory: U.S. Submarines in the Pacific, 1941-45 (2016): BGG 8.0 · complejidad 2.8 · 1-2 jug. (ideal 1) · 150 min · Competitivo · Push Your Luck, Dice Rolling · ref. US$46
-#2915 Cascadia: Rolling Hills (2024): BGG 7.1 · complejidad 2.0 · 1-4 jug. (ideal 1) · 22 min · Competitivo · Set Collection, Dice Rolling, Paper & Pencil · ref. US$18
+#2915 Cascadia: Rolling Hills (2024): BGG 7.1 · complejidad 2.0 · 1-4 jug. (ideal 1) · 20 min · Competitivo · Set Collection, Dice Rolling, Paper & Pencil · ref. US$18
 #2917 SOS Titanic (2013): BGG 6.7 · complejidad 1.7 · 1-4 jug. (ideal 1) · 30 min · Cooperativo · Player Powers · $60.900 ARS
-#2934 Spire's End (2019): BGG 7.5 · complejidad 2.1 · 1-2 jug. (ideal 1) · 68 min · Cooperativo · Deck Building, Dice Rolling, Storytelling
-#2945 Whispering Woods (2024): BGG 7.6 · complejidad 2.0 · 1-3 jug. (ideal 1-2) · 32 min · Competitivo · Tile Placement, Route Building, Race · ref. US$25
-#3054 Naturopolis (2023): BGG 7.6 · complejidad 1.7 · 1-2 jug. (ideal 1) · 18 min · Cooperativo · Tile Placement
+#2934 Spire's End (2019): BGG 7.5 · complejidad 2.1 · 1-2 jug. (ideal 1) · 70 min · Cooperativo · Deck Building, Dice Rolling, Storytelling
+#2945 Whispering Woods (2024): BGG 7.6 · complejidad 2.0 · 1-3 jug. (ideal 1-2) · 30 min · Competitivo · Tile Placement, Route Building, Race · ref. US$25
+#3054 Naturopolis (2023): BGG 7.6 · complejidad 1.7 · 1-2 jug. (ideal 1) · 20 min · Cooperativo · Tile Placement
 #3068 Waypoints (2023): BGG 7.6 · complejidad 2.3 · 1-5 jug. (ideal 1-2) · 30 min · Competitivo · Dice Rolling, Simultaneous Actions, Paper & Pencil
 #3128 Arkham Noir: Case #1 – The Witch Cult Murders (2017): BGG 6.7 · complejidad 2.3 · 1 jug. (ideal 1) · 30 min · Competitivo · Drafting, Set Collection, Hand Management · $49.980 ARS
-#3159 The Plum Island Horror (2023): BGG 7.7 · complejidad 3.2 · 1-4 jug. (ideal 1-2) · 112 min · Cooperativo · ref. US$82
+#3159 The Plum Island Horror (2023): BGG 7.7 · complejidad 3.2 · 1-4 jug. (ideal 1-2) · 110 min · Cooperativo · ref. US$82
 #3169 Zulus on the Ramparts!: The Battle of Rorke's Drift – Second Edition (2009): BGG 7.4 · complejidad 2.1 · 1 jug. (ideal 1) · 25 min · Competitivo · Dice Rolling, Card Driven, Action Points · ref. US$85
-#3192 Finished! (2017): BGG 6.8 · complejidad 2.2 · 1 jug. (ideal 1) · 38 min · Competitivo · Hand Management, Memory · ref. US$15
-#3196 Pondscape (2025): BGG 7.0 · complejidad 2.0 · 1-4 jug. (ideal 1-2) · 28 min · Competitivo · Hand Management · ref. US$17
+#3192 Finished! (2017): BGG 6.8 · complejidad 2.2 · 1 jug. (ideal 1) · 40 min · Competitivo · Hand Management, Memory · ref. US$15
+#3196 Pondscape (2025): BGG 7.0 · complejidad 2.0 · 1-4 jug. (ideal 1-2) · 30 min · Competitivo · Hand Management · ref. US$17
 #3212 Star Trek: Captain's Chair – To Boldly Go (2026): BGG 9.0 · complejidad 4.2 · 1-2 jug. (ideal 1) · 90 min · Competitivo · Area Control, Hand Management · ref. US$54
 #3213 Mr. Cabbagehead's Garden (2016): BGG 7.1 · complejidad 1.7 · 1-2 jug. (ideal 1) · 15 min · Competitivo · Drafting, Set Collection, Push Your Luck · ref. US$25
 #3247 Tetrarchia (2015): BGG 7.5 · complejidad 2.2 · 1-4 jug. (ideal 1) · 30 min · Cooperativo · Dice Rolling, Action Points · ref. US$31
@@ -168,9 +168,9 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #3289 Numbsters (2023): BGG 7.4 · complejidad 1.2 · 1 jug. (ideal 1) · 10 min · Competitivo · Hand Management
 #3293 Kingdoms Forlorn: Dragons, Devils and Kings (2025): BGG 8.8 · complejidad 4.7 · 1-4 jug. (ideal 1-2) · Cooperativo y competitivo · Storytelling, Campaign · ref. US$228
 #3295 Limes (2014): BGG 6.8 · complejidad 1.8 · 1-2 jug. (ideal 1) · 20 min · Competitivo · Tile Placement, Pattern Building · ref. US$12
-#3337 Doom Machine (2021): BGG 7.6 · complejidad 1.9 · 1 jug. (ideal 1) · 22 min · Competitivo · Dice Rolling · ref. US$95
-#3349 Dawn of the Zeds (Second Edition) (2013): BGG 7.8 · complejidad 3.2 · 1 jug. (ideal 1) · 68 min · Competitivo · Dice Rolling, Card Driven · ref. US$85
-#3363 Forage: A 9 card solitaire game (2024): BGG 7.2 · complejidad 1.3 · 1 jug. (ideal 1) · 8 min · Competitivo · Tile Placement, Pattern Building · ref. US$16
+#3337 Doom Machine (2021): BGG 7.6 · complejidad 1.9 · 1 jug. (ideal 1) · 20 min · Competitivo · Dice Rolling · ref. US$95
+#3349 Dawn of the Zeds (Second Edition) (2013): BGG 7.8 · complejidad 3.2 · 1 jug. (ideal 1) · 70 min · Competitivo · Dice Rolling, Card Driven · ref. US$85
+#3363 Forage: A 9 card solitaire game (2024): BGG 7.2 · complejidad 1.3 · 1 jug. (ideal 1) · 10 min · Competitivo · Tile Placement, Pattern Building · ref. US$16
 #3364 Traditional Card Games: BGG 6.9 · complejidad 1.9 · Competitivo · ref. US$25
 #3372 Ugly Gryphon Inn (2021): BGG 6.7 · complejidad 1.6 · 1 jug. (ideal 1) · 20 min · Competitivo
 #3378 Rome: Fate of an Empire (2024): BGG 7.9 · complejidad 3.9 · 1 jug. (ideal 1) · 75 min · Competitivo · Deck Building, Tile Placement, Hand Management · ref. US$46
@@ -179,31 +179,31 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #3385 Unsurmountable (2021): BGG 6.7 · complejidad 1.5 · 1 jug. (ideal 1) · 15 min · Competitivo · Route Building · ref. US$16
 #3403 The Last Lighthouse (2024): BGG 7.3 · complejidad 1.8 · 1 jug. (ideal 1) · 20 min · Competitivo · Hand Management
 #3404 Lux Aeterna (2019): BGG 7.0 · complejidad 2.0 · 1 jug. (ideal 1) · 10 min · Competitivo · Drafting, Hand Management, Real-Time
-#3409 War Story: Occupied France (2024): BGG 7.9 · complejidad 2.1 · 1-3 jug. (ideal 1-2) · 52 min · Cooperativo · Campaign · $97.000 ARS
+#3409 War Story: Occupied France (2024): BGG 7.9 · complejidad 2.1 · 1-3 jug. (ideal 1-2) · 50 min · Cooperativo · Campaign · $97.000 ARS
 #3443 Solomon Kane (2021): BGG 7.7 · complejidad 3.1 · 1-4 jug. (ideal 1) · 90 min · Cooperativo · Dice Rolling, Storytelling, Campaign · ref. US$240
-#3472 Astro Knights: Eternity (2024): BGG 8.1 · complejidad 2.8 · 1-4 jug. (ideal 1-2) · 52 min · Cooperativo · Deck Building, Drafting, Hand Management · ref. US$38
+#3472 Astro Knights: Eternity (2024): BGG 8.1 · complejidad 2.8 · 1-4 jug. (ideal 1-2) · 50 min · Cooperativo · Deck Building, Drafting, Hand Management · ref. US$38
 #3489 Tin Helm (2021): BGG 7.6 · complejidad 1.5 · 1 jug. (ideal 1) · 30 min · Competitivo · Push Your Luck, Dice Rolling · ref. US$15
 #3507 Under Falling Skies: A 9-Card Solo Game (2019): BGG 7.3 · complejidad 2.6 · 1 jug. (ideal 1) · 30 min · Competitivo · Worker Placement, Dice Rolling
 #3508 Ancient Realm (2023): BGG 7.2 · complejidad 2.2 · 1 jug. (ideal 1) · 15 min · Competitivo · ref. US$12
-#3512 Castle Itter: The Strangest Battle of WWII (2019): BGG 7.7 · complejidad 2.3 · 1 jug. (ideal 1) · 52 min · Competitivo · Dice Rolling, Action Points · ref. US$56
+#3512 Castle Itter: The Strangest Battle of WWII (2019): BGG 7.7 · complejidad 2.3 · 1 jug. (ideal 1) · 50 min · Competitivo · Dice Rolling, Action Points · ref. US$56
 #3518 Phantom Leader: Deluxe Edition (2013): BGG 8.1 · complejidad 2.6 · 1 jug. (ideal 1) · 30 min · Competitivo · ref. US$64
-#3521 Maladum: Dungeons of Enveron (2024): BGG 8.7 · complejidad 3.8 · 1-4 jug. (ideal 1-2) · 82 min · Cooperativo y competitivo · Dice Rolling, Role Playing, Campaign · ref. US$93
+#3521 Maladum: Dungeons of Enveron (2024): BGG 8.7 · complejidad 3.8 · 1-4 jug. (ideal 1-2) · 80 min · Cooperativo y competitivo · Dice Rolling, Role Playing, Campaign · ref. US$93
 #3530 First Martians: Adventures on the Red Planet (2017): BGG 6.3 · complejidad 4.2 · 1-4 jug. (ideal 1) · 75 min · Cooperativo · Worker Placement, Dice Rolling, Storytelling · ref. US$42
 #3547 Adamastor (2025): BGG 7.6 · complejidad 2.4 · 1 jug. (ideal 1) · 30 min · Competitivo · Drafting, Hand Management · $66.470 ARS
-#3590 Gate (2020): BGG 7.4 · complejidad 1.7 · 1 jug. (ideal 1) · 22 min · Competitivo · Deck Building, Hand Management
+#3590 Gate (2020): BGG 7.4 · complejidad 1.7 · 1 jug. (ideal 1) · 20 min · Competitivo · Deck Building, Hand Management
 #3663 Dragons Down (2024): BGG 8.3 · complejidad 3.6 · 1-4 jug. (ideal 1) · 120 min · Cooperativo · Dice Rolling, Storytelling, Action Points · ref. US$120
 #3684 Unbroken (2018): BGG 6.2 · complejidad 1.9 · 1 jug. (ideal 1) · 25 min · Competitivo · Push Your Luck, Dice Rolling · ref. US$25
 #3685 Raid on St. Nazaire (1987): BGG 7.3 · complejidad 3.0 · 1 jug. (ideal 1) · 180 min · Competitivo · Dice Rolling, Area Movement, Paper & Pencil · ref. US$145
 #3694 Skies Above the Reich (2018): BGG 8.2 · complejidad 3.0 · 1 jug. (ideal 1) · 45 min · Competitivo · Dice Rolling, Campaign · ref. US$64
-#3702 D100 Dungeon (2018): BGG 7.7 · complejidad 2.8 · 1 jug. (ideal 1) · 48 min · Competitivo · Dice Rolling, Role Playing, Paper & Pencil
+#3702 D100 Dungeon (2018): BGG 7.7 · complejidad 2.8 · 1 jug. (ideal 1) · 50 min · Competitivo · Dice Rolling, Role Playing, Paper & Pencil
 #3704 Monster Expedition (2020): BGG 6.8 · complejidad 2.0 · 1-4 jug. (ideal 1-3) · 30 min · Competitivo · Drafting, Push Your Luck, Dice Rolling · ref. US$20
 #3715 Hercules and the 12 Labors (2025): BGG 7.4 · complejidad 2.3 · 1 jug. (ideal 1) · 45 min · Competitivo · Dice Rolling, Storytelling · ref. US$24
 #3726 Ottoman Sunset: The Great War in the Near East (2010): BGG 7.3 · complejidad 2.0 · 1 jug. (ideal 1) · 30 min · Competitivo · Dice Rolling, Card Driven, Action Points · ref. US$60
 #3735 Cruel Necessity: The English Civil Wars 1640-1653 (2013): BGG 7.4 · complejidad 2.8 · 1 jug. (ideal 1) · 60 min · Equipos · Hand Management, Dice Rolling, Card Driven
 #3805 Algae, Inc. (2024): BGG 7.8 · complejidad 4.2 · 1-4 jug. (ideal 1-2) · 105 min · Competitivo · Tile Placement, Action Queue · ref. US$67
 #3829 RAF (1986): BGG 7.4 · complejidad 3.1 · 1 jug. (ideal 1) · 390 min · Competitivo · Dice Rolling, Card Driven, Area Movement · ref. US$65
-#3832 Galdor's Grip (2022): BGG 7.9 · complejidad 2.1 · 1 jug. (ideal 1) · 38 min · Competitivo · Hand Management
-#3846 Shadows of Kilforth: A Fantasy Quest Game (2019): BGG 7.8 · complejidad 3.2 · 1-2 jug. (ideal 1) · 112 min · Cooperativo · Dice Rolling, Role Playing, Player Powers · ref. US$72
+#3832 Galdor's Grip (2022): BGG 7.9 · complejidad 2.1 · 1 jug. (ideal 1) · 40 min · Competitivo · Hand Management
+#3846 Shadows of Kilforth: A Fantasy Quest Game (2019): BGG 7.8 · complejidad 3.2 · 1-2 jug. (ideal 1) · 110 min · Cooperativo · Dice Rolling, Role Playing, Player Powers · ref. US$72
 #3848 Goblivion (2018): BGG 7.6 · complejidad 2.3 · 1-2 jug. (ideal 1) · 30 min · Cooperativo · Deck Building · ref. US$15
 #3858 Small Islands (2018): BGG 6.6 · complejidad 2.0 · 1-4 jug. (ideal 1-4) · 30 min · Competitivo · Tile Placement, Push Your Luck · ref. US$32
 #3864 Neko Syndicate (2024): BGG 7.3 · complejidad 2.7 · 1-4 jug. (ideal 1-2) · 30 min · Competitivo · Pick-up & Deliver, Pattern Building, Action Points · ref. US$28
@@ -224,21 +224,21 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #4102 I, Napoleon (2024): BGG 7.7 · complejidad 2.6 · 1 jug. (ideal 1) · 150 min · Competitivo · Dice Rolling, Role Playing, Card Driven · ref. US$54
 #4105 Choose Your Own Adventure: House of Danger (2018): BGG 6.2 · complejidad 1.2 · 1-3 jug. (ideal 1) · 60 min · Cooperativo · Hand Management, Dice Rolling, Storytelling · ref. US$5
 #4109 Multiuniversum (2016): BGG 6.5 · complejidad 1.9 · 1-5 jug. (ideal 1-2) · 30 min · Competitivo · Drafting, Set Collection, Pick-up & Deliver · ref. US$14
-#4112 Daydream (2025): BGG 7.3 · complejidad 1.6 · 1-5 jug. (ideal 1) · 22 min · Competitivo · Dice Rolling, Race, Simultaneous Actions · ref. US$21
-#4115 Bargain Basement Bathysphere (2022): BGG 7.2 · complejidad 2.2 · 1 jug. (ideal 1) · 12 min · Competitivo · Push Your Luck, Dice Rolling, Paper & Pencil · ref. US$22
+#4112 Daydream (2025): BGG 7.3 · complejidad 1.6 · 1-5 jug. (ideal 1) · 20 min · Competitivo · Dice Rolling, Race, Simultaneous Actions · ref. US$21
+#4115 Bargain Basement Bathysphere (2022): BGG 7.2 · complejidad 2.2 · 1 jug. (ideal 1) · 10 min · Competitivo · Push Your Luck, Dice Rolling, Paper & Pencil · ref. US$22
 #4128 SAS: Rogue Regiment (2024): BGG 8.5 · complejidad 3.4 · 1-4 jug. (ideal 1) · 105 min · Cooperativo · Dice Rolling, Action Points
 #4134 Combat! Volume 1 (2019): BGG 8.3 · complejidad 3.5 · 1 jug. (ideal 1) · 240 min · Competitivo · Dice Rolling, Card Driven · ref. US$96
 #4137 Cities: Skylines – The Board Game (2019): BGG 6.5 · complejidad 2.4 · 1-3 jug. (ideal 1) · 70 min · Cooperativo · Tile Placement, Hand Management, Player Powers · ref. US$24
 #4149 Zombicide: Gear Up (2022): BGG 7.0 · complejidad 1.9 · 1-4 jug. (ideal 1) · 30 min · Cooperativo · Paper & Pencil · $75.990 ARS
-#4175 In the Ashes (2022): BGG 8.0 · complejidad 2.1 · 1 jug. (ideal 1) · 502 min · Competitivo · Card Driven, Paper & Pencil
+#4175 In the Ashes (2022): BGG 8.0 · complejidad 2.1 · 1 jug. (ideal 1) · 500 min · Competitivo · Card Driven, Paper & Pencil
 #4190 Bardsung (2022): BGG 7.2 · complejidad 3.1 · 1-4 jug. (ideal 1) · 75 min · Cooperativo · Dice Rolling, Storytelling, Role Playing · ref. US$80
 #4199 Unpublished Prototype: BGG 6.7 · complejidad 2.6
 #4205 Vengeance (2018): BGG 7.1 · complejidad 2.9 · 1-3 jug. (ideal 1) · 75 min · Competitivo · Drafting, Set Collection, Dice Rolling · ref. US$40
 #4215 Healthy Heart Hospital (2015): BGG 7.2 · complejidad 2.9 · 1-3 jug. (ideal 1) · 75 min · Cooperativo · Push Your Luck, Action Points, Player Powers · ref. US$57
-#4225 Wreckland Run (2022): BGG 7.2 · complejidad 2.6 · 1 jug. (ideal 1) · 38 min · Competitivo · Dice Rolling, Storytelling, Campaign · $79.980 ARS
-#4228 Target for Today (2017): BGG 8.1 · complejidad 3.2 · 1 jug. (ideal 1) · 68 min · Competitivo · Dice Rolling, Action Queue · ref. US$64
-#4242 Siege of Valeria (2022): BGG 7.6 · complejidad 2.3 · 1 jug. (ideal 1) · 38 min · Competitivo · Hand Management, Dice Rolling, Card Driven · ref. US$26
-#4253 Cursed!? (2023): BGG 7.6 · complejidad 1.1 · 1 jug. (ideal 1) · 6 min · Competitivo · Push Your Luck
+#4225 Wreckland Run (2022): BGG 7.2 · complejidad 2.6 · 1 jug. (ideal 1) · 40 min · Competitivo · Dice Rolling, Storytelling, Campaign · $79.980 ARS
+#4228 Target for Today (2017): BGG 8.1 · complejidad 3.2 · 1 jug. (ideal 1) · 70 min · Competitivo · Dice Rolling, Action Queue · ref. US$64
+#4242 Siege of Valeria (2022): BGG 7.6 · complejidad 2.3 · 1 jug. (ideal 1) · 40 min · Competitivo · Hand Management, Dice Rolling, Card Driven · ref. US$26
+#4253 Cursed!? (2023): BGG 7.6 · complejidad 1.1 · 1 jug. (ideal 1) · 5 min · Competitivo · Push Your Luck
 #4270 Firefly Adventures: Brigands and Browncoats (2018): BGG 7.0 · complejidad 2.7 · 1-4 jug. (ideal 1) · 105 min · Cooperativo · Role Playing, Player Powers
 #4278 Imperial Settlers: Roll & Write (2019): BGG 6.2 · complejidad 1.9 · 1-2 jug. (ideal 1) · 30 min · Competitivo · Dice Rolling, Paper & Pencil · ref. US$15
 #4328 Batman: The Dark Knight Returns – The Game (2022): BGG 7.5 · complejidad 3.1 · 1 jug. (ideal 1) · 90 min · Competitivo · $208.000 ARS
@@ -246,25 +246,25 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #4353 Ragemore (2020): BGG 7.0 · complejidad 2.1 · 1 jug. (ideal 1) · 20 min · Competitivo · Hand Management
 #4365 Decktet (2008): BGG 7.4 · complejidad 2.0 · 30 min · Competitivo
 #4391 Town Builder: Coevorden (2019): BGG 7.0 · complejidad 1.9 · 1-4 jug. (ideal 1-4) · 45 min · Competitivo · Drafting
-#4405 Proving Grounds (2019): BGG 6.6 · complejidad 2.1 · 1 jug. (ideal 1) · 38 min · Competitivo · Dice Rolling, Real-Time · ref. US$27
+#4405 Proving Grounds (2019): BGG 6.6 · complejidad 2.1 · 1 jug. (ideal 1) · 40 min · Competitivo · Dice Rolling, Real-Time · ref. US$27
 #4416 Subdivision (2014): BGG 6.4 · complejidad 2.4 · 1-4 jug. (ideal 1-2) · 45 min · Competitivo · Tile Placement, Route Building, Dice Rolling · ref. US$27
 #4427 The Hunters A.D. 2114 (2019): BGG 8.0 · complejidad 3.6 · 1-4 jug. (ideal 1-2) · 90 min · Cooperativo · Trading, Role Playing, Player Powers · ref. US$121
 #4437 Dungeon Crawler Carl: Unstoppable (2026): BGG 8.7 · complejidad 2.9 · 1-2 jug. (ideal 1) · Cooperativo · Deck Building · ref. US$52
 #4475 Where There Is Discord: War in the South Atlantic (2009): BGG 7.9 · complejidad 3.1 · 1 jug. (ideal 1) · 240 min · Competitivo · Dice Rolling · ref. US$285
 #4492 Thorgal: The Board Game (2024): BGG 7.4 · complejidad 3.2 · 1-3 jug. (ideal 1-2) · 105 min · Cooperativo · Hand Management, Dice Rolling, Pattern Building · $187.490 ARS
 #4494 Silent War (2005): BGG 7.3 · complejidad 3.4 · 1 jug. (ideal 1) · 3780 min · Competitivo · Dice Rolling · ref. US$52
-#4496 Desolate (2018): BGG 7.3 · complejidad 1.6 · 1 jug. (ideal 1) · 18 min · Competitivo · Push Your Luck, Dice Rolling · ref. US$48
+#4496 Desolate (2018): BGG 7.3 · complejidad 1.6 · 1 jug. (ideal 1) · 20 min · Competitivo · Push Your Luck, Dice Rolling · ref. US$48
 #4502 Mistfall: Heart of the Mists (2016): BGG 7.3 · complejidad 4.1 · 1-3 jug. (ideal 1) · 120 min · Cooperativo · Deck Building, Hand Management, Player Powers · ref. US$43
 #4505 Dungeons & Dragons Basic Game (2004): BGG 6.9 · complejidad 3.1 · 2-5 jug. (ideal 1-2) · 90 min · Cooperativo · Dice Rolling, Role Playing · ref. US$90
 #4528 Hoplomachus: Rise of Rome (2013): BGG 7.9 · complejidad 2.9 · 1-2 jug. (ideal 1) · 30 min · Cooperativo · Deck Building, Hand Management, Dice Rolling · ref. US$75
-#4536 Apex Theropod Deck-Building Game (2015): BGG 7.2 · complejidad 2.9 · 1-4 jug. (ideal 1) · 168 min · Competitivo · Deck Building
+#4536 Apex Theropod Deck-Building Game (2015): BGG 7.2 · complejidad 2.9 · 1-4 jug. (ideal 1) · 170 min · Competitivo · Deck Building
 #4540 A Nice Cuppa (2024): BGG 7.3 · complejidad 1.5 · 1 jug. (ideal 1) · 15 min · Competitivo · Action Queue
 #4582 Katamino (1992): BGG 6.5 · complejidad 1.8 · 1-2 jug. (ideal 1) · 10 min · Competitivo · Pattern Building, Pattern Recognition · $83.000 ARS
 #4582 Timespan (2026): BGG 7.6 · complejidad 2.9 · 1-4 jug. (ideal 1) · 90 min · Competitivo · Worker Placement, Player Powers · ref. US$48
 #4586 People Power: Insurgency in the Philippines, 1981-1986 (2023): BGG 7.7 · complejidad 3.4 · 1-3 jug. (ideal 1-3) · 135 min · Competitivo · Worker Placement, Area Control, Dice Rolling · ref. US$54
 #4599 Utopia Engine (2010): BGG 6.8 · complejidad 2.0 · 1 jug. (ideal 1) · 45 min · Competitivo · Dice Rolling, Paper & Pencil
 #4604 Blackbeard (1991): BGG 6.4 · complejidad 3.2 · 1-4 jug. (ideal 1) · 180 min · Competitivo · Dice Rolling, Player Powers
-#4621 Skoventyr (2023): BGG 7.3 · complejidad 2.3 · 1-2 jug. (ideal 1) · 22 min · Cooperativo · Drafting, Set Collection · ref. US$18
+#4621 Skoventyr (2023): BGG 7.3 · complejidad 2.3 · 1-2 jug. (ideal 1) · 20 min · Cooperativo · Drafting, Set Collection · ref. US$18
 #4634 In Magnificent Style: Pickett's Charge at Gettysburg (2012): BGG 7.7 · complejidad 1.9 · 1 jug. (ideal 1) · 60 min · Competitivo · Push Your Luck, Dice Rolling · ref. US$62
 #4635 Vengeance: Roll & Fight – Episode 1 (2022): BGG 7.0 · complejidad 2.7 · 1-4 jug. (ideal 1) · 30 min · Competitivo · Dice Rolling, Real-Time, Paper & Pencil · ref. US$34
 #4650 Phantom Leader (2010): BGG 7.4 · complejidad 2.6 · 1 jug. (ideal 1) · 30 min · Competitivo · Drafting, Dice Rolling, Card Driven
@@ -274,11 +274,11 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #4723 The Hunted: Twilight of the U-Boats, 1943-45 (2020): BGG 8.0 · complejidad 2.8 · 1 jug. (ideal 1) · 120 min · Competitivo · Push Your Luck, Dice Rolling, Paper & Pencil · ref. US$118
 #4774 Five Parsecs From Home: Solo Adventure Wargaming (2021): BGG 8.5 · complejidad 2.9 · 1-2 jug. (ideal 1) · 90 min · Competitivo · Campaign
 #4775 Dieson Crusoe (2022): BGG 7.6 · complejidad 2.2 · 1 jug. (ideal 1) · 45 min · Competitivo · Dice Rolling, Storytelling · ref. US$36
-#4790 One Card Dungeon (2021): BGG 6.8 · complejidad 1.5 · 1 jug. (ideal 1) · 38 min · Competitivo · Dice Rolling, Action Points · $31.000 ARS
+#4790 One Card Dungeon (2021): BGG 6.8 · complejidad 1.5 · 1 jug. (ideal 1) · 40 min · Competitivo · Dice Rolling, Action Points · $31.000 ARS
 #4799 Puzzle Dungeon (2019): BGG 7.9 · complejidad 2.2 · 1 jug. (ideal 1) · 15 min · Competitivo · Set Collection, Hand Management, Player Powers
 #4854 The Mission: Early Christianity from the Crucifixion to the Crusades (2020): BGG 7.8 · complejidad 3.7 · 1 jug. (ideal 1) · 150 min · Competitivo · Area Control, Dice Rolling, Area Movement · ref. US$68
 #4863 Cartaventura: Lhasa (2021): BGG 6.4 · complejidad 1.1 · 1-2 jug. (ideal 1) · 45 min · Cooperativo · Storytelling, Campaign · ref. US$13
-#4900 Diatoms (2025): BGG 7.6 · complejidad 1.8 · 1-4 jug. (ideal 1-2) · 38 min · Competitivo · Tile Placement, Pattern Building · ref. US$44
+#4900 Diatoms (2025): BGG 7.6 · complejidad 1.8 · 1-4 jug. (ideal 1-2) · 40 min · Competitivo · Tile Placement, Pattern Building · ref. US$44
 #4922 God of War: The Card Game (2019): BGG 6.5 · complejidad 2.5 · 1-4 jug. (ideal 1-2) · 135 min · Cooperativo · Deck Building · $176.550 ARS
 #4930 Stellarion (2022): BGG 7.3 · complejidad 1.8 · 1-2 jug. (ideal 1) · 30 min · Cooperativo · Hand Management · ref. US$19
 #4949 Zombie in My Pocket (2007): BGG 6.4 · complejidad 1.3 · 1 jug. (ideal 1) · 5 min · Competitivo · Tile Placement, Pick-up & Deliver
@@ -289,10 +289,10 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #4986 Valpiedra: Descensus ad tenebras (2025): BGG 7.8 · complejidad 2.5 · 1-4 jug. (ideal 1) · 50 min · Cooperativo · Dice Rolling · ref. US$16
 #4999 Skytear Horde: Monoliths (2024): BGG 8.1 · complejidad 2.9 · 1-2 jug. (ideal 1) · 30 min · Cooperativo · Card Driven · ref. US$34
 #5000 Harmony (2024): BGG 7.5 · complejidad 2.7 · 1-4 jug. (ideal 1-2) · 65 min · Cooperativo · Deck Building, Hand Management, Player Powers · ref. US$13
-#5018 Enemy Action: Kharkov (2022): BGG 8.6 · complejidad 4.0 · 1-2 jug. (ideal 1) · 158 min · Competitivo · Card Driven · ref. US$106
+#5018 Enemy Action: Kharkov (2022): BGG 8.6 · complejidad 4.0 · 1-2 jug. (ideal 1) · 160 min · Competitivo · Card Driven · ref. US$106
 #5023 Patton's Best (1987): BGG 6.8 · complejidad 3.2 · 1 jug. (ideal 1) · 75 min · Competitivo · Area Control, Dice Rolling, Role Playing · ref. US$90
 #5059 Pocket Landship (2019): BGG 7.0 · complejidad 1.8 · 1-2 jug. (ideal 1) · 30 min · Cooperativo · Dice Rolling
-#5074 Lanzerath Ridge (2022): BGG 7.8 · complejidad 2.5 · 1 jug. (ideal 1) · 68 min · Competitivo · Dice Rolling, Action Points · ref. US$56
+#5074 Lanzerath Ridge (2022): BGG 7.8 · complejidad 2.5 · 1 jug. (ideal 1) · 70 min · Competitivo · Dice Rolling, Action Points · ref. US$56
 #5082 Aliens: Bug Hunt (2020): BGG 7.3 · complejidad 2.0 · 1-4 jug. (ideal 1) · 60 min · Cooperativo · Dice Rolling, Player Powers · ref. US$85
 #5093 Peloponnesian War (2019): BGG 7.4 · complejidad 4.0 · 1-2 jug. (ideal 1) · 165 min · Competitivo · Dice Rolling, Campaign · ref. US$72
 #5118 The Other Side of the Hill (2024): BGG 8.0 · complejidad 4.1 · 1-4 jug. (ideal 1-4) · 450 min · Equipos · ref. US$127
