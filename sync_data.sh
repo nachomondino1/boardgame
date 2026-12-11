@@ -39,6 +39,9 @@ if [ "$MENSUAL" -eq 1 ]; then
   echo "== Resumen de movimientos de BGG (ranking y reviews contra la foto anterior) =="
   python3 01_data_understanding/collect_initial_data/bgg/resumen_actualizacion_bgg.py --nota "Actualización mensual completa" \
     || echo "!! El resumen de BGG no se generó (ver arriba). Si falta la foto: --base-git <commit> (docstring del script)."
+  echo "== Medidas y peso de las cajas (solo los juegos que todavía no están) =="
+  python3 01_data_understanding/collect_initial_data/bgg/collect_bgg_cajas.py \
+    || echo "!! No se actualizaron las medidas de las cajas (ver arriba)."
   echo "== Cazagangas: links de juegos nuevos =="
   python3 01_data_understanding/collect_initial_data/cazagangas/load_cazagangas_sitemap.py \
     || echo "!! No se actualizaron los links de Cazagangas (ver arriba)."

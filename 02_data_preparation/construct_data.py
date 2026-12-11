@@ -101,6 +101,41 @@ def num(value, zero_is_missing=False):
     return None if zero_is_missing and n == 0 else n
 
 
+# Tamaño de la caja, para saber si el juego es transportable. Se mide por volumen (litros) con 5 cortes:
+# 1 Mini (mazos de bolsillo), 2 Chico (cajas tipo Just One), 3 Mediano (tipo Forbidden Island o Harmonies),
+# 4 Grande (tipo Catan o Brass) y 5 Muy grande (tipo Hegemony). Los cortes salen de juegos conocidos
+# y se ajustan mirando la distribución del catálogo.
+TAMANO_CORTES_LITROS = (0.5, 2.2, 4.0, 8.0)
+PULGADA_CM = 2.54
+LIBRA_KG = 0.45359237
+
+
+def mediana(valores):
+    v = sorted(valores)
+    n = len(v)
+    return None if not n else (v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2)
+
+
+def caja_de(versiones):
+    """versiones: lista cruda de bgg_cajas.jsonl (pulgadas y libras, por edición) -> medidas y peso del juego.
+
+    BGG las guarda por edición y a veces el "ancho" y el "largo" vienen cruzados, así que en cada edición se
+    ordenan las tres medidas de mayor a menor y se toma la mediana de cada posición entre todas las ediciones
+    completas. El peso es la mediana de las ediciones que lo traen."""
+    vacio = {"caja_cm": None, "volumen_l": None, "tamano": None, "peso_kg": None}
+    if not versiones:
+        return vacio
+    dims = [sorted((v["width"], v["length"], v["depth"]), reverse=True) for v in versiones if v["width"] and v["length"] and v["depth"]]
+    pesos = [v["weight"] for v in versiones if v["weight"]]
+    peso = mediana(pesos)
+    out = dict(vacio, peso_kg=None if peso is None else round(peso * LIBRA_KG, 2))
+    if dims:
+        cm = [round(mediana([d[i] for d in dims]) * PULGADA_CM, 1) for i in range(3)]
+        litros = cm[0] * cm[1] * cm[2] / 1000
+        out.update(caja_cm=cm, volumen_l=round(litros, 2), tamano=1 + sum(litros >= c for c in TAMANO_CORTES_LITROS))
+    return out
+
+
 def to_int(n):
     return None if n is None else int(n)
 
@@ -386,6 +421,7 @@ def build_game(row, grupo):
         "edad_comunidad": to_int(num(re.sub(r"\D.*", "", edad_comunidad))) if edad_comunidad else None,
         "precio_ref_usd": marketplace_mediana_usd(row.get("marketplacelistings")),
         **precio_cazagangas(row),
+        **caja_de(row.get("versiones_caja")),
     })
     return game
 

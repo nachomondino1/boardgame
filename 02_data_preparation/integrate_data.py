@@ -11,6 +11,9 @@ por join en `bgg_id`:
   (check_cazagangas_links.py). Se suma como `link_cazagangas` y
   `cazagangas_status`; sin fila, quedan en `null`.
 
+- bgg_cajas.jsonl — medidas y peso de la caja por edición (collect_bgg_cajas.py).
+  Se suma como `versiones_caja` (lista cruda); sin fila, queda en `null`.
+
 Las dos últimas son opcionales: si alguna no existe todavía, los campos que
 aporta quedan en `null`, en vez de cortar con error.
 
@@ -38,6 +41,7 @@ DATA_DIR = ROOT / "data" / "01_data_understanding"
 BGG_DATA_PATH = DATA_DIR / "bgg_data.jsonl"
 COLLECTION_PATH = DATA_DIR / "bgg_collection.jsonl"
 CAZAGANGAS_DATA_PATH = DATA_DIR / "cazagangas_data.jsonl"
+CAJAS_PATH = DATA_DIR / "bgg_cajas.jsonl"
 OUTPUT_PATH = ROOT / "data" / "02_data_preparation" / "integrated_data.jsonl"
 
 # Campos de bgg_collection.jsonl que se suman a cada juego (crudos; `null`
@@ -64,6 +68,7 @@ def main():
 
     collection_index = index_by_bgg_id(COLLECTION_PATH)
     cazagangas_index = index_by_bgg_id(CAZAGANGAS_DATA_PATH)
+    cajas_index = index_by_bgg_id(CAJAS_PATH)
 
     integrated = []
     for bgg_row in bgg_rows:
@@ -82,6 +87,9 @@ def main():
         # Crudos: construct_data.py decide con esto si se muestra el último precio de un juego sin stock.
         row["tiendas_cazagangas"] = cazagangas.get("tiendas") if cazagangas else None
         row["fecha_con_stock_cazagangas"] = (cazagangas.get("fecha_con_stock") or cazagangas.get("fecha_precio")) if cazagangas and cazagangas.get("precio_ars") is not None else None
+
+        caja = cajas_index.get(bgg_id)
+        row["versiones_caja"] = caja["versiones"] if caja else None
 
         integrated.append(row)
 

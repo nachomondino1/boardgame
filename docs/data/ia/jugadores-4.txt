@@ -49,7 +49,7 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #118 7 Wonders (2010): BGG 7.7 · complejidad 2.3 · 3-7 jug. (ideal 4-5) · 30 min · Competitivo · Set Collection, Hand Management, Player Powers · $203.000 ARS
 #119 The Quest for El Dorado (2017): BGG 7.7 · complejidad 1.9 · 2-4 jug. (ideal 2-4) · 45 min · Competitivo · Deck Building, Drafting, Hand Management · $240.000 ARS
 #123 The Voyages of Marco Polo (2015): BGG 7.8 · complejidad 3.2 · 2-4 jug. (ideal 4) · 70 min · Competitivo · Dice Rolling, Player Powers · $120.500 ARS
-#124 The Lord of the Rings: The Fellowship of the Ring – Trick-Taking Game (2025): BGG 8.0 · complejidad 1.9 · 1-4 jug. (ideal 4) · 20 min · Cooperativo · Trick-taking, Campaign · $64.000 ARS
+#124 The Lord of the Rings: The Fellowship of the Ring – Trick-Taking Game (2025): BGG 8.0 · complejidad 1.9 · 1-4 jug. (ideal 4) · 20 min · Cooperativo · Trick-taking, Campaign · $58.140 ARS
 #126 Trickerion: Legends of Illusion (2015): BGG 8.0 · complejidad 4.3 · 2-4 jug. (ideal 4) · 120 min · Competitivo · Worker Placement, Tile Placement, Dice Rolling · ref. US$53
 #127 Inis (2016): BGG 7.8 · complejidad 2.9 · 2-4 jug. (ideal 4) · 75 min · Competitivo · Area Control, Hand Management, Take That · ref. US$51
 #130 Carnegie (2022): BGG 7.9 · complejidad 3.8 · 1-4 jug. (ideal 4) · 105 min · Competitivo · Route Building, Area Movement · $145.900 ARS

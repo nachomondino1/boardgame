@@ -17,7 +17,7 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #43 Clank!: Catacombs (2022): BGG 8.2 · complejidad 2.5 · 2-4 jug. (ideal 3) · 68 min · Competitivo · Deck Building, Tile Placement, Drafting · $239.900 ARS
 #45 Viticulture Essential Edition (2015): BGG 8.0 · complejidad 2.9 · 1-5 jug. (ideal 3-4) · 68 min · Competitivo · Worker Placement, Hand Management, Race · ref. US$49
 #49 Everdell (2018): BGG 8.0 · complejidad 2.8 · 1-4 jug. (ideal 3) · 60 min · Competitivo · Worker Placement, Drafting, Set Collection · $109.000 ARS
-#50 The Lord of the Rings: Fate of the Fellowship (2025): BGG 8.3 · complejidad 3.1 · 1-4 jug. (ideal 3) · 105 min · Cooperativo · Set Collection, Hand Management, Dice Rolling · $194.900 ARS
+#50 The Lord of the Rings: Fate of the Fellowship (2025): BGG 8.3 · complejidad 3.1 · 1-4 jug. (ideal 3) · 105 min · Cooperativo · Set Collection, Hand Management, Dice Rolling · $211.650 ARS
 #51 Harmonies (2024): BGG 8.0 · complejidad 2.0 · 1-4 jug. (ideal 2-3) · 38 min · Competitivo · Tile Placement, Drafting, Set Collection · $95.200 ARS
 #54 Food Chain Magnate (2015): BGG 8.0 · complejidad 4.2 · 2-5 jug. (ideal 3-4) · 180 min · Competitivo · Drafting, Simultaneous Actions · ref. US$72
 #55 Cthulhu: Death May Die (2019): BGG 8.2 · complejidad 2.5 · 1-4 jug. (ideal 3) · 105 min · Cooperativo · Dice Rolling, Role Playing, Campaign · $399.000 ARS
@@ -127,7 +127,7 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #389 Nusfjord (2017): BGG 7.6 · complejidad 2.9 · 1-5 jug. (ideal 1-3) · 60 min · Competitivo · Worker Placement, Drafting · ref. US$48
 #391 Project L (2020): BGG 7.4 · complejidad 1.6 · 1-4 jug. (ideal 2-3) · 30 min · Competitivo · Tile Placement, Drafting, Pattern Building · ref. US$23
 #396 Bunny Kingdom (2017): BGG 7.4 · complejidad 2.3 · 2-4 jug. (ideal 3-4) · 50 min · Competitivo · Hand Management, Simultaneous Actions · ref. US$35
-#398 Finspan (2025): BGG 7.7 · complejidad 2.3 · 1-4 jug. (ideal 2-3) · 52 min · Competitivo · Hand Management · $107.702 ARS
+#398 Finspan (2025): BGG 7.7 · complejidad 2.3 · 1-4 jug. (ideal 2-3) · 52 min · Competitivo · Hand Management · $104.702 ARS
 #400 Bruges (2013): BGG 7.4 · complejidad 2.8 · 2-4 jug. (ideal 3) · 60 min · Competitivo · Hand Management, Dice Rolling · ref. US$56
 #405 Raiders of Scythia (2020): BGG 7.7 · complejidad 2.8 · 1-4 jug. (ideal 3) · 70 min · Competitivo · Worker Placement, Drafting, Hand Management · ref. US$48
 #407 Tiny Epic Galaxies (2015): BGG 7.3 · complejidad 2.2 · 1-4 jug. (ideal 3) · 38 min · Competitivo · Drafting, Dice Rolling, Take That · $58.790 ARS
@@ -137,7 +137,7 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #418 Let's Go! To Japan (2024): BGG 7.6 · complejidad 2.3 · 1-4 jug. (ideal 3) · 52 min · Competitivo · Set Collection, Hand Management, Storytelling · ref. US$42
 #420 Gizmos (2018): BGG 7.4 · complejidad 2.1 · 2-4 jug. (ideal 3) · 45 min · Competitivo · Drafting, Race, Action Queue · ref. US$40
 #423 Alien Frontiers (2010): BGG 7.3 · complejidad 2.6 · 2-4 jug. (ideal 3-4) · 90 min · Competitivo · Area Control, Drafting, Dice Rolling · ref. US$53
-#424 Luthier (2025): BGG 8.1 · complejidad 3.8 · 1-4 jug. (ideal 3) · 120 min · Competitivo · Worker Placement, Area Control, Drafting · $164.900 ARS
+#424 Luthier (2025): BGG 8.1 · complejidad 3.8 · 1-4 jug. (ideal 3) · 120 min · Competitivo · Worker Placement, Area Control, Drafting · $162.000 ARS
 #429 Bonfire (2020): BGG 7.6 · complejidad 3.6 · 1-4 jug. (ideal 3) · 85 min · Competitivo · Tile Placement, Set Collection, Pattern Building · $101.999 ARS
 #433 Burgle Bros. (2015): BGG 7.4 · complejidad 2.3 · 1-4 jug. (ideal 3) · 68 min · Cooperativo · Dice Rolling, Action Points, Player Powers · ref. US$35
 #436 Tekhenu: Obelisk of the Sun (2020): BGG 7.7 · complejidad 4.1 · 1-4 jug. (ideal 3) · 90 min · Competitivo · Drafting, Pattern Building · $181.815 ARS
@@ -205,7 +205,7 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #672 1775: Rebellion (2013): BGG 7.6 · complejidad 2.3 · 2-4 jug. (ideal 2-4) · 90 min · Equipos · Area Control, Dice Rolling, Card Driven · ref. US$66
 #676 Valeria: Card Kingdoms (2016): BGG 7.4 · complejidad 2.0 · 2-4 jug. (ideal 3) · 38 min · Competitivo · Drafting, Dice Rolling · ref. US$29
 #688 Elysium (2015): BGG 7.2 · complejidad 2.8 · 2-4 jug. (ideal 3) · 60 min · Competitivo · Drafting, Set Collection, Take That · ref. US$23
-#689 River of Gold (2024): BGG 7.6 · complejidad 2.5 · 2-4 jug. (ideal 3) · 75 min · Competitivo · Area Control, Drafting, Set Collection · $139.000 ARS
+#689 River of Gold (2024): BGG 7.6 · complejidad 2.5 · 2-4 jug. (ideal 3) · 75 min · Competitivo · Area Control, Drafting, Set Collection · $138.000 ARS
 #691 My Father's Work (2022): BGG 7.8 · complejidad 3.2 · 2-4 jug. (ideal 3) · 180 min · Competitivo · Worker Placement, Hand Management, Storytelling · ref. US$110
 #696 Freedom: The Underground Railroad (2013): BGG 7.6 · complejidad 2.9 · 1-4 jug. (ideal 3) · 90 min · Cooperativo · Pick-up & Deliver, Push Your Luck, Player Powers · ref. US$80
 #698 High Frontier 4 All (2020): BGG 8.3 · complejidad 4.8 · 1-4 jug. (ideal 3) · 135 min · Competitivo · Deck Building, Route Building, Auction · ref. US$64

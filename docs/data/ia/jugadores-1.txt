@@ -28,7 +28,7 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #578 Aeon Trespass: Odyssey (2022): BGG 9.0 · complejidad 4.8 · 1-4 jug. (ideal 1-2) · 90 min · Cooperativo · Dice Rolling, Storytelling, Campaign · ref. US$400
 #586 Dawn of the Zeds (Third Edition) (2016): BGG 8.1 · complejidad 3.8 · 1-2 jug. (ideal 1) · 105 min · Cooperativo · Dice Rolling, Card Driven, Action Points · ref. US$120
 #599 Friday (2011): BGG 7.1 · complejidad 2.2 · 1 jug. (ideal 1) · 25 min · Competitivo · Deck Building, Push Your Luck, Hand Management · ref. US$16
-#634 Unstoppable (2025): BGG 8.3 · complejidad 3.0 · 1-2 jug. (ideal 1) · 60 min · Cooperativo · Deck Building, Hand Management · $125.900 ARS
+#634 Unstoppable (2025): BGG 8.3 · complejidad 3.0 · 1-2 jug. (ideal 1) · 60 min · Cooperativo · Deck Building, Hand Management · $125.880 ARS
 #646 Bullet♥︎ (2021): BGG 7.6 · complejidad 2.2 · 1-4 jug. (ideal 1) · 15 min · Cooperativo · Push Your Luck, Pattern Building, Real-Time · ref. US$39
 #659 Warp's Edge (2020): BGG 7.6 · complejidad 2.4 · 1 jug. (ideal 1) · 38 min · Competitivo · Deck Building · ref. US$32
 #735 The 7th Citadel (2024): BGG 8.3 · complejidad 2.9 · 1-2 jug. (ideal 1) · 502 min · Cooperativo · Hand Management, Campaign · ref. US$134
@@ -65,7 +65,7 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #1359 Mini Rogue (2020): BGG 7.3 · complejidad 2.0 · 1-2 jug. (ideal 1) · 38 min · Cooperativo · Push Your Luck, Dice Rolling · $112.500 ARS
 #1376 Fallout (2017): BGG 6.9 · complejidad 3.0 · 1-3 jug. (ideal 1) · 150 min · Competitivo · Hand Management, Dice Rolling, Storytelling · ref. US$40
 #1404 Food Chain Island (2020): BGG 7.2 · complejidad 1.3 · 1 jug. (ideal 1) · 15 min · Competitivo · Route Building · ref. US$8
-#1413 Dragon Eclipse (2025): BGG 8.3 · complejidad 2.7 · 1-2 jug. (ideal 1) · 90 min · Cooperativo · Hand Management, Campaign, Card Driven · $400.000 ARS
+#1413 Dragon Eclipse (2025): BGG 8.3 · complejidad 2.7 · 1-2 jug. (ideal 1) · 90 min · Cooperativo · Hand Management, Campaign, Card Driven · $400.010 ARS
 #1430 Ambush! (1983): BGG 7.5 · complejidad 3.2 · 1 jug. (ideal 1) · 210 min · Competitivo · Dice Rolling, Campaign, Action Points
 #1471 Agropolis (2021): BGG 7.2 · complejidad 1.8 · 1-2 jug. (ideal 1) · 18 min · Cooperativo · Tile Placement · ref. US$10
 #1473 Deep Space D-6 (2015): BGG 7.1 · complejidad 1.7 · 1 jug. (ideal 1) · 30 min · Competitivo · Worker Placement, Dice Rolling · ref. US$26
@@ -137,7 +137,7 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #2558 The Dresden Files Cooperative Card Game (2017): BGG 7.0 · complejidad 2.1 · 1-4 jug. (ideal 1) · 30 min · Cooperativo · Hand Management, Dice Rolling, Action Points
 #2569 Enchanted Ivy (2026): BGG 8.3 · complejidad 2.0 · 1 jug. (ideal 1) · 15 min · Competitivo · Tile Placement, Pattern Building, Campaign · ref. US$16
 #2592 Hornet Leader: Carrier Air Operations (2010): BGG 7.8 · complejidad 2.8 · 1 jug. (ideal 1) · 60 min · Competitivo · Drafting, Dice Rolling · ref. US$77
-#2594 Metal Gear Solid: The Board Game (2025): BGG 8.3 · complejidad 3.1 · 1-4 jug. (ideal 1) · 75 min · Cooperativo · Dice Rolling, Campaign, Action Points · $364.960 ARS
+#2594 Metal Gear Solid: The Board Game (2025): BGG 8.3 · complejidad 3.1 · 1-4 jug. (ideal 1) · 75 min · Cooperativo · Dice Rolling, Campaign, Action Points · $364.990 ARS
 #2624 Comanchería: The Rise and Fall of the Comanche Empire (2016): BGG 8.0 · complejidad 4.1 · 1 jug. (ideal 1) · 210 min · Competitivo · Drafting, Dice Rolling · ref. US$55
 #2634 Tiny Epic Defenders (Second Edition) (2018): BGG 6.9 · complejidad 2.0 · 1-4 jug. (ideal 1) · 45 min · Cooperativo · Area Control, Action Points, Player Powers · ref. US$20
 #2635 Tír na nÓg (2024): BGG 7.2 · complejidad 2.2 · 1-5 jug. (ideal 1-3) · 38 min · Competitivo · Worker Placement, Drafting, Hand Management · $63.720 ARS

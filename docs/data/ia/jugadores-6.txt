@@ -15,7 +15,7 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #265 Magical Athlete (2025): BGG 7.7 · complejidad 1.2 · 3-6 jug. (ideal 5-6) · 30 min · Competitivo · Drafting, Dice Rolling, Roll & Move · $76.410 ARS
 #268 Camel Up (Second Edition) (2018): BGG 7.5 · complejidad 1.5 · 3-8 jug. (ideal 5-6) · 38 min · Competitivo · Dice Rolling, Bluffing, Roll & Move · $275.000 ARS
 #269 Secret Hitler (2016): BGG 7.5 · complejidad 1.7 · 6-10 jug. (ideal 8-10) · 45 min · Equipos · Voting · $89.990 ARS
-#283 Hot Streak (2025): BGG 7.8 · complejidad 1.2 · 3-8 jug. (ideal 5-6) · 20 min · Competitivo · Drafting, Bluffing · $125.910 ARS
+#283 Hot Streak (2025): BGG 7.8 · complejidad 1.2 · 3-8 jug. (ideal 5-6) · 20 min · Competitivo · Drafting, Bluffing · $124.990 ARS
 #285 Skull King (2013): BGG 7.5 · complejidad 1.7 · 3-6 jug. (ideal 4-6) · 30 min · Competitivo · Trick-taking, Hand Management · $41.810 ARS
 #302 Deception: Murder in Hong Kong (2014): BGG 7.4 · complejidad 1.6 · 5-12 jug. (ideal 6-8) · 20 min · Equipos · Deduction, Storytelling · ref. US$32
 #306 Monikers (2015): BGG 7.8 · complejidad 1.1 · 4-16 jug. (ideal 6-10) · 45 min · Equipos · Drafting, Role Playing · ref. US$31
@@ -144,7 +144,7 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #2288 The Thing: Infection at Outpost 31 (2017): BGG 7.2 · complejidad 2.3 · 5-8 jug. (ideal 8) · 90 min · Equipos · Hand Management, Dice Rolling, Voting · ref. US$112
 #2294 Space Cadets: Dice Duel (2013): BGG 6.7 · complejidad 2.1 · 4-8 jug. (ideal 8) · 30 min · Equipos · Dice Rolling, Real-Time, Action Queue · ref. US$36
 #2318 Empires in Arms (1983): BGG 7.6 · complejidad 4.4 · 5-7 jug. (ideal 7) · 6060 min · Competitivo · Dice Rolling, Campaign, Area Movement
-#2329 La Cuenta (2025): BGG 7.4 · complejidad 1.2 · 4-8 jug. (ideal 6) · 10 min · Competitivo · Set Collection, Push Your Luck, Hand Management · $48.700 ARS
+#2329 La Cuenta (2025): BGG 7.4 · complejidad 1.2 · 4-8 jug. (ideal 6) · 10 min · Competitivo · Set Collection, Push Your Luck, Hand Management · $52.000 ARS
 #2356 Samurai Sword (2012): BGG 6.7 · complejidad 1.8 · 5-7 jug. (ideal 7) · 30 min · Equipos · Hand Management, Player Powers · ref. US$16
 #2358 Trans Europa (2005): BGG 6.7 · complejidad 1.4 · 3-6 jug. (ideal 5-6) · 20 min · Competitivo · Race · ref. US$22
 #2361 Secret Identity (2022): BGG 7.3 · complejidad 1.2 · 4-8 jug. (ideal 6-8) · 30 min · Competitivo · Deduction, Voting · ref. US$26
@@ -233,7 +233,7 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #3447 Scrawl (2016): BGG 7.1 · complejidad 1.0 · 4-8 jug. (ideal 6-8) · 30 min · Competitivo · $44.900 ARS
 #3460 Krazy Wordz (2016): BGG 7.2 · complejidad 1.2 · 4-7 jug. (ideal 5-6) · 45 min · Competitivo · Simultaneous Actions · ref. US$18
 #3502 Word Slam (2016): BGG 6.9 · complejidad 1.1 · 4-10 jug. (ideal 6) · 45 min · Equipos
-#3504 Get Bit! (2007): BGG 6.1 · complejidad 1.1 · 3-6 jug. (ideal 5-6) · 15 min · Competitivo · Hand Management, Race, Simultaneous Actions · $54.810 ARS
+#3504 Get Bit! (2007): BGG 6.1 · complejidad 1.1 · 3-6 jug. (ideal 5-6) · 15 min · Competitivo · Hand Management, Race, Simultaneous Actions · $55.000 ARS
 #3538 Gift Trap (2006): BGG 6.4 · complejidad 1.2 · 4-8 jug. (ideal 5-6) · 60 min · Competitivo · Voting, Simultaneous Actions
 #3592 World Championship Russian Roulette (2017): BGG 6.9 · complejidad 1.3 · 3-6 jug. (ideal 4-6) · 25 min · Competitivo · Push Your Luck, Bluffing · ref. US$20
 #3603 Nobody Is Perfect (1992): BGG 6.8 · complejidad 1.5 · 4-10 jug. (ideal 5-8) · 45 min · Competitivo · Voting, Simultaneous Actions
@@ -295,7 +295,7 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #4562 Ransom Notes (2021): BGG 6.5 · complejidad 1.0 · 4-6 jug. (ideal 5-6) · 60 min · Competitivo · ref. US$22
 #4565 Last Friday (2016): BGG 6.4 · complejidad 2.3 · 2-6 jug. (ideal 6) · 75 min · Equipos · Memory, Card Driven, Player Powers · ref. US$41
 #4569 Dust (2007): BGG 6.4 · complejidad 2.6 · 2-6 jug. (ideal 4-6) · 120 min · Competitivo · Area Control, Dice Rolling, Player Powers
-#4581 Limit (2025): BGG 7.1 · complejidad 3.3 · 1-6 jug. (ideal 4-6) · 105 min · Competitivo · $156.510 ARS
+#4581 Limit (2025): BGG 7.1 · complejidad 3.3 · 1-6 jug. (ideal 4-6) · 105 min · Competitivo · $173.900 ARS
 #4583 Wise and Otherwise (1997): BGG 6.6 · complejidad 1.5 · 4-6 jug. (ideal 6) · 45 min · Competitivo · Voting, Simultaneous Actions, Paper & Pencil
 #4585 Spheres of Influence: Struggle for Global Supremacy (2016): BGG 7.9 · complejidad 2.4 · 2-8 jug. (ideal 3-6) · 90 min · Competitivo · Area Control, Dice Rolling, Action Points
 #4590 Don't Get Got!: Shut Up & Sit Down Special Edition (2021): BGG 7.2 · complejidad 1.2 · 4-10 jug. (ideal 8) · 735 min · Competitivo

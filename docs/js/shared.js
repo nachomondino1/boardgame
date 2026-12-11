@@ -41,6 +41,15 @@ const BUCKETS_COMPLEJIDAD = [
   { id: "pesado", label: "Pesado", hint: "4,2 o más", match: (c) => c >= 4.2 },
 ];
 
+// Tamaño de la caja (por volumen, ver TAMANO_CORTES_LITROS en construct_data.py): id = número de `tamano`.
+const BUCKETS_TAMANO = [
+  { id: "1", label: "Mini", hint: "Mazo de bolsillo (menos de 0,5 L)" },
+  { id: "2", label: "Chico", hint: "Caja chica, como Just One (0,5 a 2,2 L)" },
+  { id: "3", label: "Mediano", hint: "Caja mediana, como Forbidden Island (2,2 a 4 L)" },
+  { id: "4", label: "Grande", hint: "Caja grande, como Catan (4 a 8 L)" },
+  { id: "5", label: "Muy grande", hint: "Caja enorme, como Hegemony (más de 8 L)" },
+];
+
 const BUCKETS_DURACION = [
   { id: "30", label: "Hasta 30 min", match: (d) => d <= 30 },
   { id: "60", label: "31 a 60 min", match: (d) => d > 30 && d <= 60 },
@@ -590,6 +599,7 @@ function cardTemplate(g, opts) {
               <span class="stat" title="Cantidad de jugadores que indica la caja">👥 ${jugRange}</span>
               ${jugBestLabel ? `<span class="stat${esBest ? " stat-best" : ""}" title="Cantidad ideal de jugadores, según la comunidad de BGG">🎯 Ideal ${jugBestLabel}</span>` : ""}
               <span class="stat">⏱ ${g.duracion != null ? g.duracion + " min" : "?"}</span>
+              ${cajaHtml(g)}
               <span class="stat">⚙️ ${complejidadHtml}</span>
             </div>
             ${compraHtml}
@@ -599,6 +609,15 @@ function cardTemplate(g, opts) {
       ${variantesHtml}
     </div>
   `;
+}
+
+// En la card solo el tamaño ("Grande"); las medidas y el peso van en el tooltip.
+function cajaHtml(g) {
+  const tam = g.tamano ? BUCKETS_TAMANO.find((b) => b.id === String(g.tamano)) : null;
+  if (!tam) return "";
+  const num = (n) => String(n).replace(".", ",");
+  const detalle = [g.caja_cm ? g.caja_cm.map(num).join("×") + " cm" : null, g.peso_kg != null ? num(g.peso_kg) + " kg" : null].filter(Boolean).join(" · ");
+  return `<span class="stat" title="${escapeHtml(`Caja ${tam.label.toLowerCase()}: ${detalle} (mediana de las ediciones cargadas en BGG)`)}">📦 ${escapeHtml(tam.label)}</span>`;
 }
 
 // Fecha de la última actualización de los datos de BGG, en el pie de cada página (data/meta.json,

@@ -114,7 +114,7 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #388 Arydia: The Paths We Dare Tread (2025): BGG 9.0 · complejidad 3.3 · 1-4 jug. (ideal 2) · 150 min · Cooperativo · Dice Rolling, Storytelling, Role Playing · ref. US$370
 #389 Nusfjord (2017): BGG 7.6 · complejidad 2.9 · 1-5 jug. (ideal 1-3) · 60 min · Competitivo · Worker Placement, Drafting · ref. US$48
 #391 Project L (2020): BGG 7.4 · complejidad 1.6 · 1-4 jug. (ideal 2-3) · 30 min · Competitivo · Tile Placement, Drafting, Pattern Building · ref. US$23
-#398 Finspan (2025): BGG 7.7 · complejidad 2.3 · 1-4 jug. (ideal 2-3) · 52 min · Competitivo · Hand Management · $107.702 ARS
+#398 Finspan (2025): BGG 7.7 · complejidad 2.3 · 1-4 jug. (ideal 2-3) · 52 min · Competitivo · Hand Management · $104.702 ARS
 #401 Glass Road (2013): BGG 7.4 · complejidad 3.0 · 1-4 jug. (ideal 2) · 50 min · Competitivo · Tile Placement, Drafting, Set Collection · ref. US$45
 #410 Imperial Settlers (2014): BGG 7.3 · complejidad 2.8 · 1-4 jug. (ideal 2) · 68 min · Competitivo · Drafting, Hand Management, Take That · ref. US$22
 #414 Daybreak (2023): BGG 7.7 · complejidad 2.9 · 1-4 jug. (ideal 2) · 90 min · Cooperativo · Set Collection, Hand Management, Player Powers · $211.225 ARS
@@ -177,7 +177,7 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #645 Blood Bowl (Third Edition) (1994): BGG 7.6 · complejidad 3.0 · 2 jug. (ideal 2) · 180 min · Competitivo · Dice Rolling, Player Powers
 #647 Ingenious (2004): BGG 7.1 · complejidad 1.9 · 2-4 jug. (ideal 2) · 38 min · Equipos · Tile Placement, Hand Management, Pattern Building · $53.975 ARS
 #653 Raptor (2015): BGG 7.2 · complejidad 2.1 · 2 jug. (ideal 2) · 30 min · Competitivo · Hand Management, Take That, Action Points · ref. US$23
-#655 Tag Team (2025): BGG 7.6 · complejidad 2.1 · 2 jug. (ideal 2) · 15 min · Competitivo · Deck Building, Action Queue, Player Powers · $60.900 ARS
+#655 Tag Team (2025): BGG 7.6 · complejidad 2.1 · 2 jug. (ideal 2) · 15 min · Competitivo · Deck Building, Action Queue, Player Powers · $59.900 ARS
 #665 TZAAR (2007): BGG 7.7 · complejidad 2.5 · 2 jug. (ideal 2) · 45 min · Competitivo · ref. US$27
 #666 Labyrinth: The War on Terror, 2001 – ? (2010): BGG 7.6 · complejidad 3.7 · 1-2 jug. (ideal 2) · 180 min · Competitivo · Area Control, Hand Management, Dice Rolling · ref. US$59
 #670 Fleet: The Dice Game (2018): BGG 7.6 · complejidad 2.5 · 1-4 jug. (ideal 2) · 38 min · Competitivo · Dice Rolling, Paper & Pencil · ref. US$33
@@ -288,7 +288,7 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #1115 Carcassonne: The City (2004): BGG 7.2 · complejidad 2.3 · 2-4 jug. (ideal 2-3) · 38 min · Competitivo · Area Control, Tile Placement · ref. US$79
 #1117 Botanik (2021): BGG 7.5 · complejidad 1.8 · 2 jug. (ideal 2) · 30 min · Competitivo · Tile Placement, Route Building, Drafting · ref. US$18
 #1118 Washington's War (2010): BGG 7.6 · complejidad 2.9 · 2 jug. (ideal 2) · 90 min · Competitivo · Area Control, Dice Rolling, Card Driven · ref. US$51
-#1122 Everdell Duo (2025): BGG 7.6 · complejidad 2.7 · 1-2 jug. (ideal 2) · 30 min · Cooperativo · Worker Placement, Drafting, Set Collection · $66.900 ARS
+#1122 Everdell Duo (2025): BGG 7.6 · complejidad 2.7 · 1-2 jug. (ideal 2) · 30 min · Cooperativo · Worker Placement, Drafting, Set Collection · $68.900 ARS
 #1124 Flamecraft Duals (2025): BGG 7.9 · complejidad 1.6 · 1-2 jug. (ideal 2) · 38 min · Competitivo · Tile Placement, Pattern Building · ref. US$38
 #1125 Dracula vs Van Helsing (2023): BGG 7.4 · complejidad 1.7 · 2 jug. (ideal 2) · 32 min · Competitivo · Area Control, Trick-taking, Hand Management · ref. US$17
 #1126 Akrotiri (2014): BGG 7.1 · complejidad 2.6 · 2 jug. (ideal 2) · 45 min · Competitivo · Worker Placement, Tile Placement, Route Building · ref. US$25

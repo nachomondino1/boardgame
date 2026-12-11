@@ -22,7 +22,7 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #265 Magical Athlete (2025): BGG 7.7 · complejidad 1.2 · 3-6 jug. (ideal 5-6) · 30 min · Competitivo · Drafting, Dice Rolling, Roll & Move · $76.410 ARS
 #268 Camel Up (Second Edition) (2018): BGG 7.5 · complejidad 1.5 · 3-8 jug. (ideal 5-6) · 38 min · Competitivo · Dice Rolling, Bluffing, Roll & Move · $275.000 ARS
 #274 Cyclades (2009): BGG 7.5 · complejidad 2.8 · 3-5 jug. (ideal 4-5) · 75 min · Competitivo · Area Control, Drafting, Auction · ref. US$48
-#283 Hot Streak (2025): BGG 7.8 · complejidad 1.2 · 3-8 jug. (ideal 5-6) · 20 min · Competitivo · Drafting, Bluffing · $125.910 ARS
+#283 Hot Streak (2025): BGG 7.8 · complejidad 1.2 · 3-8 jug. (ideal 5-6) · 20 min · Competitivo · Drafting, Bluffing · $124.990 ARS
 #285 Skull King (2013): BGG 7.5 · complejidad 1.7 · 3-6 jug. (ideal 4-6) · 30 min · Competitivo · Trick-taking, Hand Management · $41.810 ARS
 #296 Sushi Go Party! (2016): BGG 7.4 · complejidad 1.3 · 3-8 jug. (ideal 4-5) · 20 min · Competitivo · Set Collection, Push Your Luck, Hand Management · $55.000 ARS
 #314 The Princes of Florence (2000): BGG 7.5 · complejidad 3.2 · 3-5 jug. (ideal 5) · 88 min · Competitivo · Tile Placement, Auction · ref. US$39
@@ -161,7 +161,7 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #1622 Princes of the Renaissance (2003): BGG 7.3 · complejidad 3.5 · 4-6 jug. (ideal 5) · 180 min · Competitivo · Area Control, Auction, Dice Rolling · ref. US$36
 #1649 Mission: Red Planet (2005): BGG 6.9 · complejidad 2.3 · 3-5 jug. (ideal 4-5) · 60 min · Competitivo · Area Control, Hand Management, Take That · ref. US$16
 #1653 The Captain Is Dead (2014): BGG 7.0 · complejidad 2.4 · 3-7 jug. (ideal 4-5) · 75 min · Cooperativo · Drafting, Hand Management, Area Movement
-#1673 Turn the Tide (1997): BGG 6.8 · complejidad 1.5 · 3-5 jug. (ideal 4-5) · 30 min · Competitivo · Hand Management, Simultaneous Actions · $26.700 ARS
+#1673 Turn the Tide (1997): BGG 6.8 · complejidad 1.5 · 3-5 jug. (ideal 4-5) · 30 min · Competitivo · Hand Management, Simultaneous Actions · $27.000 ARS
 #1677 Level 7 [Omega Protocol] (2013): BGG 7.4 · complejidad 3.2 · 2-6 jug. (ideal 5) · 75 min · Equipos · Dice Rolling, Campaign, Action Points · ref. US$110
 #1692 Evo (2001): BGG 6.9 · complejidad 2.3 · 3-5 jug. (ideal 4-5) · 90 min · Competitivo · Area Control, Auction, Hand Management · ref. US$20
 #1711 Dark Moon (2011): BGG 7.0 · complejidad 2.4 · 4-7 jug. (ideal 5-7) · 68 min · Equipos · Dice Rolling, Role Playing, Player Powers · $179.000 ARS
@@ -260,7 +260,7 @@ Catálogo de juegos de mesa (datos de BoardGameGeek) para recomendar compras. Un
 #2668 Space Cadets (2012): BGG 6.5 · complejidad 2.8 · 3-6 jug. (ideal 5) · 90 min · Cooperativo · Set Collection, Push Your Luck, Dice Rolling
 #2673 American Rails (2009): BGG 7.4 · complejidad 2.9 · 3-5 jug. (ideal 4-5) · 90 min · Competitivo · Route Building, Auction, Stock Holding · ref. US$28
 #2676 Heimlich & Co. (1984): BGG 6.5 · complejidad 1.5 · 3-7 jug. (ideal 5) · 30 min · Competitivo · Roll & Move · ref. US$20
-#2683 Sleeping Queens (2005): BGG 6.5 · complejidad 1.1 · 2-5 jug. (ideal 4-5) · 20 min · Competitivo · Set Collection, Hand Management, Memory · $29.575 ARS
+#2683 Sleeping Queens (2005): BGG 6.5 · complejidad 1.1 · 2-5 jug. (ideal 4-5) · 20 min · Competitivo · Set Collection, Hand Management, Memory · $29.000 ARS
 #2686 Oltre Mare (2004): BGG 6.6 · complejidad 2.5 · 3-5 jug. (ideal 5) · 60 min · Competitivo · Drafting, Set Collection, Hand Management · ref. US$10
 #2690 Isla Dorada (2010): BGG 6.7 · complejidad 2.2 · 3-6 jug. (ideal 4-5) · 75 min · Competitivo · Drafting, Auction, Set Collection · ref. US$27
 #2697 Perikles (2006): BGG 6.8 · complejidad 3.3 · 3-5 jug. (ideal 5) · 120 min · Competitivo · Area Control, Drafting, Dice Rolling · ref. US$22

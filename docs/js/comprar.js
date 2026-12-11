@@ -13,6 +13,7 @@ const PAGE_SIZE = 60;
 const state = {
   query: "",
   tipos: new Set(),
+  tamanos: new Set(), // ids de BUCKETS_TAMANO; vacío = todos (con alguno elegido, los juegos sin medidas quedan afuera)
   duraciones: new Set(), // ids de BUCKETS_DURACION; vacío = todas
   complejidades: new Set(), // ids de BUCKETS_COMPLEJIDAD; vacío = todas
   precios: new Set(), // ids de BUCKETS_PRECIO (sobre el precio estimado en pesos); vacío = todos. Con alguno elegido, solo entran juegos con precio de referencia
@@ -40,6 +41,7 @@ function matchesFilters(g) {
     if (!matchesNombre(g, state.query)) return false;
   }
   if (state.tipos.size > 0 && !state.tipos.has(g.modo)) return false;
+  if (state.tamanos.size > 0 && !state.tamanos.has(String(g.tamano))) return false;
   if (state.duraciones.size > 0) {
     if (g.duracion == null || !BUCKETS_DURACION.some((b) => state.duraciones.has(b.id) && b.match(g.duracion))) return false;
   }
@@ -181,6 +183,8 @@ const FILTROS = [
     unidad: (n) => `BGG ${String(n).replace(".", ",")}+`,
     nota: "Tocá un atajo o escribí tu mínimo (ej: 7,4). Los juegos sin puntaje quedan afuera.",
     opciones: [] },
+  { id: "tamanos", titulo: "Tamaño", icono: "📦", multiple: true, opciones: BUCKETS_TAMANO,
+    nota: "Tamaño de la caja, para saber si se lleva. Salen de las medidas de BGG; los juegos sin medidas quedan afuera." },
   { id: "duraciones", titulo: "Duración", icono: "⏱", multiple: true, opciones: BUCKETS_DURACION },
   { id: "complejidades", titulo: "Complejidad", icono: "⚙️", multiple: true,
     opciones: BUCKETS_COMPLEJIDAD.map((b) => ({ ...b, hint: `Peso en BGG: ${b.hint}` })) },
