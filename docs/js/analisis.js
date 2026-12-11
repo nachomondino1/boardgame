@@ -605,6 +605,18 @@ const ANALISIS_RANKING = [
   { label: "Más de 5.000", match: (r) => r > 5000 },
 ];
 
+// Tamaño de la caja de tus juegos (mini a muy grande, por volumen) y cuánto ocupan en total.
+function tamanoCard(own) {
+  const c = bucketCounts(own, BUCKETS_TAMANO.map((b) => ({ ...b, match: (t) => String(t) === b.id })), (g) => g.tamano);
+  if (c.filas.every((f) => !f.valor)) return "";
+  const litros = own.reduce((a, g) => a + (g.volumen_l || 0), 0);
+  const nota = [
+    litros ? `Tus juegos con medidas ocupan unos ${Math.round(litros).toLocaleString("es-AR")} litros en total.` : "",
+    notaSinDato(c.sinDato).replace("en BGG", "de caja en BGG"),
+  ].filter(Boolean).join(" ");
+  return barChartHtml({ titulo: "📦 Tamaño de la caja", subtitulo: "De mazos de bolsillo (mini) a cajas enormes (muy grande): qué tan fácil es llevarlos.", filas: c.filas, nota });
+}
+
 function rankingCard(own) {
   const c = bucketCounts(own, ANALISIS_RANKING, (g) => g.ranking_bgg);
   if (c.filas.every((f) => !f.valor)) return "";
@@ -704,6 +716,7 @@ function renderAnalisis(container, games) {
       own.length ? barChartHtml({ titulo: "⚙️ Complejidad", subtitulo: "Peso del juego según BGG, de 1 a 5", filas: complejidad.filas, nota: notaSinDato(complejidad.sinDato) }) : "",
       own.length ? barChartHtml({ titulo: "⏱ Duración", filas: duracion.filas, nota: notaSinDato(duracion.sinDato) }) : "",
     ])}
+    ${seccionHtml("📦 Tamaño", [own.length ? tamanoCard(own) : ""])}
     ${seccionHtml("📈 Popularidad", [rankingCard(own), reviewsCard(own, games)])}
     ${seccionHtml("✍️ Editoriales y diseñadores", [
       personasCard(own, "🏢 Editoriales", "Quién publica tus juegos, con las que se repiten primero. Tocá una para ver cuáles son.", nombresEditorial,
