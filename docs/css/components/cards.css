@@ -541,7 +541,7 @@ details.variantes li {
   font-size: 0.95rem;
 }
 
-/* --- Celular y tablet (hasta 940px): imagen chica a la izquierda con título, puntaje, tipo y mecánicas; chips abajo a todo el ancho.
+/* --- Celular y tablet (hasta 940px): título y puntaje arriba a todo el ancho; abajo imagen chica a la izquierda con tipo y mecánicas; chips al final a todo el ancho.
    En tablet las cards pasan a dos columnas desde ~700px, así no hay una sola card demasiado ancha. --- */
 
 @media (max-width: 940px) {
@@ -552,7 +552,8 @@ details.variantes li {
 
   .card {
     display: grid;
-    grid-template-columns: 96px 1fr;
+    grid-template-columns: 80px 1fr;
+    grid-template-rows: auto auto 1fr; /* el alto que sobra de la imagen va debajo de las mecánicas, no entre tipo y mecánicas */
     column-gap: 12px;
     row-gap: 6px;
     align-items: start;
@@ -565,9 +566,9 @@ details.variantes li {
     display: contents;
   }
 
-  /* Título a la izquierda (puede ocupar dos líneas) y puntaje con reviews arriba a la derecha, como en escritorio. */
+  /* Título (puede ocupar dos líneas) y puntaje con reviews arriba, a todo el ancho y antes que la imagen, como en escritorio. */
   .card-headline {
-    grid-column: 2;
+    grid-column: 1 / -1;
     grid-row: 1;
     gap: 8px;
     margin: 0;
@@ -582,14 +583,14 @@ details.variantes li {
 
   .card-left {
     grid-column: 1;
-    grid-row: 1 / span 3;
+    grid-row: 2 / span 2;
     align-self: start;
   }
 
   .card-thumb,
   .card-thumb-box {
-    width: 96px;
-    height: 96px;
+    width: 80px;
+    height: 80px;
   }
 
   .card-meta {
@@ -606,6 +607,7 @@ details.variantes li {
   .card-mecs {
     grid-column: 2;
     grid-row: 3;
+    align-self: start;
     margin: 0;
     white-space: normal;
   }
