@@ -471,3 +471,58 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Video de YouTube: se ve la miniatura y el iframe recién se carga al tocarla (no pesa en la carga de la página). */
+.landing__video {
+  margin-bottom: 48px;
+}
+
+.video {
+  position: relative;
+  display: block;
+  max-width: 720px;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #000;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.video img,
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.video__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  transform: translate(-50%, -50%);
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.18s ease;
+}
+
+.video__play svg {
+  width: 32px;
+  height: 32px;
+  margin-left: 4px;
+  fill: #fff;
+}
+
+.video:hover .video__play {
+  transform: translate(-50%, -50%) scale(1.08);
+}

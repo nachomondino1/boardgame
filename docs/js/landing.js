@@ -13,3 +13,10 @@ function actualizarSiguiente() {
 
 mountCollectionLoader(document.getElementById("collection-loader"), { onChange: actualizarSiguiente });
 actualizarSiguiente();
+
+// Video: al tocar la miniatura se reemplaza por el reproductor (youtube-nocookie, sin cookies hasta que se le da play).
+const video = document.getElementById("video");
+video.addEventListener("click", (e) => {
+  e.preventDefault();
+  video.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${video.dataset.id}?autoplay=1&rel=0" title="Cómo funciona la página" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+}, { once: true });
