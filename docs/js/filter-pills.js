@@ -17,8 +17,10 @@
 //               defecto?: [ids],      (selección por defecto de un filtro de varias; si no, vacía)
 //               excluir?: "clave"   (filtro de varias con exclusión: cada ficha rota neutral → incluir → excluir → neutral;
 //                                    las excluidas quedan en state[clave], un Set de ids)
-//               minimo?: { atajos: [n], paso, min, max }   (filtro de un valor mínimo: campo numérico con fichas de atajo;
-//                                    state[id] = número o null; `unidad(n)` arma el resumen, ej. "BGG 7,4+"),
+//               minimo?: { atajos: [n], paso, min, max, campo?, ejemplo?, atajo? }   (filtro de un valor mínimo o máximo: campo numérico
+//                                    con fichas de atajo; state[id] = número o null; `unidad(n)` arma el resumen, ej. "BGG 7,4+".
+//                                    `campo` rotula el campo (por defecto "Mínimo"; "Máximo" para un "hasta"), `ejemplo` el placeholder
+//                                    y `atajo(n)` el texto de cada ficha (por defecto "7+")),
 //               extra?: { key, label, sufijo } }   (ficha booleana que se habilita al elegir un valor)
 //   toggles: [{ key, label, icono }]
 // Devuelve { sync }.
@@ -71,14 +73,14 @@ function mountFilterPills(container, { filters = [], toggles = [], state, clearB
     let grupoActual = null;
     if (f.minimo) {
       const m = f.minimo;
-      const atajos = m.atajos.map((n) => `<button type="button" class="fchip" data-filtro="${f.id}" data-atajo="${n}" aria-pressed="false">${fmtNum(n)}+</button>`).join("");
+      const atajos = m.atajos.map((n) => `<button type="button" class="fchip" data-filtro="${f.id}" data-atajo="${n}" aria-pressed="false">${m.atajo ? escapeHtml(m.atajo(n)) : `${fmtNum(n)}+`}</button>`).join("");
       return `
       <div class="pill-wrap" data-pill="${f.id}">
         <button type="button" class="pill" aria-haspopup="true" aria-expanded="false"><span class="pill__label"></span><span class="pill__chev" aria-hidden="true">▾</span></button>
         <div class="pill-pop" hidden>
           <p class="pill-pop__title">${escapeHtml(f.titulo)}</p>
           <div class="pill-pop__chips">${atajos}</div>
-          <label class="pill-pop__num">Mínimo <input type="number" inputmode="decimal" data-minimo="${f.id}" min="${m.min}" max="${m.max}" step="${m.paso}" placeholder="ej: 7,4" /></label>
+          <label class="pill-pop__num">${escapeHtml(m.campo || "Mínimo")} <input type="number" inputmode="decimal" data-minimo="${f.id}" min="${m.min}" max="${m.max}" step="${m.paso}" placeholder="${escapeHtml(m.ejemplo || "ej: 7,4")}" /></label>
           ${f.nota ? `<p class="pill-pop__note">${escapeHtml(f.nota)}</p>` : ""}
         </div>
       </div>`;

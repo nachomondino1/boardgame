@@ -16,7 +16,7 @@ const state = {
   tamanos: new Set(), // ids de BUCKETS_TAMANO; vacío = todos (con alguno elegido, los juegos sin medidas quedan afuera)
   duraciones: new Set(), // ids de BUCKETS_DURACION; vacío = todas
   complejidades: new Set(), // ids de BUCKETS_COMPLEJIDAD; vacío = todas
-  precios: new Set(), // ids de BUCKETS_PRECIO (sobre el precio estimado en pesos); vacío = todos. Con alguno elegido, solo entran juegos con precio de referencia
+  precioMax: null, // precio máximo en miles de pesos (sobre el real o el estimado); null = cualquiera. Con máximo, los juegos sin precio de referencia quedan afuera
   decadas: new Set(), // ids de BUCKETS_DECADA; vacío = todas
   reviews: new Set(), // ids de BUCKETS_REVIEWS; vacío = todas
   mecanicas: new Set(), // posiciones en MECANICAS_VOCAB; el juego tiene que tener todas las elegidas
@@ -48,10 +48,9 @@ function matchesFilters(g) {
   if (state.complejidades.size > 0) {
     if (g.complejidad == null || !BUCKETS_COMPLEJIDAD.some((b) => state.complejidades.has(b.id) && b.match(g.complejidad))) return false;
   }
-  if (state.precios.size > 0) {
+  if (state.precioMax != null) {
     const precio = precioDe(g);
-    if (!precio) return false;
-    if (!BUCKETS_PRECIO.some((b) => state.precios.has(b.id) && b.match(precio.valor))) return false;
+    if (!precio || precio.valor > state.precioMax * 1000) return false;
   }
   if (state.mecanicasNo.size > 0) {
     const tiene = g.mecs || [];
@@ -188,9 +187,11 @@ const FILTROS = [
   { id: "duraciones", titulo: "Duración", icono: "⏱", multiple: true, opciones: BUCKETS_DURACION },
   { id: "complejidades", titulo: "Complejidad", icono: "⚙️", multiple: true,
     opciones: BUCKETS_COMPLEJIDAD.map((b) => ({ ...b, hint: `Peso en BGG: ${b.hint}` })) },
-  { id: "precios", titulo: "Precio", icono: "💵", multiple: true,
-    nota: "Con precio de Cazagangas es el real (el más barato). Sin él es una estimación (con ~: precio de BGG × dólar × 2,1, no de tienda). Algunos juegos no tienen ni una cosa ni la otra: al elegir un rango, esos desaparecen.",
-    opciones: BUCKETS_PRECIO.map((b) => ({ ...b, hint: "Precio en pesos (real o estimado)" })) },
+  { id: "precioMax", titulo: "Precio", icono: "💵", multiple: false,
+    minimo: { atajos: [50, 100, 150, 200, 300], paso: 5, min: 1, max: 2000, campo: "Hasta (miles de $)", ejemplo: "ej: 120", atajo: (n) => `Hasta $${n} mil` },
+    unidad: (n) => `Hasta $${String(n).replace(".", ",")} mil`,
+    nota: "Tocá un tope o escribí el tuyo, en miles de pesos. Con precio de Cazagangas es el real (el más barato); sin él es una estimación (con ~: precio de BGG × dólar × 2,1, no de tienda). Los juegos sin ninguno de los dos quedan afuera.",
+    opciones: [] },
   { id: "reviews", titulo: "Reviews", icono: "💬", multiple: true, opciones: BUCKETS_REVIEWS },
   { id: "decadas", titulo: "Década", icono: "📅", multiple: true, opciones: BUCKETS_DECADA },
   { id: "tipos", titulo: "Tipo", icono: "🎲", multiple: true, opciones: TIPOS.map((t) => ({ id: t, label: modoLabel(t) })) },
