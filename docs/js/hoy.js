@@ -27,7 +27,7 @@ const FILTROS = [
 function matchesFilters(g) {
   if (state.jugadores == null) return false;
   if (g.jug_min == null || g.jug_max == null) return false;
-  if (state.jugadores < g.jug_min || state.jugadores > g.jug_max) return false;
+  if (!jugPuede(g, state.jugadores)) return false;
   // Sin duración en BGG no se esconde: es mejor mostrarlo que perderlo.
   if (state.tiempoMax != null && g.duracion != null && g.duracion > state.tiempoMax) return false;
   const estadosPermitidos = state.incluirDeseados ? new Set(["Own", "Want to buy"]) : new Set(["Own"]);

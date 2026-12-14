@@ -281,6 +281,26 @@ function exactFirst(list, text) {
   return [...list.filter(exact), ...list.filter((g) => !exact(g))];
 }
 
+// ¿Se puede jugar con n personas? Dentro del rango de la comunidad, salvo las cantidades que no recomienda
+// (g.jug_huecos: Legend Avenue se juega de a 2 o de a 4, no de a 3).
+function jugPuede(g, n) {
+  return g.jug_min != null && g.jug_max != null && n >= g.jug_min && n <= g.jug_max && !(g.jug_huecos || []).includes(n);
+}
+
+// Texto de las cantidades de jugadores: "2–4", o "2 y 4" / "1–4 y 6" cuando hay huecos. `sep` es el guion del rango.
+function jugLabel(g, sep = "–") {
+  if (g.jug_min == null || g.jug_max == null) return null;
+  const nums = [];
+  for (let n = g.jug_min; n <= g.jug_max; n++) if (jugPuede(g, n)) nums.push(n);
+  const runs = [];
+  for (const n of nums) {
+    const last = runs[runs.length - 1];
+    if (last && last[1] === n - 1) last[1] = n; else runs.push([n, n]);
+  }
+  const txt = runs.map(([a, b]) => (a === b ? `${a}` : `${a}${sep}${b}`));
+  return txt.length > 1 ? `${txt.slice(0, -1).join(", ")} y ${txt[txt.length - 1]}` : txt[0];
+}
+
 function jugBestRange(g) {
   if (g.jug_best_min == null && g.jug_best_max == null) return null;
   const lo = g.jug_best_min != null ? g.jug_best_min : g.jug_best_max;
@@ -500,9 +520,7 @@ function cardTemplate(g, opts) {
   opts = opts || {};
   const jugElegidos = opts.jugadores == null ? [] : [].concat(opts.jugadores);
   const esBest = jugElegidos.length > 0 && jugElegidos.every((n) => matchesJugBest(g, n));
-  const jugRange = g.jug_min != null && g.jug_max != null
-    ? (g.jug_min === g.jug_max ? `${g.jug_min}` : `${g.jug_min}–${g.jug_max}`)
-    : "?";
+  const jugRange = jugLabel(g) || "?";
   const jugBest = jugBestRange(g);
   const jugBestLabel = jugBest ? (jugBest[0] === jugBest[1] ? `${jugBest[0]}` : `${jugBest[0]}–${jugBest[1]}`) : null;
   const complejidadHtml = g.complejidad != null

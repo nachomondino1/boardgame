@@ -189,7 +189,7 @@ function calidadPorJugadores(own) {
   return Array.from({ length: ANALISIS_JUGADORES_MAX }, (_, i) => {
     const n = i + 1;
     const ultimo = n === ANALISIS_JUGADORES_MAX;
-    const juegos = own.filter((g) => g.jug_min != null && g.jug_max != null && (ultimo ? g.jug_max >= n : n >= g.jug_min && n <= g.jug_max));
+    const juegos = own.filter((g) => g.jug_min != null && g.jug_max != null && (ultimo ? g.jug_max >= n : jugPuede(g, n)));
     const conPuntaje = juegos.filter((g) => g.puntaje_bgg != null);
     const promedio = conPuntaje.length ? conPuntaje.reduce((a, g) => a + g.puntaje_bgg, 0) / conPuntaje.length : null;
     return { n, label: ultimo ? `${n} o más` : `${n}`, juegos, promedio };
@@ -425,8 +425,8 @@ function recomendacionesCards(own, games) {
   const cerca = (d, ancho) => Math.exp(-((d / ancho) ** 2));
   const fueraDeRango = (g) => (rCompl && g.complejidad != null && (g.complejidad < rCompl.min || g.complejidad > rCompl.max))
     || (rDur && g.duracion != null && (g.duracion < rDur.min || g.duracion > rDur.max));
-  const tipicos = [1, 2, 3, 4, 5, 6, 7, 8].filter((n) => own.filter((g) => g.jug_min != null && g.jug_max != null && n >= g.jug_min && n <= g.jug_max).length >= own.length * 0.5);
-  const sirvePara = (g) => !tipicos.length || g.jug_min == null || g.jug_max == null || tipicos.some((n) => n >= g.jug_min && n <= g.jug_max);
+  const tipicos = [1, 2, 3, 4, 5, 6, 7, 8].filter((n) => own.filter((g) => jugPuede(g, n)).length >= own.length * 0.5);
+  const sirvePara = (g) => !tipicos.length || g.jug_min == null || g.jug_max == null || tipicos.some((n) => jugPuede(g, n));
 
   // Lo que ya marcaste para comprar o jugar suma un empujoncito (ya lo investigaste) y puede entrar con menos reviews.
   const enLista = (g) => g.estado === "Want to buy" || g.estado === "Want to play";

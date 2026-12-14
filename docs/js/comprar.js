@@ -70,7 +70,7 @@ function matchesFilters(g) {
   if (state.puntajeMin != null && (g.puntaje_bgg == null || g.puntaje_bgg < state.puntajeMin)) return false;
   for (const j of state.jugadores) {
     const n = Number(j);
-    if (g.jug_min == null || g.jug_max == null || n < g.jug_min || n > g.jug_max) return false;
+    if (!jugPuede(g, n)) return false;
     if (state.jugadoresIdeal.has(j) && !matchesJugBest(g, n)) return false;
   }
   return true;
@@ -250,9 +250,7 @@ const COMPARE_ROWS = [
   { label: "Año", desc: "Año de publicación.", emoji: "📅", get: (g) => g.anio },
   {
     label: "Jugadores", desc: "Cantidad de jugadores que indica la caja.", emoji: "👥",
-    get: (g) => (g.jug_min != null && g.jug_max != null
-      ? (g.jug_min === g.jug_max ? `${g.jug_min}` : `${g.jug_min}–${g.jug_max}`)
-      : null),
+    get: (g) => jugLabel(g),
   },
   {
     label: "Mejor con", desc: "Cantidad ideal de jugadores según la comunidad de BGG, que no siempre coincide con la caja.", emoji: "🎯",

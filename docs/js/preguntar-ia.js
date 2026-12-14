@@ -8,7 +8,7 @@ const IA_DESTINOS = [
 ];
 
 function lineaJuegoIA(g, conMiPuntaje) {
-  const jug = g.jug_min != null && g.jug_max != null ? (g.jug_min === g.jug_max ? `${g.jug_min}` : `${g.jug_min}-${g.jug_max}`) : null;
+  const jug = jugLabel(g, "-");
   const best = jugBestRange(g);
   const mecs = mecanicasClave(g, 5);
   const precio = conMiPuntaje ? null : precioDe(g);

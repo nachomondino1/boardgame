@@ -99,6 +99,7 @@ Ninguna de estas viene directo de una fuente: `02_data_preparation/construct_dat
 
 - `puntaje_ajust_bgg = puntaje_bgg - 3 × 1.4 / √reviews_bgg` — penaliza puntajes altos con pocas reviews. La fórmula viene del Sheet original antes de simplificarlo (se leyó la celda real antes de borrar la columna, no se reinventó — ver el docstring de `construct_data.py`, incluida una inconsistencia que había entre filas y cuál de las dos variantes quedó como oficial).
 - `precio_calidad = promedio( -zscore(costo), zscore(puntaje_ajust_bgg) )` — más barato y mejor puntaje ajustado, mejor relación. Hoy da `null` para todos: `costo` depende de la integración con Bosque Lúdico, que todavía no existe (ver "Pendiente").
+- `jug_huecos` — cantidades dentro de `jug_min`–`jug_max` que la comunidad no recomienda (Crokinole: se juega de a 2 o de a 4, no de a 3); los filtros las excluyen y la card muestra "2 y 4" en vez de "2–4".
 - `jug_min`/`jug_max` y `jug_best_min`/`jug_best_max` — rango de jugadores **de la comunidad** (las cantidades donde Best + Recommended supera a Not Recommended en `suggested_num_players`; cae al de la caja si no hay votos) y la cantidad "Best" (el resumen de BGG, o la de más votos).
 - `estado`/`mi_puntaje` — de tu colección en BGG: Own > Prev. owned > Want to buy, y Watchlist para el resto; el puntaje es tu `rating`.
 - `grupo` — juegos que son el mismo sistema con otra caja, derivado de las familias de BGG (`Game:`/`Series:`) con un filtro por nombre (ver `DATA_PLAYBOOK.md`).

@@ -141,8 +141,10 @@ def to_int(n):
 
 
 def players_from_poll(suggested_num_players, poll_summary, box_min, box_max):
-    """((best_min, best_max), (jug_min, jug_max)) a partir de los polls de
-    cantidad de jugadores.
+    """((best_min, best_max), (jug_min, jug_max), huecos) a partir de los polls de
+    cantidad de jugadores. `huecos` son las cantidades dentro del rango que la
+    comunidad NO recomienda (Legend Avenue: se juega de a 2 o de a 4, no de a 3);
+    el rango min–max solo no alcanza para decirlo. Lista vacía si no hay.
     - best: lo que dice el resumen de BGG ("Best with 3–4 players") si el
       juego lo tiene (lo trae la API); si no, la cantidad con más votos "Best".
     - rango de la comunidad: las cantidades donde Best + Recommended supera a
@@ -169,7 +171,8 @@ def players_from_poll(suggested_num_players, poll_summary, box_min, box_max):
             if nums:
                 best = (int(nums[0]), int(nums[-1]))
     rango = (min(recommended), max(recommended)) if recommended else (box_min, box_max)
-    return best, rango
+    huecos = [n for n in range(rango[0], rango[1] + 1) if n not in recommended] if recommended else []
+    return best, rango, huecos
 
 
 def top_vote(entries, key):
@@ -390,7 +393,7 @@ def build_game(row, grupo):
 
     box_min = to_int(num(row.get("minplayers"), zero_is_missing=True))
     box_max = to_int(num(row.get("maxplayers"), zero_is_missing=True))
-    (best_min, best_max), (jug_min, jug_max) = players_from_poll(
+    (best_min, best_max), (jug_min, jug_max), jug_huecos = players_from_poll(
         row.get("suggested_num_players"), row.get("poll_summary"), box_min, box_max)
     rank = (row.get("Board Game Rank") or "").strip()
     publishers = [p for p in row.get("boardgamepublisher") or [] if not p.startswith(PUBLISHER_IGNORADOS)]
@@ -402,6 +405,7 @@ def build_game(row, grupo):
         "edad_min": to_int(num(row.get("minage"), zero_is_missing=True)),
         "jug_min": jug_min,
         "jug_max": jug_max,
+        "jug_huecos": jug_huecos or None,
         "jug_best_min": best_min,
         "jug_best_max": best_max,
         "duracion_min": to_int(num(row.get("minplaytime"), zero_is_missing=True)),
