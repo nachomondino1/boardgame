@@ -654,8 +654,8 @@ function cajaHtml(g) {
     ["Volumen", g.volumen_l != null ? numEs(g.volumen_l) + " L" : null],
     ["Peso", g.peso_kg != null ? numEs(g.peso_kg) + " kg" : null],
   ].filter(([, v]) => v).map(([k, v]) => `<span class="caja-dato"><b>${k}</b> ${escapeHtml(v)}</span>`).join("");
-  return `<button type="button" class="stat stat-menu-btn" popovertarget="caja-${g.bgg_id}" title="${escapeHtml(`Caja ${tam.label.toLowerCase()}. Tocá para ver medidas y peso`)}">📦 ${escapeHtml(tam.label)} ▾</button>`
-    + `<div popover id="caja-${g.bgg_id}" class="stat-popover stat-popover--caja"><span class="caja-titulo">Caja ${escapeHtml(tam.label.toLowerCase())}</span>${filas}<span class="caja-nota">Mediana de las ediciones cargadas en BGG</span></div>`;
+  return `<button type="button" class="stat stat-menu-btn" popovertarget="caja-${g.bgg_id}" title="${escapeHtml(`Tamaño de la caja: ${tam.label.toLowerCase()}. Tocá para ver medidas y peso`)}">📦 ${escapeHtml(tam.label)} ▾</button>`
+    + `<div popover id="caja-${g.bgg_id}" class="stat-popover stat-popover--caja"><span class="caja-titulo">Tamaño ${escapeHtml(tam.label.toLowerCase())}</span>${filas}<span class="caja-nota">Mediana de las ediciones cargadas en BGG</span></div>`;
 }
 
 // Fecha de la última actualización de los datos de BGG, en el pie de cada página (data/meta.json,

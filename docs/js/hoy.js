@@ -6,6 +6,7 @@ let GAMES = [];
 const state = {
   jugadores: null,
   tiempoMax: null, // minutos; null = sin límite
+  tamanoMax: null, // número de `tamano` (2 chico, 3 mediano, 4 grande); null = cualquiera
   incluirDeseados: false,
   sort: "ranking_bgg_asc",
   pickId: null, // juego sorteado por "Elegime uno"
@@ -21,6 +22,14 @@ const FILTROS = [
       { id: "60", label: "Hasta 1 hora" },
       { id: "120", label: "Hasta 2 horas" },
     ] },
+  { id: "tamanoMax", titulo: "Tamaño", icono: "📦", multiple: false, numero: true,
+    unidad: (n) => `Tamaño hasta ${BUCKETS_TAMANO.find((b) => b.id === String(n)).label.toLowerCase()}`,
+    opciones: [
+      { id: "2", label: "Hasta chica", hint: "Entra en una mochila (hasta 2,2 L)" },
+      { id: "3", label: "Hasta mediana", hint: "Hasta 4 L" },
+      { id: "4", label: "Hasta grande", hint: "Hasta 8 L: deja afuera las cajas enormes" },
+    ],
+    nota: "Para cuando hay que llevar el juego a otra casa. Los juegos sin medidas en BGG se muestran igual." },
 ];
 
 // Ordena por el campo del juego directo, como en ¿Cuál comprar?.
@@ -30,6 +39,8 @@ function matchesFilters(g) {
   if (!jugPuede(g, state.jugadores)) return false;
   // Sin duración en BGG no se esconde: es mejor mostrarlo que perderlo.
   if (state.tiempoMax != null && g.duracion != null && g.duracion > state.tiempoMax) return false;
+  // Igual que con la duración: sin medidas en BGG no se esconde.
+  if (state.tamanoMax != null && g.tamano != null && g.tamano > state.tamanoMax) return false;
   const estadosPermitidos = state.incluirDeseados ? new Set(["Own", "Want to buy"]) : new Set(["Own"]);
   return estadosPermitidos.has(g.estado);
 }
@@ -78,7 +89,7 @@ function render() {
     + (ideales.length ? ` · ${ideales.length} ideal${ideales.length === 1 ? "" : "es"}` : "");
 
   if (!posibles.length) {
-    const sugerencia = state.incluirDeseados || state.tiempoMax != null
+    const sugerencia = state.incluirDeseados || state.tiempoMax != null || state.tamanoMax != null
       ? "No encontré juegos con esos filtros. Probá sacar alguno."
       : "No tenés ningún juego para esa cantidad. Probá sumar lo que querés comprar para ver qué conviene.";
     grid.innerHTML = `<div class="empty-state">${sugerencia}</div>`;
